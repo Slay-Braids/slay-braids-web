@@ -125,18 +125,22 @@ test.describe("structure", () => {
 });
 
 test.describe("static and reduced-motion spreads (Chapters 4–7)", () => {
-  test("stills for Chapters 4, 5 and 7; every product and the lookbook visible; axe clean", async ({
+  test("editorial Chapters 4–7: features, looks carousel, lookbook and promise visible; axe clean", async ({
     page,
   }) => {
     await page.goto("/?reduced=1");
     await expect(page.locator("html")).toHaveAttribute("data-static", "true");
-    for (const ch of ["ch4", "ch5", "ch7"]) {
-      const img = page.locator(`[data-${ch}-frame] .spread-still img`);
-      await expect(img).toHaveCount(1);
-      await img.scrollIntoViewIfNeeded();
-      await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
-    }
+    for (const li of await page.locator(".ch4-features li").all()) await expect(li).toHaveCSS("opacity", "1");
     for (const p of await page.locator("[data-product]").all()) await expect(p).toHaveCSS("opacity", "1");
+    // The looks are a carousel: Previous / Next slide it and the counter follows.
+    const track = page.locator(".products");
+    await track.scrollIntoViewIfNeeded();
+    await page.locator("[data-next]").click();
+    await expect(page.locator("[data-counter]")).toHaveText("02");
+    await expect.poll(() => track.evaluate((t) => t.scrollLeft)).toBeGreaterThan(100);
+    await page.locator("[data-prev]").click();
+    await expect(page.locator("[data-counter]")).toHaveText("01");
+    await expect.poll(() => track.evaluate((t) => t.scrollLeft)).toBeLessThan(5);
     await expect(page.locator("[data-ch6-spread]")).toHaveCSS("opacity", "1");
     await expect(page.locator("[data-ch7-content]")).toHaveCSS("opacity", "1");
     const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
@@ -365,7 +369,7 @@ test.describe("resilience", () => {
       gl?.getExtension("WEBGL_lose_context")?.loseContext();
     });
     await expect(page.locator("html")).toHaveAttribute("data-static", "true", { timeout: 20_000 });
-    await expect(page.locator("[data-ch5-frame] .spread-still img")).toHaveCount(1);
+    await expect(page.locator(".simple-hero-main img")).toBeVisible();
   });
 
   test("rotation keeps the reader's place in the story", async ({ browser }) => {

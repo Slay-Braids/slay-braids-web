@@ -3032,3 +3032,534 @@ address {
   grid-template-columns: repeat(auto-fit, minmax(200px, max-content));
   column-gap: 1.6rem;
 }
+
+/* =====================================================================================
+   SIMPLE VIEW v5 (30 Nov 2026): its own editorial layout, not the immersive chapters frozen in
+   place. Photography, type and colour bands; no 3D stills, no page edge, no pinned frames.
+   Same content and order as the immersive view (one accessibility tree), both themes.
+     Hero      paper    type + studio photography (photo, inset, red block)
+     02 Craft  paper    story + the craft film
+     03        inverse  portrait + the brand statement
+     04 FUTURA red      the affordability story + six features in a grid
+     05 Looks  paper    a carousel; Previous / Next slide it
+     06        red      a staggered collage
+     07        inverse  the promise, centred
+   ===================================================================================== */
+.simple-hero-media {
+  display: none;
+}
+:root[data-static="true"] {
+  --sv-pad-y: clamp(76px, 9vw, 150px);
+  --sv-pad-x: max(var(--margin), calc((100vw - 1320px) / 2));
+  --sv-gap: clamp(28px, 5vw, 88px);
+  --red-on-inverse: #ff5a5f;
+}
+:root[data-static="true"][data-theme="dark"] {
+  --red-on-inverse: #c60d13;
+}
+:root[data-static="true"] :is(.stage, .chapter-index, .scroll-cue, .spread-still, .paper-static, .ch2-field, .ch4-printed),
+:root[data-static="true"] .ch1 .scrim-bottom {
+  display: none !important;
+}
+:root[data-static="true"] :is(.ch4-frame, .ch5-frame, .ch7-frame)::before,
+:root[data-static="true"] .ch1::before {
+  content: none !important;
+}
+:root[data-static="true"] .chapter {
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-width: 100%;
+  overflow-x: clip;
+}
+:root[data-static="true"] .chapter-frame {
+  min-width: 0;
+  max-width: 100%;
+  position: relative !important;
+  inset: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible;
+  padding: var(--sv-pad-y) var(--sv-pad-x);
+  transform: none !important;
+  opacity: 1 !important;
+}
+:root[data-static="true"] :is(.ch1-content, .ch2-copy, .ch3-content, .ch4-content, .ch5-head, .showcase, .ch6-intro, .ch6-spread, .ch7-content) {
+  position: relative !important;
+  inset: auto !important;
+  translate: none !important;
+  transform: none !important;
+  width: 100% !important;
+  max-width: none;
+  margin: 0;
+  opacity: 1 !important;
+}
+
+/* Section labels: a small red number and rule, not the immersive view's outline numerals. */
+:root[data-static="true"] :is(.numeral, .numeral-label) {
+  position: static !important;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 1.4rem;
+  font: 600 12px/1 var(--font-sans);
+  letter-spacing: 0.3em;
+  color: var(--red-ink);
+  -webkit-text-stroke: 0 !important;
+  opacity: 1;
+}
+:root[data-static="true"] :is(.numeral, .numeral-label)::after {
+  content: "";
+  width: 48px;
+  height: 1px;
+  background: currentColor;
+}
+:root[data-static="true"] :is(.ch4-frame, .ch6-frame) .numeral {
+  color: rgb(255 255 255 / 0.9);
+}
+:root[data-static="true"] :is(.ch3-content, .ch7-content) .numeral {
+  color: var(--red-on-inverse);
+}
+:root[data-static="true"] :is(.ch2-title, .ch5-title, .ch6-title) {
+  margin: 0;
+  font-size: clamp(2.6rem, 1.2rem + 4vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+}
+
+/* Hero: type beside the studio photography */
+:root[data-static="true"] .ch1 {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: var(--sv-gap);
+  padding: calc(120px + 4vh) var(--sv-pad-x) var(--sv-pad-y);
+  background: var(--paper);
+  overflow: hidden;
+}
+:root[data-static="true"] .ch1-content {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 0 !important;
+  z-index: 1;
+}
+:root[data-static="true"] .ch1 .hero-title {
+  font-size: clamp(3rem, 1rem + 5vw, 6.6rem);
+  line-height: 0.95;
+}
+:root[data-static="true"] .ch1 .hero-sub {
+  max-width: 34ch;
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
+}
+:root[data-static="true"] .simple-hero-media {
+  grid-column: 2;
+  grid-row: 1;
+  display: block;
+  position: relative;
+  isolation: isolate;
+  margin: 0 0 0 auto;
+  width: min(100%, 560px);
+}
+:root[data-static="true"] .simple-hero-media::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 14% -7% -7% 22%;
+  background: var(--color-red);
+}
+:root[data-static="true"] .simple-hero-media img {
+  display: block;
+  width: 100%;
+}
+:root[data-static="true"] .simple-hero-main {
+  display: block;
+  width: 100%;
+}
+:root[data-static="true"] .simple-hero-main img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+:root[data-static="true"] .simple-hero-media .simple-hero-inset {
+  display: block;
+  position: absolute;
+  left: -16%;
+  bottom: -9%;
+  width: 40%;
+  border: 6px solid var(--paper);
+  box-shadow: 0 24px 50px -20px rgb(0 0 0 / 0.45);
+}
+:root[data-static="true"] .simple-hero-inset img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+/* 02 The Craft: the story beside the film */
+:root[data-static="true"] .ch2 .chapter-frame {
+  background: var(--paper);
+  border-top: 1px solid rgb(var(--on-paper-rgb) / 0.08);
+}
+:root[data-static="true"] .ch2-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  column-gap: var(--sv-gap);
+  align-items: start;
+}
+:root[data-static="true"] .ch2-copy > :not(.ch2-film) {
+  grid-column: 1;
+}
+:root[data-static="true"] .ch2-text {
+  margin: 1.6rem 0 0;
+  max-width: 44ch;
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
+  line-height: 1.65;
+}
+:root[data-static="true"] .ch2-film {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  justify-self: end;
+  width: min(100%, 440px);
+  margin: 0;
+}
+:root[data-static="true"] .ch2-film .loop-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* 03: the inverse band, portrait and the brand statement */
+:root[data-static="true"] .ch3 .chapter-frame {
+  background: var(--inverse);
+  color: var(--on-inverse);
+}
+:root[data-static="true"] .ch3-content {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  column-gap: var(--sv-gap);
+  align-items: center;
+  visibility: visible;
+}
+:root[data-static="true"] .ch3-portrait {
+  position: static !important;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: auto !important;
+  margin: 0;
+}
+:root[data-static="true"] .portrait-mount {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+:root[data-static="true"] .portrait-mount img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+:root[data-static="true"] .ch3-content > .numeral {
+  grid-column: 2;
+  align-self: end;
+}
+:root[data-static="true"] .ch3-line {
+  grid-column: 2;
+  align-self: start;
+  position: static !important;
+}
+:root[data-static="true"] .ch3-logo img {
+  width: clamp(160px, 18vw, 280px);
+}
+:root[data-static="true"] .ch3-text {
+  margin: 1.6rem 0 0;
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.7rem, 1rem + 2vw, 3rem);
+  line-height: 1.15;
+}
+
+/* 04 FUTURA: the story beside six features */
+:root[data-static="true"] .ch4-frame {
+  display: block !important;
+  background: var(--color-red);
+  color: var(--color-white);
+}
+:root[data-static="true"] .ch4-content {
+  display: grid !important;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  column-gap: var(--sv-gap);
+  align-items: start;
+}
+:root[data-static="true"] :is(.ch4-kicker, .ch4-title, .ch4-line) {
+  grid-column: 1;
+}
+:root[data-static="true"] .ch4-title {
+  font-size: clamp(3rem, 1rem + 5vw, 6.4rem);
+}
+:root[data-static="true"] .ch4-headline {
+  font-size: clamp(1.6rem, 1rem + 1.6vw, 2.6rem);
+}
+:root[data-static="true"] .ch4-intro {
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  max-width: 46ch;
+}
+:root[data-static="true"] .ch4-feat {
+  position: static !important;
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  margin: 0 !important;
+}
+:root[data-static="true"] .ch4-features {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 2.4rem;
+}
+:root[data-static="true"] .ch4-features li {
+  grid-row: auto !important;
+  grid-column: auto !important;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgb(255 255 255 / 0.4);
+  opacity: 1 !important;
+}
+:root[data-static="true"] .ch4-features strong {
+  font-size: 1.05rem;
+}
+:root[data-static="true"] .ch4-feat-num {
+  color: rgb(255 255 255 / 0.9);
+}
+:root[data-static="true"] .products:focus-visible {
+  outline: 2px solid var(--on-paper);
+  outline-offset: 6px;
+}
+:root[data-static="true"] .ch4-features span:last-child {
+  font-size: 14.5px;
+}
+:root[data-static="true"] .ch4-source {
+  margin-top: 2rem;
+}
+
+/* 05 The Looks: a carousel */
+:root[data-static="true"] .ch5-frame {
+  display: block !important;
+  background: var(--paper);
+  padding-top: var(--sv-pad-y) !important;
+}
+:root[data-static="true"] .ch5-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  column-gap: var(--sv-gap);
+  align-items: end;
+}
+:root[data-static="true"] .ch5-head > .numeral {
+  grid-column: 1 / -1;
+}
+:root[data-static="true"] .ch5-intro {
+  margin: 0;
+  max-width: 40ch;
+  justify-self: end;
+  line-height: 1.6;
+}
+:root[data-static="true"] .showcase {
+  min-width: 0;
+  margin-top: clamp(28px, 4vw, 56px);
+}
+:root[data-static="true"] .showcase-controls {
+  justify-content: flex-end;
+}
+:root[data-static="true"] .products {
+  display: flex !important;
+  gap: clamp(16px, 2vw, 28px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--sv-pad-x);
+  margin: 0 calc(var(--sv-pad-x) * -1);
+  padding: 0 var(--sv-pad-x) 12px;
+  scrollbar-width: none;
+}
+:root[data-static="true"] .products::-webkit-scrollbar {
+  display: none;
+}
+:root[data-static="true"] .product {
+  flex: 0 0 clamp(260px, 30vw, 400px);
+  scroll-snap-align: start;
+}
+:root[data-static="true"] .product-card {
+  display: grid;
+  grid-template-columns: 1fr !important;
+  gap: 1.1rem;
+}
+:root[data-static="true"] .product-photo {
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  aspect-ratio: 4 / 5 !important;
+}
+:root[data-static="true"] .product-info .product-count {
+  display: none;
+}
+:root[data-static="true"] .product-name {
+  margin: 0;
+  font-size: clamp(1.6rem, 1.1rem + 1vw, 2.2rem);
+}
+:root[data-static="true"] .look-text {
+  margin-top: 0.5rem;
+  max-width: 34ch;
+}
+
+/* 06 Lookbook: a staggered collage on red */
+:root[data-static="true"] .ch6-frame {
+  display: block !important;
+  background: var(--color-red) !important;
+  color: var(--color-white);
+  padding: var(--sv-pad-y) var(--sv-pad-x) !important;
+}
+:root[data-static="true"] .ch6-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  column-gap: var(--sv-gap);
+  align-items: end;
+  justify-items: start;
+  text-align: left;
+}
+:root[data-static="true"] .ch6-intro > .numeral {
+  grid-column: 1 / -1;
+}
+:root[data-static="true"] .ch6-text {
+  margin: 0;
+  max-width: 38ch;
+  justify-self: end;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.2rem);
+  line-height: 1.6;
+}
+:root[data-static="true"] .ch6-spread {
+  display: grid !important;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  grid-template-rows: auto;
+  gap: clamp(16px, 2.4vw, 36px);
+  align-items: start;
+  padding: 0 !important;
+  margin-top: clamp(36px, 5vw, 72px) !important;
+}
+:root[data-static="true"] .ch6-spread .look {
+  grid-column: auto !important;
+  grid-row: auto !important;
+}
+:root[data-static="true"] .ch6-spread .look-2 {
+  margin-top: clamp(40px, 9vw, 140px);
+}
+:root[data-static="true"] .ch6-spread .look-3 {
+  margin-top: clamp(20px, 4vw, 60px);
+}
+:root[data-static="true"] .ch6-spread .look-mount {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 4 / 5;
+}
+:root[data-static="true"] .ch6-spread .look-1 .look-mount {
+  aspect-ratio: 3 / 4;
+}
+:root[data-static="true"] .look-caption {
+  max-width: 34ch;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* 07 The promise: centred on the inverse ground */
+:root[data-static="true"] .ch7-frame {
+  display: block !important;
+  background: var(--inverse) !important;
+  color: var(--on-inverse);
+  padding: calc(var(--sv-pad-y) * 1.2) var(--sv-pad-x) !important;
+}
+:root[data-static="true"] .ch7-content {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  max-width: 980px;
+  margin: 0 auto !important;
+}
+:root[data-static="true"] .ch7-title {
+  font-size: clamp(3rem, 1rem + 6vw, 7.4rem);
+  line-height: 0.95;
+}
+:root[data-static="true"] .ch7-sub {
+  margin: 1.8rem auto 0;
+  max-width: 44ch;
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
+}
+:root[data-static="true"] .ch7-content .hero-ctas {
+  justify-content: center;
+  margin-top: 2.4rem;
+}
+
+/* Phones and narrow tablets: one column, photography first */
+@media (max-width: 900px) {
+  :root[data-static="true"] .ch1 {
+    grid-template-columns: 1fr;
+    gap: 3.4rem;
+    padding-top: 136px;
+  }
+  :root[data-static="true"] .simple-hero-media {
+    grid-column: 1;
+    grid-row: 2;
+    width: calc(100% - 8%);
+    margin: 0 auto 0 0;
+  }
+  :root[data-static="true"] .simple-hero-media::before {
+    inset: 18% -6% -6% 30%;
+  }
+  :root[data-static="true"] .simple-hero-media .simple-hero-inset {
+    left: auto;
+    right: -4%;
+    bottom: -10%;
+    width: 38%;
+  }
+  :root[data-static="true"] :is(.ch2-copy, .ch3-content, .ch4-content, .ch5-head, .ch6-intro) {
+    grid-template-columns: 1fr !important;
+  }
+  :root[data-static="true"] :is(.ch2-film, .ch3-portrait, .ch3-line, .ch3-content > .numeral, .ch4-feat) {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+  :root[data-static="true"] .ch2-film {
+    justify-self: start;
+    width: 100%;
+    margin-top: 2.4rem;
+  }
+  :root[data-static="true"] .ch3-portrait {
+    margin-bottom: 2.4rem;
+  }
+  :root[data-static="true"] .ch4-feat {
+    margin-top: 2.6rem !important;
+  }
+  :root[data-static="true"] .ch4-features {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+  :root[data-static="true"] :is(.ch5-intro, .ch6-text) {
+    justify-self: start;
+    margin-top: 1.2rem;
+  }
+  :root[data-static="true"] .product {
+    flex-basis: 78vw;
+  }
+  :root[data-static="true"] .showcase-controls {
+    justify-content: space-between;
+  }
+  :root[data-static="true"] .ch6-spread {
+    grid-template-columns: 1fr 1fr;
+  }
+  :root[data-static="true"] .ch6-spread .look-1 {
+    grid-column: 1 / -1 !important;
+  }
+  :root[data-static="true"] .ch6-spread .look-2,
+  :root[data-static="true"] .ch6-spread .look-3 {
+    margin-top: 0;
+  }
+  :root[data-static="true"] .ch6-spread .look-3 {
+    margin-top: 2.4rem;
+  }
+}

@@ -54,6 +54,24 @@ export function ChaptersPage({ assetBase = "/" }: { assetBase?: string }) {
               </a>
             </div>
           </div>
+          {/* Simple view only: the hero is the studio photography (decorative here; the same
+              photos are described in the studio edit). Lazy, so the immersive view never loads it. */}
+          <div className="simple-hero-media" aria-hidden="true">
+            <StillPicture
+              still={{ base: "photo-studio-auburn-side", source: "Drive", alt: "", width: 1023, height: 1537 }}
+              base={assetBase}
+              className="simple-hero-main"
+              sizes="(max-width: 900px) 100vw, 40vw"
+              widths={[480, 960]}
+            />
+            <StillPicture
+              still={{ base: "photo-studio-golden-curls", source: "Drive", alt: "", width: 718, height: 1080 }}
+              base={assetBase}
+              className="simple-hero-inset"
+              sizes="(max-width: 900px) 40vw, 16vw"
+              widths={[480, 960]}
+            />
+          </div>
           <div className="scroll-cue" data-scroll-cue aria-hidden="true">
             <span>Scroll</span>
             <i />

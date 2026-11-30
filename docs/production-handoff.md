@@ -133,3 +133,15 @@ Source: `main`, merged from `claude/cool-ramanujan-0ln9mf` via [Slay-Braids/slay
 - **Privacy policy:** a plain-language draft for management to review (with a lawyer) is in Claude Docs. It is not on the site yet.
 - **Samsung Internet:** it still darkened the page after Update 4. The dark tokens are now also set under `@media (prefers-color-scheme: dark)` in the stylesheet, which Samsung Internet is believed to look for before forcing its own dark mode. Chrome's forced dark was already handled; Samsung Internet itself cannot be tested here and needs a check on a real phone.
 - **FUTURA features on phones:** shown in two pages (01–03, then 04–06) as you scroll, so the list fits the screen even with large text settings.
+
+## Update 6 (30 Nov 2026): the simple view, its own design
+- **Why:** the owner found the simple view looked like "a throw up of immersive view": cropped 3D stills, full-screen frames with gaps, scroll instructions, outline numerals.
+- **Now an editorial layout of its own:**
+  - Studio-photography hero (main photo, inset photo, red block).
+  - The Craft beside its film.
+  - An inverse band with the portrait and the brand statement.
+  - FUTURA on red, with the six features in a grid.
+  - The Looks as a swipeable carousel. Previous and Next slide it, the counter follows, and it is keyboard-focusable.
+  - A staggered lookbook collage on red, then the promise centred on the inverse ground.
+- **Same content and accessibility tree as the immersive view; both themes.** No 3D stills or page edge are used or downloaded in the simple view. The anchor still stays only as the immersive view's first frame.
+- **Who sees it:** anyone who picks the simple view (menu or footer), phones that start in it (weak devices, 2G), reduced motion, and any step down from the 3D.

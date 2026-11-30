@@ -216,19 +216,25 @@ test.describe("live chapters", () => {
 });
 
 test.describe("static and reduced-motion spreads", () => {
-  test("stills from the locked scene, every chapter visible, the page drawn once", async ({
+  // v5 (30 Nov 2026): the simple view is its own editorial layout: photography, type and colour
+  // bands, with no 3D stills and no page edge (the immersive view's frozen frames are gone).
+  test("editorial layout: studio photography, no 3D stills, every chapter visible", async ({
     page,
   }) => {
     await page.goto("/?reduced=1");
     await expect(page.locator("html")).toHaveAttribute("data-static", "true");
-    await expect(page.locator("[data-ch2-frame] .spread-still img")).toHaveCount(1);
-    await expect(page.locator("[data-ch3-frame] .spread-still img")).toHaveCount(1);
+    await expect(page.locator(".spread-still, .paper-static")).toHaveCount(0);
+    await expect(page.locator(".stage")).toBeHidden();
+    const hero = page.locator(".simple-hero-main img");
+    await expect(hero).toBeVisible();
+    await expect.poll(() => hero.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
     // Reduced motion: the craft film shows its poster and never plays by itself.
     await expect(page.locator("#ch2 video")).toHaveAttribute("poster", /craft-poster/);
     expect(await page.locator("#ch2 video").evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
     await page.locator("#ch3").scrollIntoViewIfNeeded();
-    await expect(page.locator("[data-ch3-frame] .paper-static path").first()).toBeAttached();
     await expect(page.locator(".ch3-portrait")).toHaveCSS("opacity", "1");
+    // Nothing is wider than the screen (the looks carousel scrolls inside itself).
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     // The live chapters (and with them the scene) are never created in the static spreads.
     expect(await page.evaluate(() => "__chapters" in window)).toBe(false);
   });

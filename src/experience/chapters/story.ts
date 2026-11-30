@@ -325,11 +325,11 @@ export const PAGE_COLOR: Record<PageState["guide"], World> = {
   ch4: pageColor("ch4"),
   ch6: pageColor("ch6"),
 };
-/** Each chapter's world in the simple view (matches the live story). */
+/** Each chapter's ground in the simple view (v5 editorial: Chapter 3 is an inverse band). */
 export const CHAPTER_TONE: Record<string, Tone> = {
   top: "paper",
   ch2: "paper",
-  ch3: "paper",
+  ch3: "inverse",
   ch4: "red",
   ch5: "paper",
   ch6: "red",

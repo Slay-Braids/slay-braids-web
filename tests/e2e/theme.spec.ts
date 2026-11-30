@@ -63,7 +63,7 @@ test("live 3D: the dark theme starts on the black world and matches its still", 
   test.slow(!!process.env.CI, "SwiftShader on a 2-core CI runner");
   const ctx = await browser.newContext({ ...info.project.use, colorScheme: "dark" });
   const page = await ctx.newPage();
-  const hide = `.grain, header, main, [data-testid=banner] { visibility: hidden !important; } .stage canvas { transition: none !important; }`;
+  const hide = `.grain, header, main, [data-testid=banner], .wa-float { visibility: hidden !important; } .stage canvas { transition: none !important; } :root[data-static="true"] .stage { display: block !important; }`;
   await page.goto("/?tier=C");
   await page.waitForFunction(() => document.querySelector<HTMLImageElement>(".stage img")?.complete);
   await page.addStyleTag({ content: hide });
