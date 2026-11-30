@@ -3326,6 +3326,13 @@ address {
 :root[data-static="true"] .ch4-features strong {
   font-size: 1.05rem;
 }
+:root[data-static="true"] .ch4-feat-num {
+  color: rgb(255 255 255 / 0.9);
+}
+:root[data-static="true"] .products:focus-visible {
+  outline: 2px solid var(--on-paper);
+  outline-offset: 6px;
+}
 :root[data-static="true"] .ch4-features span:last-child {
   font-size: 14.5px;
 }

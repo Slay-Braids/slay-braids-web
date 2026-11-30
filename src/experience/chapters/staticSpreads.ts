@@ -38,6 +38,8 @@ export function initStaticSpreads(root: HTMLElement, _orientation: Orientation) 
     if (el) el.removeAttribute("style");
   }
   root.querySelectorAll<HTMLElement>("[data-product]").forEach((p) => (p.dataset.active = "true"));
+  // The looks carousel scrolls sideways: keyboard users can focus it and use the arrow keys.
+  root.querySelector<HTMLElement>(".products")?.setAttribute("tabindex", "0");
 
   // Header and index take the colour of what lies under them (as in the live chapters).
   const parts = [".logo-slot", ".header-actions", "[data-chapter-index]"]
