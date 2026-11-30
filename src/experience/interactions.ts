@@ -68,7 +68,13 @@ export function initInteractions(root: HTMLElement) {
       const i = Number(a.dataset.look);
       e.preventDefault();
       if (isLive()) scrollToVh(productVh(orientation(), i));
-      else document.querySelector(`[data-product='${i}']`)?.scrollIntoView({ block: "center" });
+      else {
+        // Simple view: bring the Looks into view and slide the carousel to that look.
+        const item = document.querySelector<HTMLElement>(`[data-product='${i}']`);
+        const first = document.querySelector<HTMLElement>("[data-product='0']");
+        item?.closest("[data-showcase]")?.scrollIntoView({ block: "start" });
+        if (item && first) item.parentElement?.scrollTo({ left: item.offsetLeft - first.offsetLeft });
+      }
       const h = document.getElementById(`look-${String(i + 1).padStart(2, "0")}-name`);
       if (h) {
         h.setAttribute("tabindex", "-1");
@@ -152,8 +158,13 @@ function initShowcase(root: HTMLElement) {
     const i = Math.min(items.length - 1, Math.max(0, active() + d));
     if (isLive()) scrollToVh(productVh(orientation(), i), true);
     else if (isStatic()) {
+      // Simple view: the looks are a carousel; slide it to the look (the page does not move).
       cursor = i;
-      items[i]?.scrollIntoView({ block: "center", behavior: reducedMotion() ? "auto" : "smooth" });
+      const track = items[i]?.parentElement;
+      if (track && items[i]) {
+        const left = items[i]!.offsetLeft - (items[0]?.offsetLeft ?? 0);
+        track.scrollTo({ left, behavior: reducedMotion() ? "auto" : "smooth" });
+      }
       if (counter) counter.textContent = String(i + 1).padStart(2, "0");
     } else {
       // Not live yet (still loading): the controls still work on the DOM.
@@ -163,6 +174,29 @@ function initShowcase(root: HTMLElement) {
   };
   sc.querySelector("[data-prev]")?.addEventListener("click", () => go(-1));
   sc.querySelector("[data-next]")?.addEventListener("click", () => go(1));
+  // Simple view: swiping the carousel keeps the counter (and the buttons' starting point) in step.
+  const track = items[0]?.parentElement;
+  let raf = 0;
+  track?.addEventListener(
+    "scroll",
+    () => {
+      if (!isStatic()) return;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const x0 = items[0]!.offsetLeft;
+        let best = 0;
+        items.forEach((p, k) => {
+          if (Math.abs(p.offsetLeft - x0 - track.scrollLeft) < Math.abs(items[best]!.offsetLeft - x0 - track.scrollLeft)) best = k;
+        });
+        if (best !== cursor) {
+          cursor = best;
+          if (counter) counter.textContent = String(best + 1).padStart(2, "0");
+          if (status) status.textContent = `Look ${best + 1} of ${items.length}`;
+        }
+      });
+    },
+    { passive: true },
+  );
   // Enquire about a product: preselect the topic and note the product and shade.
   sc.querySelectorAll<HTMLAnchorElement>("[data-enquire-product]").forEach((a) =>
     a.addEventListener("click", () => {

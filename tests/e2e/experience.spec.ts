@@ -7,8 +7,11 @@ import sharp from "sharp";
  * pixel continuity, NOT real-device frame rates — those come from the real-device protocol.
  */
 
+// The simple view hides the stage (its own layout has no 3D still); these tests use tier C only
+// to get the anchor still on screen, so they show the stage again.
 const ISOLATE_STAGE = `
-  .grain, header, main, [data-testid=banner], body > div > p { visibility: hidden !important; }
+  .grain, header, main, [data-testid=banner], body > div > p, .wa-float { visibility: hidden !important; }
+  :root[data-static="true"] .stage { display: block !important; }
   .stage canvas { transition: none !important; }
 `;
 
