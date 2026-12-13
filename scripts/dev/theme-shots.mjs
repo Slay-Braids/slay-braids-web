@@ -20,7 +20,7 @@ for (const theme of only ? [only] : ["light", "dark"])
     await p.goto(base + "/?tier=A&nodowngrade=1");
     await p.waitForFunction(() => window.__slay?.live === true, null, { timeout: 120000 });
     for (const v of STOPS[name]) {
-      await p.evaluate((v) => scrollTo(0, v * parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--vh"))), v);
+      await p.evaluate((v) => scrollTo(0, (window.__story?.toPage(v) ?? v) * parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--vh"))), v);
       await p.waitForTimeout(2600);
       await p.screenshot({ path: `${out}/${theme}-${name}-${String(v).padStart(4, "0")}.png` });
     }

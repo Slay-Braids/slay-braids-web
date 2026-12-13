@@ -14,7 +14,7 @@ async function waitLive(page: Page) {
 async function scrollVh(page: Page, vh: number) {
   await page.evaluate((v) => {
     const px = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--vh"));
-    window.scrollTo(0, v * px);
+    window.scrollTo(0, ((window as unknown as { __story?: { toPage(v: number): number } }).__story?.toPage(v) ?? v) * px);
   }, vh);
   // Two rendered frames after the scroll (SwiftShader frames are slow).
   await page.waitForFunction(
@@ -48,8 +48,10 @@ test.describe("document structure and accessibility", () => {
       .evaluateAll((hs) => hs.map((h) => `${h.tagName}:${h.textContent?.trim()}`));
     expect(headings[0]).toMatch(/^H1:Premium look\./);
     // Production: real headings, the craft film and the portrait replace the placeholder copy.
-    expect(headings[1]).toBe("H2:The Craft");
-    expect(headings[2]).toBe("H2:The Unbraiding");
+    // Section 2 is the hair catalogue (13 Dec 2026), then the chapters continue.
+    expect(headings[1]).toBe("H2:Shop the hair");
+    expect(headings[2]).toBe("H2:The Craft");
+    expect(headings[3]).toBe("H2:The Unbraiding");
     await expect(page.locator("main #ch2 video[data-loop-video]")).toHaveCount(1);
     await expect(page.locator("main #ch3 figure img")).toHaveCount(1);
     await expect(page.getByRole("link", { name: "SLAY BRAIDS, home" })).toBeVisible();
@@ -170,14 +172,14 @@ test.describe("live chapters", () => {
 
     await page.evaluate((v) => {
       const px = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--vh"));
-      window.scrollTo(0, v * px);
+      window.scrollTo(0, ((window as unknown as { __story?: { toPage(v: number): number } }).__story?.toPage(v) ?? v) * px);
     }, L.cover);
     await expect(page.locator("#experience")).toHaveAttribute("data-render-paused", "true", {
       timeout: 30_000,
     });
     await page.evaluate((v) => {
       const px = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--vh"));
-      window.scrollTo(0, v * px);
+      window.scrollTo(0, ((window as unknown as { __story?: { toPage(v: number): number } }).__story?.toPage(v) ?? v) * px);
     }, L.back);
     await expect(page.locator("#experience")).toHaveAttribute("data-render-paused", "false", {
       timeout: 30_000,

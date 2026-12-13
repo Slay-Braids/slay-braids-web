@@ -22,7 +22,7 @@ for (const [name, opts, stops] of [
   const st = await p.evaluate(() => ({ tier: window.__slay.tier, reason: window.__slay.tierReason, marks: window.__slay.marks }));
   console.log(name, "tier", st.tier, "|", st.reason, "| handoffDone", st.marks.handoffDone, "ms");
   for (const v of stops) {
-    await p.evaluate((v) => scrollTo(0, v * parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--vh"))), v);
+    await p.evaluate((v) => scrollTo(0, (window.__story?.toPage(v) ?? v) * parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--vh"))), v);
     await p.waitForTimeout(2500);
     await p.screenshot({ path: `${outDir}/${name}-${String(v).padStart(4, "0")}.png` });
   }

@@ -46,7 +46,7 @@ for (const vp of VIEWPORTS) {
     for (const [where, v] of Object.entries(AT[vp.o])) {
       const items = await page.evaluate(async (v) => {
         const vh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--vh"));
-        scrollTo(0, v * vh);
+        scrollTo(0, (window.__story?.toPage(v) ?? v) * vh);
         const frames = (n) =>
           new Promise((r) => {
             const f = () => (n-- ? requestAnimationFrame(f) : r());
