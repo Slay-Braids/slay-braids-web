@@ -145,3 +145,23 @@ Source: `main`, merged from `claude/cool-ramanujan-0ln9mf` via [Slay-Braids/slay
   - A staggered lookbook collage on red, then the promise centred on the inverse ground.
 - **Same content and accessibility tree as the immersive view; both themes.** No 3D stills or page edge are used or downloaded in the simple view. The anchor still stays only as the immersive view's first frame.
 - **Who sees it:** anyone who picks the simple view (menu or footer), phones that start in it (weak devices, 2G), reduced motion, and any step down from the 3D.
+
+## Update 7 (13 Dec 2026): the hair catalogue
+- **Section 2 of the home page**, straight after the hero: "Shop the hair".
+  - Filters by texture (straight, body wave, spiral curl, curly). The first 8 bundles show, then "Show all 28 colours".
+  - Each card shows the picture, a video badge where there is a video, the title, colour and texture, "Price on request" and the code.
+- **A page per bundle** (`/hair/sb-01` … `/hair/sb-28`):
+  - Gallery: the photo, plus the bundle video where there is one.
+  - Title, colour, texture and "Price on request" (with "Ask us for today's price").
+  - "Order on WhatsApp" opens a chat with a message naming the bundle's code. Also "Ask a question".
+  - About, Details (code, colour, texture, "Length, packs and price: ask us on WhatsApp"), How to order, previous/next colour, more of the same texture, and the footer with contacts.
+  - No cart and no payment yet. When Paystack is ready, "Add to bag" and checkout go on these pages; each bundle already has a stable code and a `price` field.
+- **Names and prices:**
+  - Bundles are "Colour NN" until SLAY BRAIDS sends the colour names: fill `name` in `src/content/catalogue.ts`.
+  - The colour and texture shown are plain descriptions of the pictures, not product names.
+  - The numbered sheet for naming is `docs/catalogue-colour-sheet.jpg`. Prices go in `price` (naira).
+- **Media:**
+  - 24 bundle photos and 15 bundle videos from the Drive (8–13 Dec), resized only, with no grading and audio removed: `public/media/catalogue/`, provenance in `manifest.json`, script `scripts/encode-catalogue.mjs`.
+  - Videos were paired with photos only where colour and texture match without doubt. Four bundles have a video but no photo (SB-04, SB-26, SB-27, SB-28) and use a frame of the video.
+  - About 18 more bundle videos are not used yet, and neither are the install videos (IMG_2829–2870) or the finished-look videos (IMG_2909–3018).
+- **Immersive view:** the catalogue is opaque and above the 3D. While it passes, the story waits at the end of the hero, rendering pauses while it covers the screen, and afterwards the story continues exactly where it stopped (`watchStoryGap` in `src/experience/chapters/viewport.ts`). Links, rotation and tests go through the same map.

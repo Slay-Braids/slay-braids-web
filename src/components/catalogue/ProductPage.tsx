@@ -30,7 +30,7 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
   const next = BUNDLES[(i + 1) % BUNDLES.length]!;
   return (
     <div className="shop" data-shop>
-      <a href="#product-title" className="skip-link">
+      <a href="#pdp-title" className="skip-link">
         Skip to the product
       </a>
       <header className="shop-header">
@@ -73,25 +73,25 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
           </ol>
         </nav>
 
-        <article className="product" aria-labelledby="product-title">
-          <div className="product-gallery" data-gallery>
-            <div className="product-stage">
-              <div className="product-view" data-view="photo">
+        <article className="pdp" aria-labelledby="pdp-title">
+          <div className="pdp-gallery" data-gallery>
+            <div className="pdp-stage">
+              <div className="pdp-view" data-view="photo">
                 <BundlePicture bundle={bundle} sizes="(max-width: 900px) 100vw, 46vw" eager />
               </div>
               {bundle.video && (
-                <div className="product-view" data-view="video" hidden>
+                <div className="pdp-view" data-view="video" hidden>
                   <BundleVideo bundle={bundle} />
                 </div>
               )}
             </div>
             {bundle.video && (
-              <div className="product-thumbs" role="group" aria-label="Views">
-                <button type="button" className="product-thumb" data-show="photo" aria-pressed="true">
+              <div className="pdp-thumbs" role="group" aria-label="Views">
+                <button type="button" className="pdp-thumb" data-show="photo" aria-pressed="true">
                   <BundlePicture bundle={bundle} sizes="72px" alt="" />
                   <span>Photo</span>
                 </button>
-                <button type="button" className="product-thumb" data-show="video" aria-pressed="false">
+                <button type="button" className="pdp-thumb" data-show="video" aria-pressed="false">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={`/media/catalogue/${bundle.code}-poster.webp`} alt="" width={72} height={128} loading="lazy" />
                   <span>Video</span>
@@ -100,17 +100,17 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
             )}
           </div>
 
-          <div className="product-info">
-            <p className="product-kicker">SLAY BRAIDS · {bundle.texture}</p>
-            <h1 id="product-title" className="product-title font-display">
+          <div className="pdp-info">
+            <p className="pdp-kicker">SLAY BRAIDS · {bundle.texture}</p>
+            <h1 id="pdp-title" className="pdp-title font-display">
               {title}
             </h1>
-            <p className="product-look">{bundle.look}</p>
-            <p className="product-price">
+            <p className="pdp-look">{bundle.look}</p>
+            <p className="pdp-price">
               {priceLabel(bundle)}
-              {bundle.price == null && <span className="product-price-note">Ask us for today&apos;s price on WhatsApp.</span>}
+              {bundle.price == null && <span className="pdp-price-note">Ask us for today&apos;s price on WhatsApp.</span>}
             </p>
-            <div className="product-actions">
+            <div className="pdp-actions">
               <a href={waOrder(bundle)} target="_blank" rel="noopener noreferrer" className="btn-primary btn-wa">
                 <ChatIcon size={20} />
                 Order on WhatsApp
@@ -121,7 +121,7 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
               </a>
             </div>
 
-            <section className="product-section" aria-labelledby="about-title">
+            <section className="pdp-section" aria-labelledby="about-title">
               <h2 id="about-title">About</h2>
               <p>
                 {bundle.look} {bundle.texture.toLowerCase()} hair from SLAY BRAIDS, shown as one bundle in the hand
@@ -130,9 +130,9 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
               </p>
             </section>
 
-            <section className="product-section" aria-labelledby="details-title">
+            <section className="pdp-section" aria-labelledby="details-title">
               <h2 id="details-title">Details</h2>
-              <dl className="product-details">
+              <dl className="pdp-details">
                 <div>
                   <dt>Code</dt>
                   <dd>{bundleCode(bundle)}</dd>
@@ -156,9 +156,9 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
               </dl>
             </section>
 
-            <section className="product-section" aria-labelledby="order-title">
+            <section className="pdp-section" aria-labelledby="order-title">
               <h2 id="order-title">How to order</h2>
-              <ol className="product-steps">
+              <ol className="pdp-steps">
                 {catalogue.howToOrder.map((s) => (
                   <li key={s}>{s}</li>
                 ))}
@@ -167,7 +167,7 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
           </div>
         </article>
 
-        <nav className="product-pager" aria-label="More colours">
+        <nav className="pdp-pager" aria-label="More colours">
           <Link href={bundleHref(prev)} rel="prev">
             <span aria-hidden="true">←</span> {bundleTitle(prev)}
           </Link>
@@ -177,7 +177,7 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
         </nav>
 
         {related.length > 0 && (
-          <section className="product-related" aria-labelledby="related-title">
+          <section className="pdp-related" aria-labelledby="related-title">
             <h2 id="related-title" className="font-display">
               More {bundle.texture.toLowerCase()}
             </h2>

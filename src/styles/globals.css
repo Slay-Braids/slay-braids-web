@@ -3840,27 +3840,27 @@ html:not(.js) .catalogue-filters {
 .shop-crumbs [aria-current] {
   color: var(--on-paper);
 }
-.product {
+.pdp {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
   gap: clamp(28px, 5vw, 80px);
   align-items: start;
 }
-.product-gallery {
+.pdp-gallery {
   position: sticky;
   top: 84px;
   display: grid;
   gap: 0.9rem;
 }
-.product-stage {
+.pdp-stage {
   overflow: hidden;
   background: rgb(var(--on-paper-rgb) / 0.06);
 }
-.product-view[hidden] {
+.pdp-view[hidden] {
   display: none;
 }
-.product-view img,
-.product-view video {
+.pdp-view img,
+.pdp-view video {
   display: block;
   width: 100%;
   height: auto;
@@ -3868,11 +3868,11 @@ html:not(.js) .catalogue-filters {
   object-fit: cover;
   object-position: 50% 30%;
 }
-.product-thumbs {
+.pdp-thumbs {
   display: flex;
   gap: 0.6rem;
 }
-.product-thumb {
+.pdp-thumb {
   display: grid;
   gap: 0.3rem;
   justify-items: center;
@@ -3883,7 +3883,7 @@ html:not(.js) .catalogue-filters {
   font: 500 12px/1 var(--font-sans);
   cursor: pointer;
 }
-.product-thumb img {
+.pdp-thumb img {
   display: block;
   width: 64px;
   height: 80px;
@@ -3891,81 +3891,81 @@ html:not(.js) .catalogue-filters {
   outline: 2px solid transparent;
   outline-offset: 2px;
 }
-.product-thumb[aria-pressed="true"] {
+.pdp-thumb[aria-pressed="true"] {
   color: var(--on-paper);
 }
-.product-thumb[aria-pressed="true"] img {
+.pdp-thumb[aria-pressed="true"] img {
   outline-color: var(--color-red);
 }
-.product-kicker {
+.pdp-kicker {
   margin: 0 0 0.8rem;
   font: 600 12px/1 var(--font-sans);
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--red-ink);
 }
-.product-title {
+.pdp-title {
   margin: 0;
   font-size: clamp(2.6rem, 1.2rem + 4vw, 4.8rem);
   line-height: 0.98;
 }
-.product-look {
+.pdp-look {
   margin: 0.7rem 0 0;
   font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
   color: var(--on-paper-2);
 }
-.product-price {
+.pdp-price {
   display: grid;
   gap: 0.3rem;
   margin: 1.6rem 0 0;
   font: 600 clamp(1.4rem, 1.1rem + 0.8vw, 1.9rem) / 1.1 var(--font-sans);
 }
-.product-price-note {
+.pdp-price-note {
   font-size: 14px;
   font-weight: 400;
   color: var(--on-paper-2);
 }
-.product-actions {
+.pdp-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
   margin: 1.6rem 0 0.6rem;
 }
-.product-section {
+.pdp-section {
   margin-top: 2.4rem;
   padding-top: 1.6rem;
   border-top: 1px solid rgb(var(--on-paper-rgb) / 0.12);
 }
-.product-section h2 {
+.pdp-section h2 {
   margin: 0 0 0.9rem;
   font: 600 12px/1 var(--font-sans);
   letter-spacing: 0.24em;
   text-transform: uppercase;
 }
-.product-section p {
+.pdp-section p {
   margin: 0;
   max-width: 52ch;
   line-height: 1.65;
   color: var(--on-paper-2);
 }
-.product-details {
+.pdp-details {
   display: grid;
   margin: 0;
 }
-.product-details div {
+.pdp-details div {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
   gap: 1rem;
   padding: 0.7rem 0;
   border-bottom: 1px solid rgb(var(--on-paper-rgb) / 0.08);
 }
-.product-details dt {
+.pdp-details dt {
   color: var(--on-paper-2);
 }
-.product-details dd {
+.pdp-details dd {
   margin: 0;
 }
-.product-steps {
+.pdp-steps {
   margin: 0;
   padding-left: 1.2rem;
   display: grid;
@@ -3973,7 +3973,7 @@ html:not(.js) .catalogue-filters {
   line-height: 1.6;
   color: var(--on-paper-2);
 }
-.product-pager {
+.pdp-pager {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
@@ -3981,7 +3981,7 @@ html:not(.js) .catalogue-filters {
   padding-top: 1.4rem;
   border-top: 1px solid rgb(var(--on-paper-rgb) / 0.12);
 }
-.product-pager a {
+.pdp-pager a {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -3990,10 +3990,10 @@ html:not(.js) .catalogue-filters {
   font-weight: 500;
   text-decoration: none;
 }
-.product-related {
+.pdp-related {
   margin-top: clamp(40px, 5vw, 72px);
 }
-.product-related h2 {
+.pdp-related h2 {
   margin: 0 0 1.6rem;
   font-size: clamp(1.8rem, 1.1rem + 2vw, 3rem);
 }
@@ -4001,14 +4001,14 @@ html:not(.js) .catalogue-filters {
   margin-top: 0;
 }
 @media (max-width: 900px) {
-  .product {
+  .pdp {
     grid-template-columns: 1fr;
   }
-  .product-gallery {
+  .pdp-gallery {
     position: static;
   }
-  .product-view img,
-  .product-view video {
+  .pdp-view img,
+  .pdp-view video {
     aspect-ratio: 4 / 5;
   }
 }
