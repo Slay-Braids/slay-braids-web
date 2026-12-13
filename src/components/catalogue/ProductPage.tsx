@@ -28,8 +28,20 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
   const i = BUNDLES.indexOf(bundle);
   const prev = BUNDLES[(i - 1 + BUNDLES.length) % BUNDLES.length]!;
   const next = BUNDLES[(i + 1) % BUNDLES.length]!;
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: `${title} (${bundle.look}, ${bundle.texture})`,
+    sku: bundleCode(bundle),
+    image: `https://slaybraids.vercel.app/media/catalogue/${bundle.code}-960.jpg`,
+    brand: { "@type": "Brand", name: "SLAY BRAIDS" },
+    ...(bundle.price != null
+      ? { offers: { "@type": "Offer", price: bundle.price, priceCurrency: "NGN", url: `https://slaybraids.vercel.app/hair/${bundle.code}` } }
+      : {}),
+  };
   return (
     <div className="shop" data-shop>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <a href="#pdp-title" className="skip-link">
         Skip to the product
       </a>
@@ -125,8 +137,8 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
               <h2 id="about-title">About</h2>
               <p>
                 {bundle.look} {bundle.texture.toLowerCase()} hair from SLAY BRAIDS, shown as one bundle in the hand
-                {bundle.video ? ", and in motion in the video" : ""}. Premium look, affordable price. Message us for the
-                lengths and packs available in this colour.
+                {bundle.video ? ", and in motion in the video" : ""}. Premium look, affordable price: {priceLabel(bundle)}.
+                Message us for the lengths and packs available in this colour.
               </p>
             </section>
 
@@ -150,7 +162,11 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
                   <dd>One bundle</dd>
                 </div>
                 <div>
-                  <dt>Length, packs and price</dt>
+                  <dt>Price</dt>
+                  <dd>{priceLabel(bundle)}</dd>
+                </div>
+                <div>
+                  <dt>Length and packs</dt>
                   <dd>Ask us on WhatsApp</dd>
                 </div>
               </dl>

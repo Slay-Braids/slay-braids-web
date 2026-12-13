@@ -23,23 +23,25 @@ test("the catalogue is section 2, straight after the hero, with every bundle", a
   const bw = BUNDLES.filter((b) => b.texture === "Body wave").length;
   await expect(page.locator("#catalogue .cat-card:not([hidden])")).toHaveCount(bw);
   await expect(page.locator('[data-filter="Body wave"]')).toHaveAttribute("aria-pressed", "true");
-  // No names or prices are invented: "Colour NN" and "Price on request" until SLAY BRAIDS sends them.
-  await expect(page.locator("#catalogue .cat-price").first()).toHaveText("Price on request");
+  // Names are not invented ("Colour NN" until SLAY BRAIDS sends them); the price is the owner's
+  // (13 Dec 2026: every hair ₦15,500).
+  for (const p of await page.locator("#catalogue .cat-price").allTextContents()) expect(p).toBe("₦15,500");
   await expect(page.locator("#catalogue .cat-title").first()).toHaveText("Colour 01");
 });
 
-test("every bundle has its page: picture, price on request, WhatsApp order with its code", async ({ page }) => {
+test("every bundle has its page: picture, price, WhatsApp order with its code", async ({ page }) => {
   for (const b of [BUNDLES[0]!, BUNDLES[4]!, BUNDLES[25]!]) {
     const r = await page.goto(`/hair/${b.code}`);
     expect(r?.status()).toBe(200);
     await expect(page.locator("h1")).toHaveText(`Colour ${b.code.slice(3)}`);
-    await expect(page.locator(".pdp-price")).toContainText("Price on request");
+    await expect(page.locator(".pdp-price")).toHaveText("₦15,500");
     const img = page.locator(".pdp-stage img").first();
     await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
     const order = page.getByRole("link", { name: /Order on WhatsApp/ });
     const href = decodeURIComponent((await order.getAttribute("href")) ?? "");
     expect(href).toMatch(/^https:\/\/wa\.me\/2349036857758\?text=/);
     expect(href).toContain(b.code.toUpperCase());
+    expect(href).toContain("₦15,500");
     // No cart, no payment form yet.
     await expect(page.locator("form, input")).toHaveCount(0);
     if (b.video) {

@@ -71,7 +71,8 @@ test.describe("structure", () => {
   test("no invented prices, contacts, testimonials or placeholder copy", async ({ page }) => {
     await page.goto("/?tier=C");
     const text = (await page.locator("body").innerText()).toLowerCase();
-    expect(text).not.toMatch(/[£$€₦]\s?\d/);
+    // The only price is the owner's (13 Dec 2026): every hair ₦15,500.
+    expect([...new Set(text.match(/[£$€₦]\s?[\d,]+/g) ?? [])]).toEqual(["₦15,500"]);
     // No email address. The only @-handles are the owner-verified social accounts (27 Nov 2026).
     const verified = ["@slayy_braids", "@futurabyslaybraids", "@slay.braids4", "@futura.by.slay"];
     const rest = verified.reduce((t, h) => t.split(h).join(""), text);
