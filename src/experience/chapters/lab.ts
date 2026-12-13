@@ -10,7 +10,7 @@ import type { LiveChapters, ChapterFrameInfo } from "./live";
 import { CHAPTER_LAYOUT, CH3, cameraTimeline } from "./cameraTimeline";
 import { GpuProbe, percentiles } from "./probe";
 import type { PaperToggles } from "./paper";
-import { vhPx } from "./viewport";
+import { vhPx, storyToPage } from "./viewport";
 
 export const ACCURACY = { p99: 2, max: 3 } as const; // CSS px, approved acceptance criteria
 
@@ -85,7 +85,7 @@ export function mountLab(chapters: LiveChapters) {
   const o = () => chapters.currentOrientation;
   const L = () => CHAPTER_LAYOUT[o()].ch3;
   const slider = q<HTMLInputElement>("slider");
-  const setPos = (rel: number) => scrollTo(0, (L()[0] + rel * (L()[1] - L()[0])) * vhPx());
+  const setPos = (rel: number) => scrollTo(0, storyToPage(L()[0] + rel * (L()[1] - L()[0])) * vhPx());
   slider.addEventListener("input", () => setPos(+slider.value / 1000));
   setPos(0.5);
 

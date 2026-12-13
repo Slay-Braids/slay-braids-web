@@ -38,8 +38,11 @@ export function measureStoryGap() {
   gapLen = el.offsetHeight / vh;
 }
 export const storyGap = () => ({ at: gapAt, len: gapLen });
-export const pageToStory = (v: number) => (v <= gapAt ? v : Math.max(gapAt, v - gapLen));
-export const storyToPage = (s: number) => (s < gapAt ? s : s + gapLen);
+// Rounded to a millionth of a vh, so a story position reached through the page lands exactly
+// (thresholds such as "Chapter 3 line at 60 %" compare with >=).
+const exact = (x: number) => Math.round(x * 1e6) / 1e6;
+export const pageToStory = (v: number) => (v <= gapAt ? v : exact(Math.max(gapAt, v - gapLen)));
+export const storyToPage = (s: number) => (s < gapAt ? s : exact(s + gapLen));
 /** The story position for the current scroll. */
 export const storyNow = () => pageToStory(scrollY / vhPx());
 

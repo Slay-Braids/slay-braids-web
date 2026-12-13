@@ -24,13 +24,13 @@ export function CatalogueSection({ assetBase = "/" }: { assetBase?: string }) {
       aria-labelledby="catalogue-title"
     >
       <div className="catalogue-inner">
-        <header className="catalogue-head">
+        <div className="catalogue-head">
           <p className="catalogue-kicker">{catalogue.kicker}</p>
           <h2 id="catalogue-title" className="catalogue-title font-display">
             {catalogue.title}
           </h2>
           <p className="catalogue-intro">{catalogue.intro}</p>
-        </header>
+        </div>
         <div className="catalogue-filters" role="group" aria-label="Filter by texture" data-catalogue-filters>
           <button type="button" className="cat-chip" data-filter="all" aria-pressed="true">
             All <span className="cat-chip-n">{BUNDLES.length}</span>
