@@ -17,6 +17,14 @@ const ISOLATE_STAGE = `
 
 async function stageShot(page: Page) {
   await page.addStyleTag({ content: ISOLATE_STAGE });
+  // The simple view hides the stage, so its still is shown here again: wait until it is decoded
+  // and painted before the screenshot.
+  await page.waitForFunction(() => {
+    const i = document.querySelector<HTMLImageElement>(".stage img");
+    return !!i && i.complete && i.naturalWidth > 0 && i.getBoundingClientRect().width > 0;
+  });
+  await page.evaluate(() => document.querySelector<HTMLImageElement>(".stage img")!.decode().catch(() => undefined));
+  await page.waitForTimeout(300);
   return page.screenshot({ animations: "disabled" });
 }
 

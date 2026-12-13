@@ -80,7 +80,10 @@ export function Header({ assetBase = "/" }: { assetBase?: string }) {
               ))}
             </ol>
           </nav>
-          <a href="#enquire" className="menu-enquire" onClick={close}>
+          <a href="#catalogue" className="menu-enquire" onClick={close}>
+            Shop the hair
+          </a>
+          <a href="#enquire" className="menu-enquire menu-wa" onClick={close}>
             Enquiries
           </a>
           <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="menu-enquire menu-wa">

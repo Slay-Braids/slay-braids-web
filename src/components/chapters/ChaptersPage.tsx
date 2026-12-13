@@ -2,6 +2,7 @@ import { AnchorStage } from "../AnchorStage";
 import { ExperienceBoot } from "../ExperienceBoot";
 import { Header } from "./Header";
 import { ChatIcon, WhatsAppButton } from "../WhatsApp";
+import { CatalogueSection } from "../catalogue/CatalogueSection";
 import { LoopVideo, Logo, StillPicture } from "../Media";
 import { contact, craft, enquiry, futura, whatsappHref, lookbook, looks, positioning, promise, unbraiding } from "@/content/site";
 import { craftClip, lookClips, lookbookMedia, portraitStudio, studioPhotos } from "@/content/media";
@@ -77,6 +78,9 @@ export function ChaptersPage({ assetBase = "/" }: { assetBase?: string }) {
             <i />
           </div>
         </section>
+
+        {/* Section 2 — the hair catalogue (owner request, 13 Dec 2026) */}
+        <CatalogueSection assetBase={assetBase} />
 
         {/* Chapter 2 — The Craft */}
         <section id="ch2" className="ch2 chapter" aria-labelledby="ch2-title">
@@ -415,6 +419,9 @@ export function ChaptersPage({ assetBase = "/" }: { assetBase?: string }) {
                   <a href={`#${c.id}`}>{c.name}</a>
                 </li>
               ))}
+              <li>
+                <a href="#catalogue">Shop the hair</a>
+              </li>
               <li>
                 <a href="#enquire">{enquiry.title}</a>
               </li>

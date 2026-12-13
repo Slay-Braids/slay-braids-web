@@ -8,7 +8,7 @@
  */
 import { initTheme } from "./theme";
 import { landingVh, productVh } from "./chapters/story";
-import { vhPx } from "./chapters/viewport";
+import { vhPx, storyToPage } from "./chapters/viewport";
 
 type LenisLike = { scrollTo: (y: number, o?: Record<string, unknown>) => void };
 
@@ -21,8 +21,9 @@ const reducedMotion = () =>
 
 /** Move the scroll position to `vh`. Instant jumps also snap the camera (no flight through
  *  every chapter); short moves (the showcase) glide. */
+/** Scroll to a story position (vh), past the catalogue's pause where needed. */
 export function scrollToVh(vh: number, glide = false) {
-  const top = Math.round(vh * vhPx());
+  const top = Math.round(storyToPage(vh) * vhPx());
   const lenis = (window as unknown as { __lenis?: LenisLike }).__lenis;
   if (glide && !reducedMotion()) {
     if (lenis) lenis.scrollTo(top, { duration: 1.1 });
@@ -104,6 +105,44 @@ export function initInteractions(root: HTMLElement) {
   initEnquiry(root);
   initViewToggle();
   initTheme();
+  initCatalogue(root);
+}
+
+/**
+ * The hair catalogue: texture filters and "Show all". The home page lists the first few bundles
+ * until the visitor asks for all of them or picks a texture (which shows every bundle of it).
+ */
+function initCatalogue(root: HTMLElement) {
+  const sec = root.querySelector<HTMLElement>("[data-catalogue]");
+  if (!sec) return;
+  const cards = [...sec.querySelectorAll<HTMLElement>(".cat-card")];
+  const chips = [...sec.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+  const more = sec.querySelector<HTMLButtonElement>("[data-catalogue-more]");
+  const status = sec.querySelector<HTMLElement>("[data-catalogue-status]");
+  const first = Number(sec.dataset.firstShown ?? 8);
+  let filter = "all";
+  let expanded = false;
+  const render = (announce = false) => {
+    const match = cards.filter((c) => filter === "all" || c.dataset.texture === filter);
+    const shown = filter === "all" && !expanded ? match.slice(0, first) : match;
+    for (const c of cards) c.hidden = !shown.includes(c);
+    if (more) more.hidden = shown.length === match.length;
+    for (const ch of chips) ch.setAttribute("aria-pressed", String(ch.dataset.filter === filter));
+    if (announce && status) status.textContent = `Showing ${shown.length} of ${match.length} ${filter === "all" ? "colours" : filter.toLowerCase()}`;
+    // The section's height changed: the immersive story re-measures its pause (viewport.ts).
+    dispatchEvent(new Event("slay:layout"));
+  };
+  for (const ch of chips)
+    ch.addEventListener("click", () => {
+      filter = ch.dataset.filter ?? "all";
+      render(true);
+    });
+  more?.addEventListener("click", () => {
+    expanded = true;
+    render(true);
+    cards[first]?.querySelector<HTMLElement>("a")?.focus();
+  });
+  render();
 }
 
 /**

@@ -19,7 +19,7 @@ async function waitLive(page: Page) {
 async function scrollVh(page: Page, vh: number) {
   await page.evaluate((v) => {
     const px = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--vh"));
-    window.scrollTo(0, v * px);
+    window.scrollTo(0, ((window as unknown as { __story?: { toPage(v: number): number } }).__story?.toPage(v) ?? v) * px);
   }, vh);
   await page.waitForFunction(
     (v) => Math.abs((window as unknown as W).__chapters.currentScene.scrollValue - v) < 0.6,
@@ -51,6 +51,7 @@ test.describe("structure", () => {
     expect(hs.filter((h) => h.startsWith("H1"))).toHaveLength(1);
     expect(hs.map((h) => h.split(":")[1]!.split(" ")[0])).toEqual([
       "Premium",
+      "Shop",
       "The",
       "The",
       "FUTURA",
@@ -64,7 +65,7 @@ test.describe("structure", () => {
     await expect(page.locator("[data-chapter-tick]")).toHaveCount(7);
     await expect(page.locator("main section.chapter")).toHaveCount(7);
     await expect(page.locator("[data-product]")).toHaveCount(4);
-    await expect(page.locator("footer nav a")).toHaveCount(8);
+    await expect(page.locator("footer nav a")).toHaveCount(9);
   });
 
   test("no invented prices, contacts, testimonials or placeholder copy", async ({ page }) => {
@@ -166,7 +167,7 @@ test.describe("live Chapters 4–7", () => {
     // Ch 4 opens on the page that closed Chapter 3: full cover, printed FUTURA, render paused.
     await page.evaluate((v) => {
       const px = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--vh"));
-      window.scrollTo(0, v * px);
+      window.scrollTo(0, ((window as unknown as { __story?: { toPage(v: number): number } }).__story?.toPage(v) ?? v) * px);
     }, A.cover);
     await expect(page.locator("#experience")).toHaveAttribute("data-render-paused", "true", { timeout: 30_000 });
     expect(await opacity(page, "[data-ch4-printed]")).toBeGreaterThan(0.99);
@@ -380,9 +381,10 @@ test.describe("resilience", () => {
     await scrollVh(page, productVh("portrait", 1)); // Chapter 5, look 2 (portrait)
     await page.setViewportSize({ width: 915, height: 412 });
     await page.waitForTimeout(2500);
-    const vh = await page.evaluate(
-      () => scrollY / parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--vh")),
-    );
+    const vh = await page.evaluate(() => {
+      const v = scrollY / parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--vh"));
+      return (window as unknown as { __story?: { toStory(v: number): number } }).__story?.toStory(v) ?? v;
+    });
     // The middle of look 2's step in portrait maps to the middle of look 2's step in landscape.
     expect(Math.abs(vh - productVh("landscape", 1))).toBeLessThan(3);
     await expect(page.locator("[data-product='1']")).toHaveAttribute("data-active", "true");

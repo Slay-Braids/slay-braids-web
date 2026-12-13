@@ -17,7 +17,7 @@ import { lookClips as products } from "../../content/media";
 import { GuideStrand, project } from "./guideStrand";
 import { DEFAULT_TOGGLES, Paper, type PaperToggles } from "./paper";
 import type { ChapterFlags } from "./flags";
-import { vhPx } from "./viewport";
+import { pageToStory, storyNow, vhPx } from "./viewport";
 
 export const PAPER_GAP = 7;
 const PAGE_FILL = { white: "#FFFFFF", red: "#C60D13", black: "#0A0A0A" } as const;
@@ -46,6 +46,7 @@ export class LiveChapters {
   private actions: HTMLElement | null;
   private index: HTMLElement | null;
   private opaque: HTMLElement | null;
+  private gapEl: HTMLElement | null;
   private groundSections: HTMLElement[];
   private ch3Content: HTMLElement | null;
   private ch4Printed: HTMLElement | null;
@@ -69,6 +70,7 @@ export class LiveChapters {
     this.actions = root.querySelector(".header-actions");
     this.index = root.querySelector("[data-chapter-index]");
     this.opaque = root.querySelector("[data-opaque]");
+    this.gapEl = root.querySelector("[data-story-gap]");
     this.groundSections = [...root.querySelectorAll<HTMLElement>("[data-ground-section]")];
     this.ch3Content = root.querySelector("[data-ch3-content]");
     this.ch4Printed = root.querySelector("[data-ch4-printed]");
@@ -85,7 +87,7 @@ export class LiveChapters {
         this.root.dataset.renderPaused = "false";
         this.resume?.();
       }
-      this.updateGrounds(scrollY / vhPx());
+      this.updateGrounds(storyNow());
     });
   }
   private offTheme: () => void;
@@ -131,7 +133,7 @@ export class LiveChapters {
   }
 
   setScrollPx(y: number, immediate = false) {
-    this.scene.setScrollVh(y / vhPx(), immediate || this.flags.noDamp);
+    this.scene.setScrollVh(pageToStory(y / vhPx()), immediate || this.flags.noDamp);
   }
 
   /** Frame times by chapter and for the Chapter 3 transition alone (performance HUD). */
@@ -255,7 +257,12 @@ export class LiveChapters {
    * does. Judged from the raw scroll position.
    */
   private covered() {
-    if (pageState(this.orientation, scrollY / vhPx())?.full) return true;
+    if (pageState(this.orientation, storyNow())?.full) return true;
+    // The catalogue (story gap) covering the whole screen.
+    if (this.gapEl) {
+      const r = this.gapEl.getBoundingClientRect();
+      if (r.top <= 0 && r.bottom >= innerHeight) return true;
+    }
     return !!this.opaque && this.opaque.getBoundingClientRect().top <= 0;
   }
 
@@ -263,7 +270,7 @@ export class LiveChapters {
     if (
       !this.paused &&
       this.covered() &&
-      Math.abs(this.scene.scrollValue - scrollY / vhPx()) < 0.5
+      Math.abs(this.scene.scrollValue - storyNow()) < 0.5
     ) {
       this.paused = true;
       this.scene.stop();
@@ -275,10 +282,10 @@ export class LiveChapters {
     this.setScrollPx(scrollY);
     if (this.paused) {
       // Rendering is paused but the page still scrolls: keep header and index in step.
-      this.driver.update(scrollY / vhPx());
-      const p = pageState(this.orientation, scrollY / vhPx());
+      this.driver.update(storyNow());
+      const p = pageState(this.orientation, storyNow());
       this.pageColor = p ? pageColor(p.guide, currentTheme()) : null;
-      this.updateGrounds(scrollY / vhPx());
+      this.updateGrounds(storyNow());
     }
     if (this.paused && !this.covered()) {
       this.paused = false;

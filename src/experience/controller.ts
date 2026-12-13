@@ -25,7 +25,7 @@ import {
 import { FRAMING, orientationFor } from "./framing";
 import type { Orientation } from "./cascade/geometry";
 import { parseChapterFlags } from "./chapters/flags";
-import { syncVh, vhPx } from "./chapters/viewport";
+import { measureStoryGap, storyGap, storyNow, storyToPage, syncVh, vhPx, watchStoryGap } from "./chapters/viewport";
 
 export interface PerfMarks {
   [key: string]: number | string | boolean | undefined;
@@ -157,7 +157,9 @@ async function startExperience(root: HTMLElement): Promise<void> {
     },
     { once: true },
   );
-  if (chapterFlags.vh != null) scrollTo(0, chapterFlags.vh * vhPx());
+  // The catalogue between the hero and Chapter 2: the story waits while it passes (viewport.ts).
+  watchStoryGap();
+  if (chapterFlags.vh != null) scrollTo(0, storyToPage(chapterFlags.vh) * vhPx());
   const chapters = new LiveChapters(root, scene, orientation, chapterFlags);
   (window as unknown as { __chapters?: unknown }).__chapters = chapters;
   await scene.prepare();
@@ -205,11 +207,17 @@ async function startExperience(root: HTMLElement): Promise<void> {
 
   // M3: rotation keeps the reader's place (chapter + progress), not the raw scroll offset.
   const { mapVh } = await import("./chapters/story");
-  let place = { o: orientation, vh: scrollY / vhPx() };
+  // Inside the catalogue, the place is how far through it the reader is.
+  const here = () => {
+    const g = storyGap();
+    const v = scrollY / vhPx();
+    return v > g.at && v < g.at + g.len ? (v - g.at) / g.len : null;
+  };
+  let place = { o: orientation, vh: storyNow(), inGap: here() };
   addEventListener(
     "scroll",
     () => {
-      if (orientationFor(innerWidth, innerHeight) === place.o) place = { o: place.o, vh: scrollY / vhPx() };
+      if (orientationFor(innerWidth, innerHeight) === place.o) place = { o: place.o, vh: storyNow(), inGap: here() };
     },
     { passive: true },
   );
@@ -217,9 +225,11 @@ async function startExperience(root: HTMLElement): Promise<void> {
     const o = orientationFor(innerWidth, innerHeight);
     if (o === place.o) return;
     syncVh(true);
+    measureStoryGap();
     const vh = mapVh(place.o, o, place.vh);
-    place = { o, vh };
-    scrollTo(0, vh * vhPx());
+    const g = storyGap();
+    place = { o, vh, inGap: place.inGap };
+    scrollTo(0, (place.inGap != null ? g.at + place.inGap * g.len : storyToPage(vh)) * vhPx());
   });
 
   let resizeTimer = 0;
