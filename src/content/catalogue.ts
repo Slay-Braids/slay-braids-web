@@ -6,8 +6,8 @@
  * - `name` stays null until SLAY BRAIDS sends the official colour names (the owner will). Until
  *   then a bundle is shown as "Colour NN", with a plain description of what the picture shows
  *   (`look`: colour as seen, `texture`: straight, body wave, spiral curl, curly).
- * - `price` stays null: no prices have been given. The page says "Price on request" and the
- *   order button opens WhatsApp with the bundle's code.
+ * - `price`: ₦15,500 for every bundle (owner, 13 Dec 2026: "All hair is 15,500 naira"). The order
+ *   button opens WhatsApp with the bundle's code. A bundle without a price says "Price on request".
  * - No fibre, length, weight or care claims are made per bundle.
  *
  * Ready for online ordering later (Paystack): each bundle has a stable code (`sb-01`…), a slug
@@ -30,12 +30,15 @@ export interface Bundle {
   video: boolean;
 }
 
+/** Owner, 13 Dec 2026: "All hair is 15,500 naira". */
+export const PRICE_NGN = 15500;
+
 const b = (n: number, look: string, texture: Texture, video = false): Bundle => ({
   code: `sb-${String(n).padStart(2, "0")}`,
   name: null,
   look,
   texture,
-  price: null,
+  price: PRICE_NGN,
   video,
 });
 
@@ -79,7 +82,7 @@ export const priceLabel = (x: Bundle) =>
   x.price == null ? "Price on request" : `₦${x.price.toLocaleString("en-NG")}`;
 /** WhatsApp message that names the bundle exactly. */
 export const orderText = (x: Bundle) =>
-  `Hello SLAY BRAIDS, I'd like to order ${bundleTitle(x)} (${bundleCode(x)}, ${x.look.toLowerCase()}, ${x.texture.toLowerCase()}). What's the price?`;
+  `Hello SLAY BRAIDS, I'd like to order ${bundleTitle(x)} (${bundleCode(x)}, ${x.look.toLowerCase()}, ${x.texture.toLowerCase()})${x.price == null ? ". What's the price?" : `, ${priceLabel(x)}.`}`;
 
 export const catalogue = {
   kicker: "The catalogue",
@@ -90,7 +93,7 @@ export const catalogue = {
   firstShown: 8,
   howToOrder: [
     "Message us on WhatsApp with the colour you want. The order button fills in its code for you.",
-    "We confirm the price, how you'll receive it, and payment with you in the chat.",
+    "We confirm your order, how you'll receive it, and payment with you in the chat.",
     "Online checkout is coming soon. Until then, every order is made on WhatsApp.",
   ],
 } as const;

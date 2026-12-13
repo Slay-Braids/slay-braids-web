@@ -165,3 +165,5 @@ Source: `main`, merged from `claude/cool-ramanujan-0ln9mf` via [Slay-Braids/slay
   - Videos were paired with photos only where colour and texture match without doubt. Four bundles have a video but no photo (SB-04, SB-26, SB-27, SB-28) and use a frame of the video.
   - About 18 more bundle videos are not used yet, and neither are the install videos (IMG_2829–2870) or the finished-look videos (IMG_2909–3018).
 - **Immersive view:** the catalogue is opaque and above the 3D. While it passes, the story waits at the end of the hero, rendering pauses while it covers the screen, and afterwards the story continues exactly where it stopped (`watchStoryGap` in `src/experience/chapters/viewport.ts`). Links, rotation and tests go through the same map.
+
+- **Price (owner, 13 Dec 2026):** every hair is ₦15,500 (`PRICE_NGN` in `src/content/catalogue.ts`). It appears on the cards, the bundle pages (price, About, Details), in the WhatsApp order message and in the pages' product data for search engines. To change one bundle, set its `price`.
