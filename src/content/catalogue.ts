@@ -16,6 +16,19 @@
 export type Texture = "Straight" | "Body wave" | "Spiral curl" | "Curly";
 export const TEXTURES: Texture[] = ["Straight", "Body wave", "Spiral curl", "Curly"];
 
+/**
+ * Product lines (owner, 14 Dec 2026): the catalogue's first level. FUTURA has textures (the
+ * second level); Attachments, Kinky and French curls are shown by colour only. Every bundle
+ * photographed so far is FUTURA; the other lines fill in as their pictures arrive.
+ */
+export type Line = "FUTURA" | "Attachments" | "Kinky" | "French curls";
+export const LINES: { line: Line; textures: boolean; empty: string }[] = [
+  { line: "FUTURA", textures: true, empty: "" },
+  { line: "Attachments", textures: false, empty: "Attachments are coming to the catalogue soon." },
+  { line: "Kinky", textures: false, empty: "Kinky hair is coming to the catalogue soon." },
+  { line: "French curls", textures: false, empty: "French curls are coming to the catalogue soon." },
+];
+
 export interface Bundle {
   /** Stable code: page address and order reference. */
   code: string;
@@ -23,7 +36,10 @@ export interface Bundle {
   name: string | null;
   /** The colour as it looks in the picture (a description, not a product name). */
   look: string;
-  texture: Texture;
+  /** The product line (first level of the catalogue). */
+  line: Line;
+  /** FUTURA only: straight, body wave, spiral curl or curly. Other lines are by colour. */
+  texture: Texture | null;
   /** In naira, when SLAY BRAIDS sets it. */
   price: number | null;
   /** Picture sets (public/media/catalogue/<key>-…), the first is the cover. */
@@ -44,7 +60,7 @@ const b = (
   texture: Texture,
   photos: string[],
   videos: string[] = [],
-): Bundle => ({ code, name, look, texture, price: PRICE_NGN, photos, videos, video: videos.length > 0 });
+): Bundle => ({ code, name, look, line: "FUTURA", texture, price: PRICE_NGN, photos, videos, video: videos.length > 0 });
 
 /**
  * Names, merges and removals: owner, 14 Dec 2026.
@@ -101,16 +117,19 @@ export const bundleCode = (x: Bundle) => x.code.toUpperCase();
  * picture helps tell bundles apart; once named, only the texture (the description could
  * contradict the name).
  */
-export const bundleSubtitle = (x: Bundle) => (x.name ? x.texture : `${x.look} · ${x.texture}`);
+export const bundleKind = (x: Bundle) => (x.texture ? `${x.line} · ${x.texture}` : x.line);
+export const bundleSubtitle = (x: Bundle) => (x.name ? bundleKind(x) : `${x.look} · ${bundleKind(x)}`);
 /** Plain words for the bundle (alt text, messages). */
-export const bundleWords = (x: Bundle) =>
-  x.name ? `${x.name} ${x.texture.toLowerCase()}` : `${x.look.toLowerCase()} ${x.texture.toLowerCase()}`;
+export const bundleWords = (x: Bundle) => {
+  const kind = x.texture ? `${x.line} ${x.texture.toLowerCase()}` : x.line;
+  return x.name ? `${x.name}, ${kind}` : `${x.look.toLowerCase()}, ${kind}`;
+};
 export const bundleHref = (x: Bundle, base = "/") => `${base}hair/${x.code}`;
 export const priceLabel = (x: Bundle) =>
   x.price == null ? "Price on request" : `₦${x.price.toLocaleString("en-NG")}`;
 /** WhatsApp message that names the bundle exactly. */
 export const orderText = (x: Bundle) =>
-  `Hello SLAY BRAIDS, I'd like to order ${bundleTitle(x)} (${bundleCode(x)}, ${x.name ? "" : `${x.look.toLowerCase()}, `}${x.texture.toLowerCase()})${x.price == null ? ". What's the price?" : `, ${priceLabel(x)}.`}`;
+  `Hello SLAY BRAIDS, I'd like to order ${x.line} ${bundleTitle(x)} (${bundleCode(x)}${x.name ? "" : `, ${x.look.toLowerCase()}`}${x.texture ? `, ${x.texture.toLowerCase()}` : ""})${x.price == null ? ". What's the price?" : `, ${priceLabel(x)}.`}`;
 
 export const catalogue = {
   kicker: "The catalogue",

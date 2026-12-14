@@ -18,11 +18,26 @@ test("the catalogue is section 2, straight after the hero, with every bundle", a
   await page.locator("[data-catalogue-more]").click();
   await expect(page.locator("#catalogue .cat-card:not([hidden])")).toHaveCount(BUNDLES.length);
   await expect(page.locator("[data-catalogue-more]")).toBeHidden();
-  // A texture filter shows every bundle of that texture, and only those.
+  // Ranges first (owner, 14 Dec 2026): All, FUTURA, Attachments, Kinky, French curls.
+  const ranges = await page.locator("[data-line-filter]").allTextContents();
+  expect(ranges.map((t) => t.replace(/\d+/g, "").trim())).toEqual(["All", "FUTURA", "Attachments", "Kinky", "French curls"]);
+  // The texture row appears only for FUTURA, and filters within it.
+  await expect(page.locator("[data-texture-filters]")).toBeHidden();
+  await page.locator('[data-line-filter="FUTURA"]').click();
+  await expect(page.locator("[data-texture-filters]")).toBeVisible();
+  await expect(page.locator("#catalogue .cat-card:not([hidden])")).toHaveCount(BUNDLES.filter((b) => b.line === "FUTURA").length);
   await page.locator('[data-filter="Body wave"]').click();
-  const bw = BUNDLES.filter((b) => b.texture === "Body wave").length;
+  const bw = BUNDLES.filter((b) => b.line === "FUTURA" && b.texture === "Body wave").length;
   await expect(page.locator("#catalogue .cat-card:not([hidden])")).toHaveCount(bw);
   await expect(page.locator('[data-filter="Body wave"]')).toHaveAttribute("aria-pressed", "true");
+  // A range with nothing photographed yet says so and points to WhatsApp; no texture row.
+  await page.locator('[data-line-filter="Kinky"]').click();
+  await expect(page.locator("[data-texture-filters]")).toBeHidden();
+  await expect(page.locator("#catalogue .cat-card:not([hidden])")).toHaveCount(0);
+  await expect(page.locator('[data-empty-line="Kinky"]')).toBeVisible();
+  await expect(page.locator('[data-empty-line="Kinky"] a')).toHaveAttribute("href", /^https:\/\/wa\.me\/2349036857758/);
+  await page.locator('[data-line-filter="all"]').click();
+  await expect(page.locator('[data-empty-line="Kinky"]')).toBeHidden();
   // Names are not invented ("Colour NN" until SLAY BRAIDS sends them); the price is the owner's
   // (13 Dec 2026: every hair ₦15,500).
   for (const p of await page.locator("#catalogue .cat-price").allTextContents()) expect(p).toBe("₦15,500");

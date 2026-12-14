@@ -174,3 +174,12 @@ Source: `main`, merged from `claude/cool-ramanujan-0ln9mf` via [Slay-Braids/slay
   - Same name and texture became one product with all its pictures: SB-09 + SB-10 (Honey Bliss), SB-15 + SB-16 (Champagne Glow), SB-19 + SB-20 + SB-21 (Amara Magic). The old pages redirect (`vercel.json`).
   - Named bundles show the name and texture; the plain colour description shows only until a bundle is named.
   - SB-11, SB-22 and SB-23 are still unnamed.
+
+## Update 8 (14 Dec 2026): catalogue ranges, the slaybraid.com address
+- **Ranges** (owner): the catalogue filters are now All · FUTURA · Attachments · Kinky · French curls.
+  - FUTURA opens a second row: All FUTURA · Straight · Body wave · Spiral curl · Curly.
+  - Attachments, Kinky and French curls are by colour only. Each bundle has a `line` in `src/content/catalogue.ts`; a non-FUTURA bundle has no `texture`.
+  - Every bundle photographed so far is FUTURA. The other ranges show a note ("… coming to the catalogue soon. Ask us on WhatsApp what's in stock.") until their bundles are added.
+  - Cards and pages read "FUTURA · Straight" etc. A bundle page shows "FUTURA by SLAY BRAIDS" with its range in the breadcrumb and details, and the WhatsApp order names the range.
+- **Address:** the owner's domain is live (slaybraid.com redirects to www.slaybraid.com). Canonical links, social previews, product data, robots.txt and the sitemap now use https://www.slaybraid.com (`SITE_URL` in `src/content/site.ts`). The sitemap is generated at build and lists every bundle page.
+- **Adding bundles to a range:** add the photos/videos to `BUNDLES` in `scripts/encode-catalogue.mjs` (with their Drive ids), run `ONLY=<codes> node scripts/encode-catalogue.mjs`, then add the bundles to `BUNDLES` in `src/content/catalogue.ts` with their `line` (and name and price).
