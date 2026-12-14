@@ -11,8 +11,12 @@
  *   <code>-720.mp4, <code>-poster.webp an 8 s muted loop of the bundle video (720×1280), if any
  *   manifest.json                      source file, Drive id, segment and sha256 of every file
  *
- * Videos were paired with photos only where colour and texture match without doubt; the rest
- * of the bundle videos are not used yet.
+ * Videos were paired with photos only where colour and texture match without doubt; the owner
+ * corrected the pairs on 14 Dec 2026 (SB-02 together, SB-25 split into SB-25 and SB-29) and
+ * removed SB-03 and SB-27 (several colours stacked together). Keys are media sets; a product in
+ * src/content/catalogue.ts can show several (SB-09 + SB-10, …).
+ *
+ *   ONLY=sb-02,sb-29 node scripts/encode-catalogue.mjs   # re-encode some keys, keep the rest
  */
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -30,7 +34,6 @@ mkdirSync(OUT, { recursive: true });
 export const BUNDLES = {
   "sb-01": { photo: ["IMG-20261208-WA0041.jpg", "1x37neg1CxQR3iFpk2QEmcbwEwAaDdouS"] },
   "sb-02": { photo: ["IMG-20261208-WA0043.jpg", "12pGSQWmQOa3Eqn8FifZ_87zTZAsS0oGg"], video: ["IMG_3136.MOV", "1H-POIhCyKJDR-nOvhUD4XzBfONp8JFTn", 2] },
-  "sb-03": { photo: ["IMG-20261208-WA0046.jpg", "1VAXwf93vqX2ObFpEdUbwR_ZtMO4f9V6r"] },
   "sb-04": { video: ["IMG_3137.MOV", "18rzCERNROXN6jsHVNtjNkpyGmLptdmtt", 2] },
   "sb-05": { photo: ["IMG-20261208-WA0049.jpg", "1qAv03ss7MbQddFHJ1hiJu7Kh0TVTmoE1"], video: ["IMG_3130.MOV", "1BvNhUt3jx8EHXbEVZezTJ5BEjBgDAjxs", 2] },
   "sb-06": { photo: ["IMG-20261208-WA0052.jpg", "1wdiDtW9xWbo9X4Lx8BPe8cVAw4FJXN4z"], video: ["IMG_3126.MOV", "1XPCznJFhZrdHkzOtfhEKSdzQHEcJJYNi", 1.5] },
@@ -52,9 +55,10 @@ export const BUNDLES = {
   "sb-22": { photo: ["IMG-20261208-WA0061.jpg", "1q0xq0orWrlmhRSxSAHy3fs8Q0YlShMkf"], video: ["IMG_3114.MOV", "1Igkb52ZP4bZQDyneOqKvW-2L3mlmkV4G", 2] },
   "sb-23": { photo: ["IMG-20261208-WA0091.jpg", "1Na1viCzgO2ae-qGxjMAO4ad8dlf7sqWg"] },
   "sb-24": { photo: ["IMG-20261208-WA0070.jpg", "1NAuxjrPPdp4P_xnIekbFnGwIMwQ3f1Ku"], video: ["IMG_3108.MOV", "1CTh68Ober7sm-Y3boFxAHgE28thXh-c9", 2] },
-  "sb-25": { photo: ["IMG-20261208-WA0084.jpg", "1RVWwwd5fVAvH7FYLJoN45vyPTH6CKLlq"], video: ["IMG_3120.MOV", "1EC0QCJ-ftQCjqPZOXNgzVjwgiG3ghFI8", 2] },
+  // Owner, 14 Dec 2026: the SB-25 photo is Sapphire; the IMG_3120 video is Ashy, its own bundle.
+  "sb-25": { photo: ["IMG-20261208-WA0084.jpg", "1RVWwwd5fVAvH7FYLJoN45vyPTH6CKLlq"] },
+  "sb-29": { video: ["IMG_3120.MOV", "1EC0QCJ-ftQCjqPZOXNgzVjwgiG3ghFI8", 2] },
   "sb-26": { video: ["IMG_3082.MOV", "1nfxxrPdCBAFhCrFWPCNJuaV-_UsqIU-6", 2] },
-  "sb-27": { video: ["IMG_3141.MOV", "18gjKuYhLhQgieEUFG3Ooqk-BC9eb88r9", 2] },
   "sb-28": { video: ["IMG_3089.MOV", "1kfhTZ-JDXYSB0Pjo5Al76s5BiMq-vBGi", 2] },
 };
 const SEG = 8; // seconds of loop
@@ -67,7 +71,21 @@ const fetchDrive = (id, file) => {
 };
 const ff = (args) => execFileSync("ffmpeg", ["-v", "error", "-y", ...args], { stdio: "inherit" });
 const sha = async (p) => createHash("sha256").update(await readFile(p)).digest("hex");
-const manifest = { version: "catalogue_v1", generated: new Date().toISOString(), source: "Google Drive · Slay shoot footages (8–13 Dec 2026)", files: [] };
+const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(",")) : null;
+const keyOf = (name) => name.match(/^(sb-\d+)/)?.[1];
+let previous = [];
+try {
+  previous = JSON.parse(await readFile(path.join(OUT, "manifest.json"), "utf8")).files;
+} catch {
+  /* first run */
+}
+const manifest = {
+  version: "catalogue_v2",
+  generated: new Date().toISOString(),
+  source: "Google Drive · Slay shoot footages (8–13 Dec 2026)",
+  // Entries of keys not re-encoded this run are kept (only for keys that still exist).
+  files: ONLY ? previous.filter((f) => !ONLY.has(keyOf(f.name)) && keyOf(f.name) in BUNDLES) : [],
+};
 const add = async (name, extra) => manifest.files.push({ name, ...extra, sha256: await sha(path.join(OUT, name)) });
 
 const stills = async (code, src, extra) => {
@@ -87,6 +105,7 @@ const stills = async (code, src, extra) => {
 };
 
 for (const [code, b] of Object.entries(BUNDLES)) {
+  if (ONLY && !ONLY.has(code)) continue;
   if (b.photo) {
     const [file, id] = b.photo;
     await stills(code, fetchDrive(id, file), { source: file, driveId: id });

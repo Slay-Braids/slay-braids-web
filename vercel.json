@@ -51,5 +51,37 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/hair/sb-10",
+      "destination": "/hair/sb-09",
+      "permanent": true
+    },
+    {
+      "source": "/hair/sb-16",
+      "destination": "/hair/sb-15",
+      "permanent": true
+    },
+    {
+      "source": "/hair/sb-20",
+      "destination": "/hair/sb-19",
+      "permanent": true
+    },
+    {
+      "source": "/hair/sb-21",
+      "destination": "/hair/sb-19",
+      "permanent": true
+    },
+    {
+      "source": "/hair/sb-03",
+      "destination": "/#catalogue",
+      "permanent": true
+    },
+    {
+      "source": "/hair/sb-27",
+      "destination": "/#catalogue",
+      "permanent": true
+    }
   ]
 }

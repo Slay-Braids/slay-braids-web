@@ -1,4 +1,4 @@
-import { BUNDLES, TEXTURES, bundleCode, bundleHref, bundleTitle, catalogue, priceLabel } from "@/content/catalogue";
+import { BUNDLES, TEXTURES, bundleCode, bundleHref, bundleSubtitle, bundleTitle, catalogue, priceLabel } from "@/content/catalogue";
 import { BundlePicture } from "./BundleMedia";
 
 /**
@@ -56,7 +56,7 @@ export function CatalogueSection({ assetBase = "/" }: { assetBase?: string }) {
                 </span>
                 <span className="cat-title font-display">{bundleTitle(b)}</span>
                 <span className="cat-meta">
-                  {b.look} · {b.texture}
+                  {bundleSubtitle(b)}
                 </span>
                 <span className="cat-foot">
                   <span className="cat-price">{priceLabel(b)}</span>

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { BUNDLES } from "../../src/content/catalogue";
+import { BUNDLES, bundleTitle } from "../../src/content/catalogue";
 
 /**
  * The hair catalogue (13 Dec 2026): section 2 of the home page, a page per bundle, ordering on
@@ -26,14 +26,19 @@ test("the catalogue is section 2, straight after the hero, with every bundle", a
   // Names are not invented ("Colour NN" until SLAY BRAIDS sends them); the price is the owner's
   // (13 Dec 2026: every hair ₦15,500).
   for (const p of await page.locator("#catalogue .cat-price").allTextContents()) expect(p).toBe("₦15,500");
-  await expect(page.locator("#catalogue .cat-title").first()).toHaveText("Colour 01");
+  // Official names (owner, 14 Dec 2026); a bundle without one is "Colour NN".
+  await expect(page.locator("#catalogue .cat-title").first()).toHaveText("Copper Brown");
+  await expect(page.locator('#catalogue a[href$="/hair/sb-11"] .cat-title')).toHaveText("Colour 11");
 });
 
 test("every bundle has its page: picture, price, WhatsApp order with its code", async ({ page }) => {
-  for (const b of [BUNDLES[0]!, BUNDLES[4]!, BUNDLES[25]!]) {
+  // Named, one with several photos and videos (Champagne Glow), the split-off video bundle (Ashy),
+  // and one still unnamed.
+  for (const code of ["sb-01", "sb-02", "sb-15", "sb-29", "sb-11"]) {
+    const b = BUNDLES.find((x) => x.code === code)!;
     const r = await page.goto(`/hair/${b.code}`);
     expect(r?.status()).toBe(200);
-    await expect(page.locator("h1")).toHaveText(`Colour ${b.code.slice(3)}`);
+    await expect(page.locator("h1")).toHaveText(bundleTitle(b));
     await expect(page.locator(".pdp-price")).toHaveText("₦15,500");
     const img = page.locator(".pdp-stage img").first();
     await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
@@ -44,9 +49,11 @@ test("every bundle has its page: picture, price, WhatsApp order with its code", 
     expect(href).toContain("₦15,500");
     // No cart, no payment form yet.
     await expect(page.locator("form, input")).toHaveCount(0);
+    // Every picture and video of the bundle is in its gallery.
+    await expect(page.locator(".pdp-view")).toHaveCount(b.photos.length + b.videos.length);
     if (b.video) {
-      await page.getByRole("button", { name: /Video/ }).click();
-      await expect(page.locator(".pdp-stage video")).toBeVisible();
+      await page.getByRole("button", { name: /Video/ }).first().click();
+      await expect(page.locator(".pdp-stage video").first()).toBeVisible();
     }
   }
 });
@@ -55,7 +62,7 @@ test("a home catalogue card opens its bundle page", async ({ page }) => {
   await page.goto("/?tier=C");
   await page.locator("#catalogue .cat-card a").nth(1).click();
   await expect(page).toHaveURL(/\/hair\/sb-02$/);
-  await expect(page.locator("h1")).toHaveText("Colour 02");
+  await expect(page.locator("h1")).toHaveText("Honey Bliss");
 });
 
 test("live: the 3D story waits while the catalogue passes, then Chapter 2 picks up", async ({ page }) => {

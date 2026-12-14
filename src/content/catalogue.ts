@@ -3,9 +3,9 @@
  * bundle photographs and videos (Drive, 8–13 Dec 2026). Media: scripts/encode-catalogue.mjs.
  *
  * What is NOT invented here:
- * - `name` stays null until SLAY BRAIDS sends the official colour names (the owner will). Until
- *   then a bundle is shown as "Colour NN", with a plain description of what the picture shows
- *   (`look`: colour as seen, `texture`: straight, body wave, spiral curl, curly).
+ * - `name`: the official colour names from SLAY BRAIDS (owner, 14 Dec 2026). A bundle without one
+ *   is shown as "Colour NN" with a plain description of what the picture shows (`look`). Several
+ *   bundles share a name (the same colour in different textures).
  * - `price`: ₦15,500 for every bundle (owner, 13 Dec 2026: "All hair is 15,500 naira"). The order
  *   button opens WhatsApp with the bundle's code. A bundle without a price says "Price on request".
  * - No fibre, length, weight or care claims are made per bundle.
@@ -19,70 +19,98 @@ export const TEXTURES: Texture[] = ["Straight", "Body wave", "Spiral curl", "Cur
 export interface Bundle {
   /** Stable code: page address and order reference. */
   code: string;
-  /** Official colour name from SLAY BRAIDS (to come). */
+  /** Official colour name from SLAY BRAIDS (null until given). */
   name: string | null;
   /** The colour as it looks in the picture (a description, not a product name). */
   look: string;
   texture: Texture;
   /** In naira, when SLAY BRAIDS sets it. */
   price: number | null;
-  /** A bundle video (8 s loop) exists. */
+  /** Picture sets (public/media/catalogue/<key>-…), the first is the cover. */
+  photos: string[];
+  /** Bundle videos (8 s loops) by media key. */
+  videos: string[];
+  /** A bundle video exists (the card's "Video" badge). */
   video: boolean;
 }
 
 /** Owner, 13 Dec 2026: "All hair is 15,500 naira". */
 export const PRICE_NGN = 15500;
 
-const b = (n: number, look: string, texture: Texture, video = false): Bundle => ({
-  code: `sb-${String(n).padStart(2, "0")}`,
-  name: null,
-  look,
-  texture,
-  price: PRICE_NGN,
-  video,
-});
+const b = (
+  code: string,
+  name: string | null,
+  look: string,
+  texture: Texture,
+  photos: string[],
+  videos: string[] = [],
+): Bundle => ({ code, name, look, texture, price: PRICE_NGN, photos, videos, video: videos.length > 0 });
 
+/**
+ * Names, merges and removals: owner, 14 Dec 2026.
+ * - SB-02: photo and video are the same colour, Honey Bliss.
+ * - SB-25: the photo is Sapphire; the video paired with it is another colour, Ashy (SB-29).
+ * - SB-03 and SB-27 removed (several colours stacked together, not one bundle).
+ * - Bundles the owner named alike with the same texture are one product with all their pictures:
+ *   SB-09 + SB-10 (Honey Bliss), SB-15 + SB-16 (Champagne Glow), SB-19 + SB-20 + SB-21 (Amara Magic).
+ *   Their old pages redirect to the first code (vercel.json).
+ * - SB-11, SB-22 and SB-23 have no name yet.
+ */
 export const BUNDLES: Bundle[] = [
-  b(1, "Copper", "Straight"),
-  b(2, "Jet black", "Straight", true),
-  b(3, "Black with copper streaks", "Straight"),
-  b(4, "Silver grey", "Straight", true),
-  b(5, "Black", "Body wave", true),
-  b(6, "Honey blonde with lighter streaks", "Body wave", true),
-  b(7, "Copper brown", "Body wave", true),
-  b(8, "Black", "Spiral curl", true),
-  b(9, "Dark brown", "Spiral curl"),
-  b(10, "Chocolate brown", "Spiral curl"),
-  b(11, "Dark ash brown", "Spiral curl"),
-  b(12, "Caramel brown", "Spiral curl"),
-  b(13, "Auburn", "Spiral curl"),
-  b(14, "Copper red", "Spiral curl", true),
-  b(15, "Bright orange", "Spiral curl", true),
-  b(16, "Ginger orange", "Spiral curl", true),
-  b(17, "Ash brown", "Spiral curl"),
-  b(18, "Dark ash grey", "Spiral curl"),
-  b(19, "Black to ash, ombré", "Spiral curl"),
-  b(20, "Dark root to ash, ombré", "Spiral curl"),
-  b(21, "Ash with dark roots", "Spiral curl"),
-  b(22, "Ash to blonde, ombré", "Spiral curl", true),
-  b(23, "Ash blonde", "Spiral curl"),
-  b(24, "Golden blonde", "Spiral curl", true),
-  b(25, "Silver grey", "Spiral curl", true),
-  b(26, "Platinum", "Spiral curl", true),
-  b(27, "Black to gold, ombré", "Curly", true),
-  b(28, "Black", "Curly", true),
+  b("sb-01", "Copper Brown", "Copper", "Straight", ["sb-01"]),
+  b("sb-02", "Honey Bliss", "Jet black", "Straight", ["sb-02"], ["sb-02"]),
+  b("sb-04", "Sapphire", "Silver grey", "Straight", ["sb-04"], ["sb-04"]),
+  b("sb-05", "Cocoa Queen", "Black", "Body wave", ["sb-05"], ["sb-05"]),
+  b("sb-06", "Silver Mist", "Honey blonde with lighter streaks", "Body wave", ["sb-06"], ["sb-06"]),
+  b("sb-07", "Nkem Brown", "Copper brown", "Body wave", ["sb-07"], ["sb-07"]),
+  b("sb-08", "Cocoa Queen", "Black", "Spiral curl", ["sb-08"], ["sb-08"]),
+  b("sb-09", "Honey Bliss", "Dark brown", "Spiral curl", ["sb-09", "sb-10"]),
+  b("sb-11", null, "Dark ash brown", "Spiral curl", ["sb-11"]),
+  b("sb-12", "Nkem Brown", "Caramel brown", "Spiral curl", ["sb-12"]),
+  b("sb-13", "Copper Brown", "Auburn", "Spiral curl", ["sb-13"]),
+  b("sb-14", "Ruby", "Copper red", "Spiral curl", ["sb-14"], ["sb-14"]),
+  b("sb-15", "Champagne Glow", "Bright orange", "Spiral curl", ["sb-15", "sb-16"], ["sb-15", "sb-16"]),
+  b("sb-17", "Violet Dream", "Ash brown", "Spiral curl", ["sb-17"]),
+  b("sb-18", "Shadow Blend", "Dark ash grey", "Spiral curl", ["sb-18"]),
+  b("sb-19", "Amara Magic", "Ash ombré", "Spiral curl", ["sb-19", "sb-20", "sb-21"]),
+  b("sb-22", null, "Ash to blonde, ombré", "Spiral curl", ["sb-22"], ["sb-22"]),
+  b("sb-23", null, "Ash blonde", "Spiral curl", ["sb-23"]),
+  b("sb-24", "Silver Mist", "Golden blonde", "Spiral curl", ["sb-24"], ["sb-24"]),
+  b("sb-25", "Sapphire", "Silver grey", "Spiral curl", ["sb-25"]),
+  b("sb-29", "Ashy", "Silver grey", "Spiral curl", ["sb-29"], ["sb-29"]),
+  b("sb-26", "Irish Blonde", "Platinum", "Spiral curl", ["sb-26"], ["sb-26"]),
+  b("sb-28", "Honey Bliss", "Black", "Curly", ["sb-28"], ["sb-28"]),
 ];
+
+/** Old bundle pages that are now part of another bundle, or removed (vercel.json redirects). */
+export const MOVED: Record<string, string> = {
+  "sb-10": "/hair/sb-09",
+  "sb-16": "/hair/sb-15",
+  "sb-20": "/hair/sb-19",
+  "sb-21": "/hair/sb-19",
+  "sb-03": "/#catalogue",
+  "sb-27": "/#catalogue",
+};
 
 export const bundleNumber = (x: Bundle) => x.code.slice(3);
 /** The title shown: the official name, or "Colour NN" until names are given. */
 export const bundleTitle = (x: Bundle) => x.name ?? `Colour ${bundleNumber(x)}`;
 export const bundleCode = (x: Bundle) => x.code.toUpperCase();
+/**
+ * The line under the title. Until a bundle has its official name, the colour as seen in the
+ * picture helps tell bundles apart; once named, only the texture (the description could
+ * contradict the name).
+ */
+export const bundleSubtitle = (x: Bundle) => (x.name ? x.texture : `${x.look} · ${x.texture}`);
+/** Plain words for the bundle (alt text, messages). */
+export const bundleWords = (x: Bundle) =>
+  x.name ? `${x.name} ${x.texture.toLowerCase()}` : `${x.look.toLowerCase()} ${x.texture.toLowerCase()}`;
 export const bundleHref = (x: Bundle, base = "/") => `${base}hair/${x.code}`;
 export const priceLabel = (x: Bundle) =>
   x.price == null ? "Price on request" : `₦${x.price.toLocaleString("en-NG")}`;
 /** WhatsApp message that names the bundle exactly. */
 export const orderText = (x: Bundle) =>
-  `Hello SLAY BRAIDS, I'd like to order ${bundleTitle(x)} (${bundleCode(x)}, ${x.look.toLowerCase()}, ${x.texture.toLowerCase()})${x.price == null ? ". What's the price?" : `, ${priceLabel(x)}.`}`;
+  `Hello SLAY BRAIDS, I'd like to order ${bundleTitle(x)} (${bundleCode(x)}, ${x.name ? "" : `${x.look.toLowerCase()}, `}${x.texture.toLowerCase()})${x.price == null ? ". What's the price?" : `, ${priceLabel(x)}.`}`;
 
 export const catalogue = {
   kicker: "The catalogue",
