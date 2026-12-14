@@ -14,6 +14,12 @@ import type { Claim } from "./claims";
  *   (https://www.kanekalon.com/en/futura.html, read 2026-11-27), excluding its product list, at
  *   the owner's request. Kaneka's own caveat on the heat figure is kept.
  */
+/**
+ * The site's own address (owner's domain, live since Dec 2026: slaybraid.com redirects to www).
+ * Used for canonical links, social previews, the sitemap and product data.
+ */
+export const SITE_URL = "https://www.slaybraid.com";
+
 export const positioning = {
   line1: "Premium look.",
   line2: "Affordable price.",

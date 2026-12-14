@@ -2,16 +2,17 @@ import type { Metadata, Viewport } from "next";
 import "@/styles/globals.css";
 import { anchorSrcSet } from "@/components/AnchorStage";
 import { THEME_BOOT } from "@/experience/theme";
+import { SITE_URL } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "SLAY BRAIDS — Premium look. Affordable price.",
   description: "SLAY BRAIDS. Premium look. Affordable price. FUTURA by SLAY BRAIDS.",
   // Indexing on (27 Nov 2026): model consent confirmed by the owner.
-  metadataBase: new URL("https://slaybraids.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    url: "https://slaybraids.vercel.app",
+    url: SITE_URL,
     siteName: "SLAY BRAIDS",
     title: "SLAY BRAIDS — Premium look. Affordable price.",
     description: "Braids and hair that look like a splurge, at a price that isn't one. FUTURA by SLAY BRAIDS.",

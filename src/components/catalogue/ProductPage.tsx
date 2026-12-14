@@ -5,12 +5,13 @@ import {
   bundleHref,
   bundleSubtitle,
   bundleTitle,
+  bundleWords,
   catalogue,
   orderText,
   priceLabel,
   type Bundle,
 } from "@/content/catalogue";
-import { contact, whatsappHref } from "@/content/site";
+import { SITE_URL, contact, whatsappHref } from "@/content/site";
 import { Logo } from "../Media";
 import { ChatIcon, WhatsAppButton } from "../WhatsApp";
 import { BundlePicture, BundleVideo } from "./BundleMedia";
@@ -26,19 +27,24 @@ const waOrder = (b: Bundle) => `https://wa.me/${contact.whatsapp.wa}?text=${enco
 export function ProductPage({ bundle }: { bundle: Bundle }) {
   const title = bundleTitle(bundle);
   const views = bundle.photos.length + bundle.videos.length;
-  const related = BUNDLES.filter((b) => b.texture === bundle.texture && b.code !== bundle.code).slice(0, 4);
+  // More of the same line and texture, then of the same line.
+  const sameLine = BUNDLES.filter((b) => b.line === bundle.line && b.code !== bundle.code);
+  const related = [
+    ...sameLine.filter((b) => b.texture === bundle.texture),
+    ...sameLine.filter((b) => b.texture !== bundle.texture),
+  ].slice(0, 4);
   const i = BUNDLES.indexOf(bundle);
   const prev = BUNDLES[(i - 1 + BUNDLES.length) % BUNDLES.length]!;
   const next = BUNDLES[(i + 1) % BUNDLES.length]!;
   const ld = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: bundle.name ? `${bundle.name} (${bundle.texture})` : `${title} (${bundle.look}, ${bundle.texture})`,
+    name: `${title} (${bundleWords(bundle)})`,
     sku: bundleCode(bundle),
-    image: bundle.photos.map((k) => `https://slaybraids.vercel.app/media/catalogue/${k}-960.jpg`),
+    image: bundle.photos.map((k) => `${SITE_URL}/media/catalogue/${k}-960.jpg`),
     brand: { "@type": "Brand", name: "SLAY BRAIDS" },
     ...(bundle.price != null
-      ? { offers: { "@type": "Offer", price: bundle.price, priceCurrency: "NGN", url: `https://slaybraids.vercel.app/hair/${bundle.code}` } }
+      ? { offers: { "@type": "Offer", price: bundle.price, priceCurrency: "NGN", url: `${SITE_URL}/hair/${bundle.code}` } }
       : {}),
   };
   return (
@@ -83,6 +89,7 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
             <li>
               <Link href="/#catalogue">Catalogue</Link>
             </li>
+            <li>{bundle.line}</li>
             <li aria-current="page">{title}</li>
           </ol>
         </nav>
@@ -121,7 +128,7 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
           </div>
 
           <div className="pdp-info">
-            <p className="pdp-kicker">SLAY BRAIDS · {bundle.texture}</p>
+            <p className="pdp-kicker">{bundle.line === "FUTURA" ? "FUTURA by SLAY BRAIDS" : `SLAY BRAIDS · ${bundle.line}`}{bundle.texture ? ` · ${bundle.texture}` : ""}</p>
             <h1 id="pdp-title" className="pdp-title font-display">
               {title}
             </h1>
@@ -144,7 +151,7 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
             <section className="pdp-section" aria-labelledby="about-title">
               <h2 id="about-title">About</h2>
               <p>
-                {bundle.name ? `${bundle.name}, ${bundle.texture.toLowerCase()}` : `${bundle.look} ${bundle.texture.toLowerCase()}`} hair from
+                {bundle.name ?? bundle.look} ({bundleWords(bundle).split(", ").slice(1).join(", ")}) hair from
                 SLAY BRAIDS, shown as one bundle in the hand
                 {bundle.video ? ", and in motion in the video" : ""}. Premium look, affordable price: {priceLabel(bundle)}.
                 Message us for the lengths and packs available in this colour.
@@ -163,9 +170,15 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
                   <dd>{bundle.name ?? bundle.look}</dd>
                 </div>
                 <div>
-                  <dt>Texture</dt>
-                  <dd>{bundle.texture}</dd>
+                  <dt>Range</dt>
+                  <dd>{bundle.line === "FUTURA" ? "FUTURA by SLAY BRAIDS" : bundle.line}</dd>
                 </div>
+                {bundle.texture && (
+                  <div>
+                    <dt>Texture</dt>
+                    <dd>{bundle.texture}</dd>
+                  </div>
+                )}
                 <div>
                   <dt>Shown</dt>
                   <dd>One bundle</dd>
@@ -204,7 +217,7 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
         {related.length > 0 && (
           <section className="pdp-related" aria-labelledby="related-title">
             <h2 id="related-title" className="font-display">
-              More {bundle.texture.toLowerCase()}
+              More {bundle.line}
             </h2>
             <ul className="catalogue-grid">
               {related.map((b) => (

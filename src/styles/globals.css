@@ -4012,3 +4012,44 @@ html:not(.js) .catalogue-filters {
     aspect-ratio: 4 / 5;
   }
 }
+
+/* Catalogue ranges (14 Dec 2026): the FUTURA texture row and the note for ranges still to come. */
+.catalogue-sub {
+  margin-top: calc(clamp(20px, 3vw, 32px) * -0.5);
+}
+.catalogue-sub[hidden],
+.catalogue-empty[hidden] {
+  display: none;
+}
+.cat-chip-sub {
+  min-height: 40px;
+  font-size: 13px;
+  border-style: dashed;
+}
+.cat-chip-sub[aria-pressed="true"] {
+  border-style: solid;
+  background: var(--color-red);
+  border-color: var(--color-red);
+  color: #fff;
+}
+.catalogue-empty {
+  margin: 0 0 1rem;
+  padding: clamp(28px, 4vw, 48px);
+  border: 1px dashed rgb(var(--on-paper-rgb) / 0.25);
+  color: var(--on-paper-2);
+  line-height: 1.6;
+  text-align: center;
+}
+.catalogue-empty a {
+  color: var(--on-paper);
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  /* Phones: every range and texture in view (they wrap rather than scroll). */
+  .catalogue-filters {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
