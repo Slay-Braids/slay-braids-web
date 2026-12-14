@@ -15,13 +15,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const b = BUNDLES.find((x) => x.code === slug);
   if (!b) return {};
-  const title = `${bundleTitle(b)}: ${b.look} ${b.texture.toLowerCase()} · SLAY BRAIDS`;
-  const description = `${b.look} ${b.texture.toLowerCase()} hair from SLAY BRAIDS (${bundleCode(b)}). ${priceLabel(b)}. Order on WhatsApp.`;
+  const title = b.name
+    ? `${b.name} · ${b.texture} · SLAY BRAIDS`
+    : `${bundleTitle(b)}: ${b.look} ${b.texture.toLowerCase()} · SLAY BRAIDS`;
+  const description = `${b.name ? `${b.name}, ${b.texture.toLowerCase()}` : `${b.look} ${b.texture.toLowerCase()}`} hair from SLAY BRAIDS (${bundleCode(b)}). ${priceLabel(b)}. Order on WhatsApp.`;
   return {
     title,
     description,
     alternates: { canonical: `/hair/${b.code}` },
-    openGraph: { title, description, url: `/hair/${b.code}`, images: [{ url: `/media/catalogue/${b.code}-960.jpg` }] },
+    openGraph: { title, description, url: `/hair/${b.code}`, images: [{ url: `/media/catalogue/${b.photos[0]}-960.jpg` }] },
   };
 }
 

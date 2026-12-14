@@ -167,3 +167,10 @@ Source: `main`, merged from `claude/cool-ramanujan-0ln9mf` via [Slay-Braids/slay
 - **Immersive view:** the catalogue is opaque and above the 3D. While it passes, the story waits at the end of the hero, rendering pauses while it covers the screen, and afterwards the story continues exactly where it stopped (`watchStoryGap` in `src/experience/chapters/viewport.ts`). Links, rotation and tests go through the same map.
 
 - **Price (owner, 13 Dec 2026):** every hair is ₦15,500 (`PRICE_NGN` in `src/content/catalogue.ts`). It appears on the cards, the bundle pages (price, About, Details), in the WhatsApp order message and in the pages' product data for search engines. To change one bundle, set its `price`.
+- **Names (owner, 14 Dec 2026):** official colour names for 20 of 23 bundles (`src/content/catalogue.ts`; sheet: `docs/catalogue-colour-sheet.jpg`).
+  - SB-02 is Honey Bliss, photo and video.
+  - SB-25 was split: the photo is Sapphire, and the video is Ashy (SB-29).
+  - SB-03 and SB-27 were removed: several colours stacked together, not one bundle.
+  - Same name and texture became one product with all its pictures: SB-09 + SB-10 (Honey Bliss), SB-15 + SB-16 (Champagne Glow), SB-19 + SB-20 + SB-21 (Amara Magic). The old pages redirect (`vercel.json`).
+  - Named bundles show the name and texture; the plain colour description shows only until a bundle is named.
+  - SB-11, SB-22 and SB-23 are still unnamed.

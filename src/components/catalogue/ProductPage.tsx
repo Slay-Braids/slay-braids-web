@@ -3,6 +3,7 @@ import {
   BUNDLES,
   bundleCode,
   bundleHref,
+  bundleSubtitle,
   bundleTitle,
   catalogue,
   orderText,
@@ -24,6 +25,7 @@ const waOrder = (b: Bundle) => `https://wa.me/${contact.whatsapp.wa}?text=${enco
  */
 export function ProductPage({ bundle }: { bundle: Bundle }) {
   const title = bundleTitle(bundle);
+  const views = bundle.photos.length + bundle.videos.length;
   const related = BUNDLES.filter((b) => b.texture === bundle.texture && b.code !== bundle.code).slice(0, 4);
   const i = BUNDLES.indexOf(bundle);
   const prev = BUNDLES[(i - 1 + BUNDLES.length) % BUNDLES.length]!;
@@ -31,9 +33,9 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
   const ld = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: `${title} (${bundle.look}, ${bundle.texture})`,
+    name: bundle.name ? `${bundle.name} (${bundle.texture})` : `${title} (${bundle.look}, ${bundle.texture})`,
     sku: bundleCode(bundle),
-    image: `https://slaybraids.vercel.app/media/catalogue/${bundle.code}-960.jpg`,
+    image: bundle.photos.map((k) => `https://slaybraids.vercel.app/media/catalogue/${k}-960.jpg`),
     brand: { "@type": "Brand", name: "SLAY BRAIDS" },
     ...(bundle.price != null
       ? { offers: { "@type": "Offer", price: bundle.price, priceCurrency: "NGN", url: `https://slaybraids.vercel.app/hair/${bundle.code}` } }
@@ -64,7 +66,7 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
               <path d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z" fill="currentColor" />
             </svg>
           </button>
-          {bundle.video && (
+          {bundle.videos.length > 0 && (
             <button type="button" className="motion-toggle" data-motion-toggle aria-pressed="false">
               <span data-motion-label>Pause video</span>
             </button>
@@ -88,26 +90,32 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
         <article className="pdp" aria-labelledby="pdp-title">
           <div className="pdp-gallery" data-gallery>
             <div className="pdp-stage">
-              <div className="pdp-view" data-view="photo">
-                <BundlePicture bundle={bundle} sizes="(max-width: 900px) 100vw, 46vw" eager />
-              </div>
-              {bundle.video && (
-                <div className="pdp-view" data-view="video" hidden>
-                  <BundleVideo bundle={bundle} />
+              {bundle.photos.map((key, k) => (
+                <div key={key} className="pdp-view" data-view={`photo-${key}`} hidden={k > 0}>
+                  <BundlePicture bundle={bundle} media={key} sizes="(max-width: 900px) 100vw, 46vw" eager={k === 0} />
                 </div>
-              )}
+              ))}
+              {bundle.videos.map((key) => (
+                <div key={key} className="pdp-view" data-view={`video-${key}`} hidden>
+                  <BundleVideo bundle={bundle} media={key} />
+                </div>
+              ))}
             </div>
-            {bundle.video && (
+            {views > 1 && (
               <div className="pdp-thumbs" role="group" aria-label="Views">
-                <button type="button" className="pdp-thumb" data-show="photo" aria-pressed="true">
-                  <BundlePicture bundle={bundle} sizes="72px" alt="" />
-                  <span>Photo</span>
-                </button>
-                <button type="button" className="pdp-thumb" data-show="video" aria-pressed="false">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/media/catalogue/${bundle.code}-poster.webp`} alt="" width={72} height={128} loading="lazy" />
-                  <span>Video</span>
-                </button>
+                {bundle.photos.map((key, k) => (
+                  <button key={key} type="button" className="pdp-thumb" data-show={`photo-${key}`} aria-pressed={k === 0}>
+                    <BundlePicture bundle={bundle} media={key} sizes="72px" alt="" />
+                    <span>{bundle.photos.length > 1 ? `Photo ${k + 1}` : "Photo"}</span>
+                  </button>
+                ))}
+                {bundle.videos.map((key, k) => (
+                  <button key={key} type="button" className="pdp-thumb" data-show={`video-${key}`} aria-pressed="false">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/media/catalogue/${key}-poster.webp`} alt="" width={72} height={128} loading="lazy" />
+                    <span>{bundle.videos.length > 1 ? `Video ${k + 1}` : "Video"}</span>
+                  </button>
+                ))}
               </div>
             )}
           </div>
@@ -117,7 +125,7 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
             <h1 id="pdp-title" className="pdp-title font-display">
               {title}
             </h1>
-            <p className="pdp-look">{bundle.look}</p>
+            {!bundle.name && <p className="pdp-look">{bundle.look}</p>}
             <p className="pdp-price">
               {priceLabel(bundle)}
               {bundle.price == null && <span className="pdp-price-note">Ask us for today&apos;s price on WhatsApp.</span>}
@@ -136,7 +144,8 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
             <section className="pdp-section" aria-labelledby="about-title">
               <h2 id="about-title">About</h2>
               <p>
-                {bundle.look} {bundle.texture.toLowerCase()} hair from SLAY BRAIDS, shown as one bundle in the hand
+                {bundle.name ? `${bundle.name}, ${bundle.texture.toLowerCase()}` : `${bundle.look} ${bundle.texture.toLowerCase()}`} hair from
+                SLAY BRAIDS, shown as one bundle in the hand
                 {bundle.video ? ", and in motion in the video" : ""}. Premium look, affordable price: {priceLabel(bundle)}.
                 Message us for the lengths and packs available in this colour.
               </p>
@@ -151,7 +160,7 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
                 </div>
                 <div>
                   <dt>Colour</dt>
-                  <dd>{bundle.look}</dd>
+                  <dd>{bundle.name ?? bundle.look}</dd>
                 </div>
                 <div>
                   <dt>Texture</dt>
@@ -206,7 +215,7 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
                     </span>
                     <span className="cat-title font-display">{bundleTitle(b)}</span>
                     <span className="cat-meta">
-                      {b.look} · {b.texture}
+                      {bundleSubtitle(b)}
                     </span>
                     <span className="cat-foot">
                       <span className="cat-price">{priceLabel(b)}</span>
