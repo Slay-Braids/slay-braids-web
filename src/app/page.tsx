@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { COLLECTIONS, findBundle } from "@/content/catalogue";
-import { contact, positioning } from "@/content/site";
+import { contact } from "@/content/site";
 import { CollectionCard } from "@/components/shop/CollectionCard";
 import { ProductCard } from "@/components/shop/ProductCard";
 
@@ -29,11 +29,9 @@ export default function Home() {
           />
         </picture>
         <div className="hero-copy">
-          <p className="hero-kicker">SLAY BRAIDS</p>
           <h1 id="hero-title" className="hero-title">
-            {positioning.line1} <em>{positioning.line2}</em>
+            SLAY BRAIDS
           </h1>
-          <p className="hero-sub">{positioning.sub}</p>
           <div className="hero-ctas">
             <Link href="/shop" className="btn btn-cream">
               Shop now

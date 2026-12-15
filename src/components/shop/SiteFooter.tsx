@@ -12,7 +12,6 @@ export function SiteFooter() {
             <source type="image/webp" srcSet="/media/brand/logo-card-96.webp 1x, /media/brand/logo-card-192.webp 2x" />
             <img src="/media/brand/logo-card-96.png" alt="SLAY BRAIDS" width={133} height={96} loading="lazy" />
           </picture>
-          <p>Premium look. Affordable price.</p>
         </div>
         <nav className="footer-col" aria-label="Shop">
           <h2>Shop</h2>

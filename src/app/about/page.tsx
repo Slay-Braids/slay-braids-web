@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { craft, futura, positioning, promise } from "@/content/site";
+import { craft, futura } from "@/content/site";
 import { craftClip, studioPhotos } from "@/content/media";
 import { LoopVideo, StillPicture } from "@/components/Media";
 import { PlayInView } from "@/components/shop/PlayInView";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "SLAY BRAIDS: premium look, affordable price. FUTURA, our craft and our studio.",
+  description: "About SLAY BRAIDS: FUTURA, our craft and our studio.",
   alternates: { canonical: "/about" },
 };
 
@@ -17,13 +17,7 @@ export default function About() {
   return (
     <div className="page about">
       <header className="about-head">
-        <p className="kicker">About SLAY BRAIDS</p>
-        <h1 className="page-title">
-          {positioning.line1} <em>{positioning.line2}</em>
-        </h1>
-        <p className="page-lead">
-          {positioning.sub} {promise.sub}
-        </p>
+        <h1 className="page-title">About SLAY BRAIDS</h1>
       </header>
 
       <section className="about-block" aria-labelledby="craft-title">

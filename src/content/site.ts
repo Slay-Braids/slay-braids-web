@@ -2,13 +2,13 @@ import type { Claim } from "./claims";
 
 /**
  * Production site copy. Only verified wording is used:
- * - The positioning line: project owner brief (2026-11-26).
+ * - Brand name only in headings: owner (15 Dec 2026) asked not to use the "Premium look. Affordable price." line.
  * - "FUTURA by SLAY BRAIDS" / "FUTURA is a SLAY BRAIDS product.": project owner brief and
  *   instruction (2026-11-27).
  * - Factual descriptions of the site itself ("Looks from the SLAY BRAIDS shoot").
  * - The WhatsApp number: project owner (2026-11-27).
  * - Write-ups (27 Nov 2026, owner request): descriptions of what each chapter, look and image
- *   shows, written around the brand positioning (premium look, affordable price). They describe
+ *   shows, written for SLAY BRAIDS. They describe
  *   what is visible; they invent no product names, shade codes, prices, contacts or testimonials.
  * - FUTURA fibre features: paraphrased from Kaneka's futura page
  *   (https://www.kanekalon.com/en/futura.html, read 2026-11-27), excluding its product list, at
@@ -19,14 +19,6 @@ import type { Claim } from "./claims";
  * Used for canonical links, social previews, the sitemap and product data.
  */
 export const SITE_URL = "https://www.slaybraid.com";
-
-export const positioning = {
-  line1: "Premium look.",
-  line2: "Affordable price.",
-  source: "Project owner brief, 2026-11-26",
-  /** Hero subline (write-up). */
-  sub: "Braids and hair that look like a splurge, at a price that isn't one.",
-} as const;
 
 export const brand = {
   name: "SLAY BRAIDS",
@@ -153,8 +145,3 @@ export const lookbook = {
   intro: "Up close: colour, texture and movement, exactly as they were shot.",
 } as const;
 
-export const promise = {
-  sub: "That is the SLAY BRAIDS promise: the look you came for, at a price that lets you come back for the next one.",
-  primary: { label: "See the looks", href: "#ch5" },
-  secondary: { label: "Back to the start", href: "#top" },
-} as const;
