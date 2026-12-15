@@ -30,8 +30,8 @@ export const LINES: { line: Line; textures: boolean; empty: string }[] = [
     empty:
       "Attachments are coming to the catalogue soon: ₦5,200 per pack, or ₦4,700 per pack wholesale (from 25 packs).",
   },
-  { line: "Kinky", textures: false, empty: "Kinky hair is coming to the catalogue soon." },
-  { line: "French curls", textures: false, empty: "French curls are coming to the catalogue soon." },
+  { line: "Kinky", textures: false, empty: "Kinky hair is coming to the shop soon." },
+  { line: "French curls", textures: false, empty: "French curls are coming to the shop soon." },
 ];
 
 export interface Bundle {
@@ -148,8 +148,8 @@ export const MOVED: Record<string, string> = {
   "sb-16": "/hair/sb-15",
   "sb-20": "/hair/sb-19",
   "sb-21": "/hair/sb-19",
-  "sb-03": "/#catalogue",
-  "sb-27": "/#catalogue",
+  "sb-03": "/shop",
+  "sb-27": "/shop",
   "at-99b": "/hair/at-99",
 };
 
@@ -200,3 +200,64 @@ export const catalogue = {
     "Online checkout is coming soon. Until then, every order is made on WhatsApp.",
   ],
 } as const;
+
+/**
+ * Collections (the shop's menu and pages, 15 Dec 2026 redesign): one per range. Kinky and French
+ * curls are empty until their photos arrive; their pages say so.
+ */
+export interface Collection {
+  slug: string;
+  line: Line;
+  title: string;
+  blurb: string;
+  /** Media key of the card picture (null: no picture yet). */
+  cover: string | null;
+}
+export const COLLECTIONS: Collection[] = [
+  {
+    slug: "futura",
+    line: "FUTURA",
+    title: "FUTURA",
+    blurb: "FUTURA by SLAY BRAIDS: straight, body wave, spiral curl and curly, ₦15,500.",
+    cover: "sb-06",
+  },
+  {
+    slug: "attachments",
+    line: "Attachments",
+    title: "Attachments",
+    blurb: "Braiding hair by the pack: ₦5,200 per pack, ₦4,700 per pack wholesale from 25 packs.",
+    cover: "at-613",
+  },
+  { slug: "kinky", line: "Kinky", title: "Kinky", blurb: "Kinky hair is coming to the shop soon.", cover: null },
+  { slug: "french-curls", line: "French curls", title: "French curls", blurb: "French curls are coming to the shop soon.", cover: null },
+];
+export const collectionOf = (b: Bundle) => COLLECTIONS.find((c) => c.line === b.line)!;
+export const findBundle = (code: string) => BUNDLES.find((b) => b.code === code);
+
+/** The bag (15 Dec 2026): what one line costs. Wholesale applies from its minimum quantity. */
+export const unitPrice = (b: Bundle, qty: number) =>
+  b.wholesale && qty >= b.wholesale.min ? b.wholesale.price : b.price;
+export const lineTotal = (b: Bundle, qty: number) => {
+  const u = unitPrice(b, qty);
+  return u == null ? null : u * qty;
+};
+export const formatNaira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
+/** The WhatsApp message for a whole bag: every line, quantities, totals. */
+export const bagOrderText = (lines: { bundle: Bundle; qty: number }[]) => {
+  const rows = lines.map(({ bundle: b, qty }) => {
+    const t = lineTotal(b, qty);
+    const kind = b.texture ? `${b.line} ${b.texture.toLowerCase()}` : b.line;
+    const ws = b.wholesale && qty >= b.wholesale.min ? ", wholesale" : "";
+    return `• ${bundleTitle(b)} (${bundleCode(b)}, ${kind}) × ${qty}${t == null ? ", price on request" : ` = ${formatNaira(t)}${ws}`}`;
+  });
+  const totals = lines.map(({ bundle, qty }) => lineTotal(bundle, qty));
+  const total = totals.every((t) => t != null) ? (totals as number[]).reduce((a, b) => a + b, 0) : null;
+  return [
+    "Hello SLAY BRAIDS, I'd like to order:",
+    ...rows,
+    total == null ? "Total: to confirm" : `Total: ${formatNaira(total)}`,
+    "",
+    "Name:",
+    "Delivery address or pick-up:",
+  ].join("\n");
+};

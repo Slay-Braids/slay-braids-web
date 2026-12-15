@@ -1,6 +1,6 @@
 {
   "version": "photos_v1",
-  "generated": "2026-11-27T17:15:46.750Z",
+  "generated": "2026-12-15T12:51:57.539Z",
   "source": "Google Drive · Slay shoot footages",
   "files": [
     {
@@ -506,6 +506,27 @@
       "driveId": "1E-0s5X5lxtr1gggZGQfzzgXXdiPQeE4F",
       "size": "1536×1024",
       "sha256": "ac07b3368f3877f1ae0c1018844fe0b9b6bfbdced99510f44beb19c9e93711ff"
+    },
+    {
+      "name": "photo-studio-group-1536.avif",
+      "source": "1E-0s5X5lxtr1gggZGQfzzgXXdiPQeE4F.jpg",
+      "driveId": "1E-0s5X5lxtr1gggZGQfzzgXXdiPQeE4F",
+      "size": "1536×1024",
+      "sha256": "daa5e2bab6957b1ab4977f7eb5847dcc3bd3199ca2c1dde15d82a5594d3f6d8e"
+    },
+    {
+      "name": "photo-studio-group-1536.webp",
+      "source": "1E-0s5X5lxtr1gggZGQfzzgXXdiPQeE4F.jpg",
+      "driveId": "1E-0s5X5lxtr1gggZGQfzzgXXdiPQeE4F",
+      "size": "1536×1024",
+      "sha256": "84e4bbf549b8ba1b21c0bcf7f4c97e01d5b031c352656961cc74957eca32d719"
+    },
+    {
+      "name": "photo-studio-group-1536.jpg",
+      "source": "1E-0s5X5lxtr1gggZGQfzzgXXdiPQeE4F.jpg",
+      "driveId": "1E-0s5X5lxtr1gggZGQfzzgXXdiPQeE4F",
+      "size": "1536×1024",
+      "sha256": "277c3498d46bc520582b7b00accd330447f547fbe487d238446fceba153c0d4b"
     },
     {
       "name": "og.jpg",

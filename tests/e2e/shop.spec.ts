@@ -1,0 +1,147 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+const PAGES = ["/", "/shop", "/collections/futura", "/collections/attachments", "/collections/kinky", "/hair/sb-02", "/hair/at-613", "/about", "/contact", "/bag"];
+const isPhone = (page: Page) => (page.viewportSize()?.width ?? 1440) < 900;
+
+test.describe("shop structure", () => {
+  test("home: bar, header, hero, collections, featured grid, footer", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".announce")).toContainText("+234 903 685 7758");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Premium look.");
+    await expect(page.locator(".coll-grid > li")).toHaveCount(4);
+    await expect(page.locator(".coll-card").filter({ hasText: "Kinky" })).toContainText("Coming soon");
+    await expect(page.locator(".grid > .card")).toHaveCount(8);
+    await expect(page.locator(".site-footer")).toContainText("11 Udeco Medical Road");
+    await expect(page.locator("canvas")).toHaveCount(0);
+  });
+
+  test("navigation: collections menu (desktop) or drawer (phone)", async ({ page }) => {
+    await page.goto("/");
+    if (isPhone(page)) {
+      await page.getByRole("button", { name: "Menu" }).click();
+      await page.locator(".drawer-left").getByRole("link", { name: "Attachments" }).click();
+    } else {
+      await page.locator(".main-nav").getByRole("button", { name: /Collections/ }).click();
+      await expect(page.locator("#nav-collections")).toBeVisible();
+      await page.locator("#nav-collections").getByRole("link", { name: "Attachments" }).click();
+    }
+    await expect(page).toHaveURL(/\/collections\/attachments$/);
+    await expect(page.locator(".grid > .card")).toHaveCount(12);
+    await expect(page.locator("[data-count]")).toHaveText("12 products");
+  });
+
+  test("shop all: filter by range and texture, sort by name", async ({ page }) => {
+    await page.goto("/shop");
+    const cards = page.locator(".grid > .card");
+    const total = await cards.count();
+    expect(total).toBe(35);
+    await page.getByRole("button", { name: /Filter and sort/ }).click();
+    await page.locator('[data-range="FUTURA"]').click();
+    await expect(cards).toHaveCount(23);
+    await page.locator('[data-texture-filter="Body wave"]').click();
+    for (const t of await cards.evaluateAll((els) => els.map((e) => e.getAttribute("data-texture")))) expect(t).toBe("Body wave");
+    await page.locator('[data-range="Kinky"]').click();
+    await expect(cards).toHaveCount(0);
+    await expect(page.locator("[data-empty]")).toContainText("coming to the shop soon");
+    await page.locator('[data-range="all"]').click();
+    await page.locator("[data-sort]").selectOption("name");
+    const names = await page.locator(".card-title").allTextContents();
+    expect(names).toEqual([...names].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())));
+  });
+
+  test("search finds a colour and opens its page", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Search" }).click();
+    await page.getByRole("searchbox").fill("silver");
+    const results = page.locator(".search-results a");
+    await expect(results.first()).toBeVisible();
+    await results.first().click();
+    await expect(page.locator("#pdp-title")).toHaveText("Silver Mist");
+  });
+});
+
+test.describe("product page and bag", () => {
+  test("gallery steps through photo and video", async ({ page }) => {
+    await page.goto("/hair/sb-02");
+    await expect(page.locator("#pdp-title")).toHaveText("Honey Bliss");
+    await expect(page.locator("[data-price]")).toHaveText("₦15,500");
+    await expect(page.locator('[data-view^="photo-"]').first()).toBeVisible();
+    await page.locator('[data-show^="video-"]').first().click();
+    await expect(page.locator('[data-view^="video-"] video').first()).toBeVisible();
+  });
+
+  test("quantity, wholesale at 25 packs, bag total and WhatsApp checkout", async ({ page }) => {
+    await page.goto("/hair/at-613");
+    await expect(page.locator("[data-price]")).toContainText("₦5,200 per pack");
+    const qty = page.locator(".buybox .qty-input");
+    await qty.fill("24");
+    await expect(page.locator("[data-buy-total]")).toContainText("₦124,800");
+    await page.locator(".buybox").getByRole("button", { name: "One more" }).click();
+    await expect(page.locator("[data-buy-total]")).toContainText("₦117,500");
+    await expect(page.locator("[data-buy-total]")).toContainText("Wholesale");
+    const buyNow = decodeURIComponent((await page.locator("[data-buy-now]").getAttribute("href"))!);
+    expect(buyNow).toContain("https://wa.me/2349036857758?text=");
+    expect(buyNow).toContain("× 25 = ₦117,500, wholesale");
+
+    await page.locator(".buybox [data-add]").click();
+    const drawer = page.locator(".drawer-right");
+    await expect(drawer).toBeVisible();
+    await expect(drawer.locator("[data-bag-total]")).toHaveText("₦117,500");
+    await drawer.getByRole("button", { name: "One fewer" }).click();
+    await expect(drawer.locator("[data-bag-total]")).toHaveText("₦124,800");
+    await drawer.getByRole("button", { name: "Close bag" }).click();
+    await expect(page.locator("[data-bag-count]")).toHaveText("24");
+
+    // The bag is kept between pages.
+    await page.goto("/hair/sb-06");
+    await page.locator(".buybox [data-add]").click();
+    await expect(drawer.locator("[data-bag-line]")).toHaveCount(2);
+    await expect(drawer.locator("[data-bag-total]")).toHaveText("₦140,300");
+    const checkout = decodeURIComponent((await drawer.locator("[data-checkout]").getAttribute("href"))!);
+    expect(checkout).toContain("Silver Mist (SB-06, FUTURA body wave) × 1 = ₦15,500");
+    expect(checkout).toContain("Total: ₦140,300");
+
+    await page.goto("/bag");
+    await expect(page.locator("main [data-bag-line]")).toHaveCount(2);
+    await page.locator("main").getByRole("button", { name: /Remove/ }).first().click();
+    await expect(page.locator("main [data-bag-line]")).toHaveCount(1);
+  });
+
+  test("unknown pages show the 404 page", async ({ page }) => {
+    const res = await page.goto("/hair/sb-404-not-here");
+    expect(res?.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page is not here.");
+  });
+});
+
+test.describe("trust and accessibility", () => {
+  test("only owner-confirmed prices, phone and handles appear", async ({ page }) => {
+    for (const path of PAGES) {
+      await page.goto(path);
+      const text = await page.locator("body").innerText();
+      for (const m of text.match(/₦[\d,]+/g) ?? []) {
+        const n = Number(m.slice(1).replace(/,/g, ""));
+        // Unit prices, or multiples of them (bag and buy-box totals).
+        expect(n % 15500 === 0 || n % 5200 === 0 || n % 4700 === 0, `${path}: ${m}`).toBe(true);
+      }
+      for (const m of text.match(/\+?\d[\d ]{9,}\d/g) ?? []) expect(m.replace(/\D/g, ""), path).toMatch(/^(234)?9036857758$|^0?9036857758$/);
+      for (const m of text.match(/@[a-z0-9_.]+/gi) ?? [])
+        expect(["@slayy_braids", "@futurabyslaybraids", "@slay.braids4", "@futura.by.slay"], path).toContain(m);
+    }
+  });
+
+  test("no critical or serious axe violations", async ({ page }) => {
+    for (const path of PAGES) {
+      await page.goto(path);
+      const r = await new AxeBuilder({ page }).analyze();
+      const bad = r.violations.filter((v) => v.impact === "critical" || v.impact === "serious");
+      expect(bad.map((v) => `${path}: ${v.id} ${v.nodes.map((n) => n.target).join(" ")}`)).toEqual([]);
+    }
+  });
+
+  test("sitemap lists the shop pages", async ({ request }) => {
+    const xml = await (await request.get("/sitemap.xml")).text();
+    for (const p of ["/shop", "/collections/futura", "/about", "/contact", "/hair/sb-02"]) expect(xml).toContain(`https://www.slaybraid.com${p}<`);
+  });
+});
