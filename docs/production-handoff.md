@@ -189,5 +189,5 @@ Source: `main`, merged from `claude/cool-ramanujan-0ln9mf` via [Slay-Braids/slay
   - Attachment photos will arrive on the Drive named by colour, ending in "AT": the name before "AT" is the colour name.
 - **Attachments added (15 Dec 2026):** 13 packs from the Drive files ending in "_AT" (Ginger1b too, owner). Each has a photo; all but 33 and 530 also have a video.
   - Codes `at-<colour>` (e.g. `/hair/at-613`). Titles are the colour numbers as on the files: Colour 2, 4, 12, 27, 30, 33, 35, 99, 99 B, 530, 613, Ginger and Ginger 1B.
-  - "Colour 99" (99_AT) and "Colour 99 B" (Color99_AT) are two different packs, so their names need the owner's confirmation.
+  - 99_AT and Color99_AT are two takes of the same pack (owner): one product, "Colour 99", with both photos and videos. `/hair/at-99b` redirects to it. That leaves 12 attachments.
   - Price ₦5,200 per pack; wholesale ₦4,700 per pack from 25 packs. Pages say "one pack".
