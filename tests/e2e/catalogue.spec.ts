@@ -36,6 +36,10 @@ test("the catalogue is section 2, straight after the hero, with every bundle", a
   await expect(page.locator("#catalogue .cat-card:not([hidden])")).toHaveCount(0);
   await expect(page.locator('[data-empty-line="Kinky"]')).toBeVisible();
   await expect(page.locator('[data-empty-line="Kinky"] a')).toHaveAttribute("href", /^https:\/\/wa\.me\/2349036857758/);
+  // Attachments: the owner's prices show while the photos are on their way.
+  await page.locator('[data-line-filter="Attachments"]').click();
+  await expect(page.locator('[data-empty-line="Attachments"]')).toContainText("₦5,200 per pack");
+  await expect(page.locator('[data-empty-line="Attachments"]')).toContainText("₦4,700 per pack wholesale (from 25 packs)");
   await page.locator('[data-line-filter="all"]').click();
   await expect(page.locator('[data-empty-line="Kinky"]')).toBeHidden();
   // Names are not invented ("Colour NN" until SLAY BRAIDS sends them); the price is the owner's

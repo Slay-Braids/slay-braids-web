@@ -9,6 +9,8 @@ import {
   catalogue,
   orderText,
   priceLabel,
+  wholesaleLabel,
+  wholesaleOrderText,
   type Bundle,
 } from "@/content/catalogue";
 import { SITE_URL, contact, whatsappHref } from "@/content/site";
@@ -44,7 +46,22 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
     image: bundle.photos.map((k) => `${SITE_URL}/media/catalogue/${k}-960.jpg`),
     brand: { "@type": "Brand", name: "SLAY BRAIDS" },
     ...(bundle.price != null
-      ? { offers: { "@type": "Offer", price: bundle.price, priceCurrency: "NGN", url: `${SITE_URL}/hair/${bundle.code}` } }
+      ? {
+          offers: [
+            { "@type": "Offer", price: bundle.price, priceCurrency: "NGN", url: `${SITE_URL}/hair/${bundle.code}` },
+            ...(bundle.wholesale
+              ? [
+                  {
+                    "@type": "Offer",
+                    price: bundle.wholesale.price,
+                    priceCurrency: "NGN",
+                    eligibleQuantity: { "@type": "QuantitativeValue", minValue: bundle.wholesale.min },
+                    url: `${SITE_URL}/hair/${bundle.code}`,
+                  },
+                ]
+              : []),
+          ],
+        }
       : {}),
   };
   return (
@@ -136,6 +153,7 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
             <p className="pdp-price">
               {priceLabel(bundle)}
               {bundle.price == null && <span className="pdp-price-note">Ask us for today&apos;s price on WhatsApp.</span>}
+              {bundle.wholesale && <span className="pdp-price-note">{wholesaleLabel(bundle)}.</span>}
             </p>
             <div className="pdp-actions">
               <a href={waOrder(bundle)} target="_blank" rel="noopener noreferrer" className="btn-primary btn-wa">
@@ -143,9 +161,20 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
                 Order on WhatsApp
                 <span className="sr-only"> (opens WhatsApp)</span>
               </a>
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-secondary">
-                Ask a question<span className="sr-only"> (opens WhatsApp)</span>
-              </a>
+              {bundle.wholesale ? (
+                <a
+                  href={`https://wa.me/${contact.whatsapp.wa}?text=${encodeURIComponent(wholesaleOrderText(bundle)!)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                >
+                  Order wholesale<span className="sr-only"> (opens WhatsApp)</span>
+                </a>
+              ) : (
+                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+                  Ask a question<span className="sr-only"> (opens WhatsApp)</span>
+                </a>
+              )}
             </div>
 
             <section className="pdp-section" aria-labelledby="about-title">
@@ -187,6 +216,12 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
                   <dt>Price</dt>
                   <dd>{priceLabel(bundle)}</dd>
                 </div>
+                {bundle.wholesale && (
+                  <div>
+                    <dt>Wholesale</dt>
+                    <dd>{wholesaleLabel(bundle)!.replace(/^Wholesale: /, "")}</dd>
+                  </div>
+                )}
                 <div>
                   <dt>Length and packs</dt>
                   <dd>Ask us on WhatsApp</dd>

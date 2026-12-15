@@ -24,7 +24,12 @@ export const TEXTURES: Texture[] = ["Straight", "Body wave", "Spiral curl", "Cur
 export type Line = "FUTURA" | "Attachments" | "Kinky" | "French curls";
 export const LINES: { line: Line; textures: boolean; empty: string }[] = [
   { line: "FUTURA", textures: true, empty: "" },
-  { line: "Attachments", textures: false, empty: "Attachments are coming to the catalogue soon." },
+  {
+    line: "Attachments",
+    textures: false,
+    empty:
+      "Attachments are coming to the catalogue soon: ₦5,200 per pack, or ₦4,700 per pack wholesale (from 25 packs).",
+  },
   { line: "Kinky", textures: false, empty: "Kinky hair is coming to the catalogue soon." },
   { line: "French curls", textures: false, empty: "French curls are coming to the catalogue soon." },
 ];
@@ -42,6 +47,10 @@ export interface Bundle {
   texture: Texture | null;
   /** In naira, when SLAY BRAIDS sets it. */
   price: number | null;
+  /** What the price buys ("pack"), when SLAY BRAIDS states it. */
+  unit?: string;
+  /** Wholesale price per unit and the minimum quantity, where offered. */
+  wholesale?: { price: number; min: number };
   /** Picture sets (public/media/catalogue/<key>-…), the first is the cover. */
   photos: string[];
   /** Bundle videos (8 s loops) by media key. */
@@ -52,6 +61,26 @@ export interface Bundle {
 
 /** Owner, 13 Dec 2026: "All hair is 15,500 naira". */
 export const PRICE_NGN = 15500;
+
+/**
+ * Attachments (owner, 15 Dec 2026): ₦5,200 per pack retail; wholesale ₦4,700 per pack, from 25
+ * packs. Attachment photos arrive on the Drive named by colour, ending in "AT".
+ */
+export const ATTACHMENT_PRICING = { price: 5200, unit: "pack", wholesale: { price: 4700, min: 25 } } as const;
+/** An attachment: by colour only (no texture), at the attachment prices. */
+export const attachment = (code: string, name: string, look: string, photos: string[], videos: string[] = []): Bundle => ({
+  code,
+  name,
+  look,
+  line: "Attachments",
+  texture: null,
+  price: ATTACHMENT_PRICING.price,
+  unit: ATTACHMENT_PRICING.unit,
+  wholesale: { ...ATTACHMENT_PRICING.wholesale },
+  photos,
+  videos,
+  video: videos.length > 0,
+});
 
 const b = (
   code: string,
@@ -125,8 +154,19 @@ export const bundleWords = (x: Bundle) => {
   return x.name ? `${x.name}, ${kind}` : `${x.look.toLowerCase()}, ${kind}`;
 };
 export const bundleHref = (x: Bundle, base = "/") => `${base}hair/${x.code}`;
+const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
 export const priceLabel = (x: Bundle) =>
-  x.price == null ? "Price on request" : `₦${x.price.toLocaleString("en-NG")}`;
+  x.price == null ? "Price on request" : `${naira(x.price)}${x.unit ? ` per ${x.unit}` : ""}`;
+/** "Wholesale: ₦4,700 per pack, from 25 packs" (or null). */
+export const wholesaleLabel = (x: Bundle) =>
+  x.wholesale
+    ? `Wholesale: ${naira(x.wholesale.price)} per ${x.unit ?? "unit"}, from ${x.wholesale.min} ${x.unit ?? "unit"}s`
+    : null;
+/** WhatsApp message for a wholesale order. */
+export const wholesaleOrderText = (x: Bundle) =>
+  x.wholesale
+    ? `Hello SLAY BRAIDS, I'd like a wholesale order of ${x.line} ${bundleTitle(x)} (${bundleCode(x)}): ${x.wholesale.min} ${x.unit ?? "unit"}s or more at ${naira(x.wholesale.price)} per ${x.unit ?? "unit"}.`
+    : null;
 /** WhatsApp message that names the bundle exactly. */
 export const orderText = (x: Bundle) =>
   `Hello SLAY BRAIDS, I'd like to order ${x.line} ${bundleTitle(x)} (${bundleCode(x)}${x.name ? "" : `, ${x.look.toLowerCase()}`}${x.texture ? `, ${x.texture.toLowerCase()}` : ""})${x.price == null ? ". What's the price?" : `, ${priceLabel(x)}.`}`;

@@ -183,3 +183,7 @@ Source: `main`, merged from `claude/cool-ramanujan-0ln9mf` via [Slay-Braids/slay
   - Cards and pages read "FUTURA · Straight" etc. A bundle page shows "FUTURA by SLAY BRAIDS" with its range in the breadcrumb and details, and the WhatsApp order names the range.
 - **Address:** the owner's domain is live (slaybraid.com redirects to www.slaybraid.com). Canonical links, social previews, product data, robots.txt and the sitemap now use https://www.slaybraid.com (`SITE_URL` in `src/content/site.ts`). The sitemap is generated at build and lists every bundle page.
 - **Adding bundles to a range:** add the photos/videos to `BUNDLES` in `scripts/encode-catalogue.mjs` (with their Drive ids), run `ONLY=<codes> node scripts/encode-catalogue.mjs`, then add the bundles to `BUNDLES` in `src/content/catalogue.ts` with their `line` (and name and price).
+- **Attachment prices (owner, 15 Dec 2026):** ₦5,200 per pack retail; wholesale ₦4,700 per pack, from 25 packs (`ATTACHMENT_PRICING` in `src/content/catalogue.ts`).
+  - Until the photos arrive, the empty Attachments tab shows these prices.
+  - Each attachment added with `attachment(code, name, look, photos, videos)` gets them on its card ("₦5,200 per pack"), on its page (with the wholesale line, an "Order wholesale" WhatsApp button and a Wholesale row in Details), and in its product data (a second offer, minimum 25).
+  - Attachment photos will arrive on the Drive named by colour, ending in "AT": the name before "AT" is the colour name.

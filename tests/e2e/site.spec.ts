@@ -71,8 +71,11 @@ test.describe("structure", () => {
   test("no invented prices, contacts, testimonials or placeholder copy", async ({ page }) => {
     await page.goto("/?tier=C");
     const text = (await page.locator("body").innerText()).toLowerCase();
-    // The only price is the owner's (13 Dec 2026): every hair ₦15,500.
-    expect([...new Set(text.match(/[£$€₦]\s?[\d,]+/g) ?? [])]).toEqual(["₦15,500"]);
+    // The only prices are the owner's: FUTURA ₦15,500 (13 Dec 2026); attachments ₦5,200 per pack,
+    // ₦4,700 wholesale (15 Dec 2026).
+    const prices = [...new Set(text.match(/[£$€₦]\s?[\d,]+/g) ?? [])];
+    expect(prices).toContain("₦15,500");
+    for (const p of prices) expect(["₦15,500", "₦5,200", "₦4,700"]).toContain(p);
     // No email address. The only @-handles are the owner-verified social accounts (27 Nov 2026).
     const verified = ["@slayy_braids", "@futurabyslaybraids", "@slay.braids4", "@futura.by.slay"];
     const rest = verified.reduce((t, h) => t.split(h).join(""), text);
