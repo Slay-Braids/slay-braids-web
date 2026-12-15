@@ -125,6 +125,22 @@ export const BUNDLES: Bundle[] = [
   b("sb-29", "Ashy", "Silver grey", "Spiral curl", ["sb-29"], ["sb-29"]),
   b("sb-26", "Irish Blonde", "Platinum", "Spiral curl", ["sb-26"], ["sb-26"]),
   b("sb-28", "Honey Bliss", "Black", "Curly", ["sb-28"], ["sb-28"]),
+  // Attachments (owner, 15 Dec 2026): packs, named by their colour number as on the Drive files
+  // ("4_AT", "613_AT", …; "Ginger1b" too). 99_AT and Color99_AT are two packs: "Colour 99" and
+  // "Colour 99 B" until the owner confirms their names.
+  attachment("at-2", "Colour 2", "Darkest brown", ["at-2"], ["at-2"]),
+  attachment("at-4", "Colour 4", "Dark brown", ["at-4"], ["at-4"]),
+  attachment("at-12", "Colour 12", "Light brown", ["at-12"], ["at-12"]),
+  attachment("at-27", "Colour 27", "Honey blonde", ["at-27"], ["at-27"]),
+  attachment("at-30", "Colour 30", "Light auburn", ["at-30"], ["at-30"]),
+  attachment("at-33", "Colour 33", "Dark auburn", ["at-33"]),
+  attachment("at-35", "Colour 35", "Burgundy brown", ["at-35"], ["at-35"]),
+  attachment("at-99", "Colour 99", "Black with burgundy", ["at-99"], ["at-99"]),
+  attachment("at-99b", "Colour 99 B", "Dark burgundy", ["at-99b"], ["at-99b"]),
+  attachment("at-530", "Colour 530", "Burgundy", ["at-530"]),
+  attachment("at-613", "Colour 613", "Platinum blonde", ["at-613"], ["at-613"]),
+  attachment("at-ginger", "Ginger", "Ginger", ["at-ginger"], ["at-ginger"]),
+  attachment("at-ginger-1b", "Ginger 1B", "Black and ginger", ["at-ginger-1b"], ["at-ginger-1b"]),
 ];
 
 /** Old bundle pages that are now part of another bundle, or removed (vercel.json redirects). */

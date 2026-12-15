@@ -29,7 +29,7 @@ export function BundlePicture({
         src={`${m}-960.jpg`}
         srcSet={set("jpg")}
         sizes={sizes}
-        alt={alt ?? `${bundleTitle(bundle)} (${bundleWords(bundle)}): one bundle held in the hand.`}
+        alt={alt ?? `${bundleTitle(bundle)} (${bundleWords(bundle)}): one ${bundle.unit ?? "bundle"} held in the hand.`}
         width={960}
         height={1707}
         loading={eager ? "eager" : "lazy"}
