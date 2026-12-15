@@ -46,6 +46,19 @@ for (const [key, id] of Object.entries(PHOTOS)) {
   }
   console.log(key, `${m.width}×${m.height}`);
 }
+// The shop's hero (15 Dec 2026): the studio group photo at its full width (1536 px, not upscaled).
+{
+  const id = PHOTOS["studio-group"];
+  for (const [ext, enc] of [
+    ["avif", (i) => i.avif({ quality: 60, effort: 6, chromaSubsampling: "4:4:4" })],
+    ["webp", (i) => i.webp({ quality: 82 })],
+    ["jpg", (i) => i.jpeg({ quality: 84, mozjpeg: true })],
+  ]) {
+    const name = `photo-studio-group-1536.${ext}`;
+    await enc(sharp(path.join(SRC, `${id}.jpg`))).toFile(path.join(OUT, name));
+    manifest.files.push({ name, source: `${id}.jpg`, driveId: id, size: "1536×1024", sha256: await sha(path.join(OUT, name)) });
+  }
+}
 // Share image: the original logo card, cover-fitted to 1200×630 (no recolouring).
 await sharp(path.join(SRC, `${LOGO_CARD}.jpg`)).resize(1200, 630, { fit: "cover" }).jpeg({ quality: 88 }).toFile(path.join(OUT, "og.jpg"));
 manifest.files.push({ name: "og.jpg", source: `${LOGO_CARD}.jpg`, driveId: LOGO_CARD, note: "logo card, cover-fitted" });

@@ -75,17 +75,27 @@
     },
     {
       "source": "/hair/sb-03",
-      "destination": "/#catalogue",
+      "destination": "/shop",
       "permanent": true
     },
     {
       "source": "/hair/sb-27",
-      "destination": "/#catalogue",
+      "destination": "/shop",
       "permanent": true
     },
     {
       "source": "/hair/at-99b",
       "destination": "/hair/at-99",
+      "permanent": true
+    },
+    {
+      "source": "/collections/all",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/collections",
+      "destination": "/shop",
       "permanent": true
     }
   ]

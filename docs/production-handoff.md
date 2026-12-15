@@ -199,3 +199,17 @@ Source: `main`, merged from `claude/cool-ramanujan-0ln9mf` via [Slay-Braids/slay
 - **Detail:** a new intro and four steps (Choose the hair, Braid the base, Sew it in, The finish), each with a still and a sentence describing what the footage shows (`craft` in `src/content/site.ts`).
   - Simple view: step cards (4 across on desktop, 2 on phones).
   - Immersive: a compact numbered list on desktop; on phones the steps stay for screen readers only.
+
+## Update 10 (15 Dec 2026): a simple catalogue shop
+- **Why:** management asked for a simple catalogue website, nothing immersive, laid out like a standard online hair shop. The 3D scene, the chapters, the simple/immersive switch and dark mode are gone (with three.js, GSAP and Lenis).
+- **Colours:** white pages with the logo card's burgundy `#780107` and cream `#F5E6CF` (sampled from the Drive logo card, cream "Slay" on burgundy). The site is light only (`color-scheme: only light`), so phones' forced dark mode leaves it alone.
+- **Pages:**
+  - Home: announcement bar, header, hero (studio group photo; a single portrait on phones), Shop by collection, Shop our collection (8 products), a wholesale band, social links, footer.
+  - `/shop`: every product, with Filter and sort (range, FUTURA texture, featured/name/price).
+  - `/collections/futura`, `/collections/attachments`, `/collections/kinky`, `/collections/french-curls`: one range each. Kinky and French curls show "coming soon" until their products are added. `/collections` and `/collections/all` redirect to `/shop`.
+  - `/hair/<code>`: product page with photo/video gallery, price (wholesale line for attachments), quantity, Add to bag, Buy it now, Hair details, Share, You may also like.
+  - `/bag`, `/about` (positioning, The Craft film and steps, FUTURA, the studio photos), `/contact`, and a 404 page.
+- **Bag and checkout:** the bag is kept on the visitor's device (localStorage `slay-bag`). Attachments switch to ₦4,700 per pack at 25 packs on their own. "Checkout on WhatsApp" and "Buy it now" open WhatsApp (+234 903 685 7758) with the order written out: each item, quantity, line total, wholesale where it applies, the total, then Name and Delivery address. No online payment yet; when Paystack is ready it replaces the WhatsApp step in `BagView.tsx` and `BuyBox.tsx`.
+- **Search:** the header search looks through names, codes, colours and ranges.
+- **Code:** `src/components/shop/*` (shell, bag, cards, browser, gallery, buy box), `src/components/catalogue/ProductPage.tsx`, `src/app/*`. Collections are `COLLECTIONS` in `src/content/catalogue.ts`. Styles: `src/styles/globals.css`.
+- **Tests:** `tests/e2e/shop.spec.ts` (desktop and Pixel 7): structure, navigation, filters and sort, search, gallery, quantity and the wholesale switch, bag totals and the WhatsApp text, 404, sitemap, axe (no serious or critical issues), and a guard that only the owner's prices, phone number and handles appear. Unit tests cover the bag pricing and order text.
