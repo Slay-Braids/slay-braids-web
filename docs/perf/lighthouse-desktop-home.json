@@ -1,0 +1,22 @@
+{
+  "performance": 100,
+  "accessibility": 100,
+  "bestPractices": 100,
+  "seo": 100,
+  "LCP_ms": 205,
+  "FCP_ms": 205,
+  "TBT_ms": 4,
+  "CLS": 0,
+  "runtimeError": null,
+  "SpeedIndex_ms": 489,
+  "lcpElement": null,
+  "failedAccessibility": [],
+  "failedSeo": [],
+  "lcpDetail": "null",
+  "layoutShifts": [
+    {
+      "score": 0.0003300348825279573,
+      "node": "<a class=\"wa-float\" href=\"https://wa.me/2349036857758?text=Hello%20SLAY%20BRAIDS%2C%20I'd%20like%20t…\" target=\"_blank\" rel=\"noopener noreferrer\" data-wa-float=\"true\" aria-label=\"Chat with SLAY BRAIDS on WhatsApp, +234 903 685 7758 (opens WhatsApp)\">"
+    }
+  ]
+}

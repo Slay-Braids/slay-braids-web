@@ -1,9 +1,9 @@
 {
   "initialJS": {
     "files": 9,
-    "raw": 508843,
-    "gzip": 153913,
-    "brotli": 128836
+    "raw": 509704,
+    "gzip": 154141,
+    "brotli": 129024
   },
   "lazyJS": {
     "files": 17,
@@ -15,9 +15,9 @@
   ],
   "css": [
     {
-      "file": "/_next/static/css/0f72c355bba95c3c.css",
-      "raw": 36005,
-      "gzip": 8701
+      "file": "/_next/static/css/ce8efb4b3199b62e.css",
+      "raw": 36285,
+      "gzip": 8746
     }
   ],
   "labelledLazy": []

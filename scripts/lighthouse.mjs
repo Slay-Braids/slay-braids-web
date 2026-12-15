@@ -2,8 +2,7 @@
  * Lighthouse (lab, simulated throttling) against the static export.
  *   pnpm build && pnpm perf:lighthouse
  * Writes docs/perf/lighthouse-<profile>.json and prints a summary.
- * Lab numbers ≠ real devices: headless WebGL is CPU-rendered (SwiftShader), which inflates
- * main-thread contention after the 3D starts. Real-device numbers come from the #perf HUD.
+ * Lab numbers (simulated slow 4G on mobile) are not real-device numbers.
  */
 import lighthouse from "lighthouse";
 import * as chromeLauncher from "chrome-launcher";
@@ -30,6 +29,7 @@ const types = {
 const server = createServer(async (req, res) => {
   let p = path.join(OUT, decodeURIComponent(new URL(req.url, "http://x").pathname));
   if (p.endsWith("/")) p += "index.html";
+  else if (!path.extname(p)) p += ".html"; // clean URLs, as on Vercel (/shop → shop.html)
   try {
     let body = await readFile(p);
     const ext = path.extname(p);
@@ -66,9 +66,10 @@ await mkdir("docs/perf", { recursive: true });
 
 const only = process.argv[2];
 const runs = [
-  { name: "mobile-auto", url: "/", formFactor: "mobile" },
-  { name: "mobile-static", url: "/?tier=C", formFactor: "mobile" },
-  { name: "desktop-auto", url: "/", formFactor: "desktop" },
+  { name: "mobile-home", url: "/", formFactor: "mobile" },
+  { name: "desktop-home", url: "/", formFactor: "desktop" },
+  { name: "mobile-shop", url: "/shop", formFactor: "mobile" },
+  { name: "mobile-product", url: "/hair/sb-02", formFactor: "mobile" },
 ];
 const summary = {};
 for (const r of runs.filter((x) => !only || x.name === only)) {
@@ -92,10 +93,11 @@ for (const r of runs.filter((x) => !only || x.name === only)) {
     accessibility: Math.round(lhr.categories.accessibility.score * 100),
     bestPractices: Math.round(lhr.categories["best-practices"].score * 100),
     seo: Math.round(lhr.categories.seo.score * 100),
-    LCP_ms: Math.round(a["largest-contentful-paint"].numericValue),
+    LCP_ms: Math.round(a["largest-contentful-paint"]?.numericValue ?? NaN),
     FCP_ms: Math.round(a["first-contentful-paint"].numericValue),
     TBT_ms: Math.round(a["total-blocking-time"].numericValue),
-    CLS: +a["cumulative-layout-shift"].numericValue.toFixed(3),
+    CLS: +(a["cumulative-layout-shift"]?.numericValue ?? NaN).toFixed(3),
+    runtimeError: lhr.runtimeError?.message ?? null,
     SpeedIndex_ms: Math.round(a["speed-index"].numericValue),
     lcpElement:
       a["largest-contentful-paint-element"]?.details?.items?.[0]?.items?.[0]?.node?.snippet ?? null,
@@ -110,6 +112,10 @@ for (const r of runs.filter((x) => !only || x.name === only)) {
       nodes: (x.details?.items ?? []).map((i) => i.node?.snippet).slice(0, 6),
     }));
   summary[r.name].failedAccessibility = failedA11y;
+  summary[r.name].failedSeo = lhr.categories.seo.auditRefs
+    .map((ref) => a[ref.id])
+    .filter((x) => x && x.score === 0)
+    .map((x) => x.id);
   summary[r.name].lcpDetail = JSON.stringify(
     a["largest-contentful-paint-element"]?.details ?? null,
   ).slice(0, 1200);

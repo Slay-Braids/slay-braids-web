@@ -3,6 +3,8 @@ import { COLLECTIONS, findBundle } from "@/content/catalogue";
 import { contact } from "@/content/site";
 import { heroClip, studioPhotos } from "@/content/media";
 import { StillPicture } from "@/components/Media";
+import { JsonLd } from "@/components/JsonLd";
+import { storeLd } from "@/content/seo";
 import { HeroVideo } from "@/components/shop/HeroVideo";
 import { CollectionCard } from "@/components/shop/CollectionCard";
 import { ProductCard } from "@/components/shop/ProductCard";
@@ -14,6 +16,7 @@ export default function Home() {
   const featured = FEATURED.map(findBundle).filter((b) => b != null);
   return (
     <>
+      <JsonLd data={storeLd} />
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-media">
           <HeroVideo clip={heroClip} />

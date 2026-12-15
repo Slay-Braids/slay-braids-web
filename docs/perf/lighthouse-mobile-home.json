@@ -1,0 +1,22 @@
+{
+  "performance": 87,
+  "accessibility": 100,
+  "bestPractices": 100,
+  "seo": 100,
+  "LCP_ms": 3981,
+  "FCP_ms": 756,
+  "TBT_ms": 109,
+  "CLS": 0,
+  "runtimeError": null,
+  "SpeedIndex_ms": 2004,
+  "lcpElement": null,
+  "failedAccessibility": [],
+  "failedSeo": [],
+  "lcpDetail": "null",
+  "layoutShifts": [
+    {
+      "score": 0.0002195104967345536,
+      "node": "<span>"
+    }
+  ]
+}

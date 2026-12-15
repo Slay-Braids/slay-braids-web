@@ -228,3 +228,17 @@ Source: `main`, merged from `claude/cool-ramanujan-0ln9mf` via [Slay-Braids/slay
   - Nothing is ever hidden before the page script is ready (slow connections show the page as normal); only what is below the fold waits to fade up.
   - Code: `src/components/shop/Motion.tsx`, `src/app/template.tsx`, "Motion" at the end of `src/styles/globals.css`. Tests: the "motion" block in `tests/e2e/shop.spec.ts`.
 - **Wholesale price (owner, 15 Dec 2026):** attachments wholesale is now ₦4,900 per pack (was ₦4,700), still from 25 packs; retail stays ₦5,200. Changed in `ATTACHMENT_PRICING` and the texts that quote it (home wholesale band, Contact, the Attachments collection blurb).
+
+## Update 11 (15 Dec 2026): search (SEO) and speed
+- **What search engines read:**
+  - Home: the shop's details as structured data (`Store`: name, address as given, WhatsApp number, Instagram and TikTok pages, logo) and the website (`WebSite`). Title "SLAY BRAIDS: braiding hair, FUTURA bundles and attachments" and a description with the ranges and prices.
+  - Product pages: a search title per product ("Honey Bliss FUTURA straight hair, SB-02 · SLAY BRAIDS"), a written description (also shown on the page), product data with price, wholesale offer for attachments, colour, category and condition, and breadcrumbs.
+  - Shop and collections: product lists and breadcrumbs. Collections with no products yet (Kinky, French curls) are hidden from search (`noindex`) and left out of the sitemap until products are added; this happens on its own.
+  - Sitemap: every indexable page with its last update and product photos (for image search). Language `en-NG`.
+  - All of it in `src/content/seo.ts`. Only owner-confirmed facts; no city is added to the address.
+- **Speed (Google ranks on it):** the home hero now shows a small still of the film at once and loads the film only after the page has loaded, then fades it in. Lighthouse (lab, simulated slow 4G on mobile): mobile home 87 (was 64; main image 3.9 s, was 21.6 s), desktop home 100, mobile shop 99, mobile product 88; SEO, accessibility and best practices 100 on all four. Product pages load their main photo first. `pnpm build && COMPRESS=1 pnpm perf:lighthouse` (results in `docs/perf/`).
+- **Owner steps (need the owner's accounts):**
+  - Google Search Console: add the property `slaybraid.com` (Domain), verify (DNS record in Vercel, or send the HTML-tag code and it goes in `GOOGLE_SITE_VERIFICATION` in `src/content/seo.ts`), then submit `https://www.slaybraid.com/sitemap.xml`.
+  - Google Business Profile for the shop at the address, linking to the site and WhatsApp: the biggest step for local searches.
+  - Bing Webmaster Tools can import from Search Console.
+  - Put the website link in the Instagram and TikTok bios.

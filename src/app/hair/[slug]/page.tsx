@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BUNDLES, bundleCode, bundleTitle, bundleWords, priceLabel } from "@/content/catalogue";
+import { BUNDLES } from "@/content/catalogue";
+import { productDescription, productSearchTitle } from "@/content/seo";
 import { ProductPage } from "@/components/catalogue/ProductPage";
 
 export const dynamicParams = false;
@@ -15,8 +16,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const b = BUNDLES.find((x) => x.code === slug);
   if (!b) return {};
-  const title = `${bundleTitle(b)} · ${b.line}${b.texture ? ` ${b.texture.toLowerCase()}` : ""}`;
-  const description = `${bundleTitle(b)} (${bundleWords(b)}) hair from SLAY BRAIDS, ${bundleCode(b)}. ${priceLabel(b)}. Order on WhatsApp.`;
+  const title = productSearchTitle(b);
+  const description = productDescription(b);
   return {
     title,
     description,

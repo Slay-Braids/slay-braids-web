@@ -33,6 +33,7 @@ export function BundlePicture({
         width={960}
         height={1707}
         loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : undefined}
         decoding="async"
       />
     </picture>
