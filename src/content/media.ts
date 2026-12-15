@@ -141,3 +141,14 @@ export const studioPhotos: StudioPhoto[] = [
 
 /** Chapter 3 portrait (on the black page): the studio portrait in black braids. */
 export const portraitStudio = studioPhotos[1]!;
+
+/**
+ * Home hero film (owner, 15 Dec 2026: a model showing off her hair, not the studio photo).
+ * For now the platinum-waves clip (IMG_2471): she runs her hands through it, flips it and lifts it.
+ * The owner will add a new video to the Drive to replace it: encode it like the look clips
+ * (720 and 1080 MP4 plus posters) and point `base` at it.
+ */
+export const heroClip: LoopClip = {
+  ...lookClips[1]!,
+  alt: "A model runs her hands through long platinum waves and flips them over her shoulder.",
+};
