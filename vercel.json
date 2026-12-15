@@ -82,6 +82,11 @@
       "source": "/hair/sb-27",
       "destination": "/#catalogue",
       "permanent": true
+    },
+    {
+      "source": "/hair/at-99b",
+      "destination": "/hair/at-99",
+      "permanent": true
     }
   ]
 }

@@ -40,7 +40,7 @@ test("the catalogue is section 2, straight after the hero, with every bundle", a
   await page.locator('[data-line-filter="Attachments"]').click();
   await expect(page.locator("[data-texture-filters]")).toBeHidden();
   const at = BUNDLES.filter((b) => b.line === "Attachments").length;
-  expect(at).toBe(13);
+  expect(at).toBe(12); // 99_AT and Color99_AT are one pack (owner, 15 Dec 2026)
   await expect(page.locator("#catalogue .cat-card:not([hidden])")).toHaveCount(at);
   await expect(page.locator('[data-empty-line="Attachments"]')).toBeHidden();
   for (const p of await page.locator("#catalogue .cat-card:not([hidden]) .cat-price").allTextContents())
