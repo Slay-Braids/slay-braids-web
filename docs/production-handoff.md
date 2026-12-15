@@ -191,3 +191,11 @@ Source: `main`, merged from `claude/cool-ramanujan-0ln9mf` via [Slay-Braids/slay
   - Codes `at-<colour>` (e.g. `/hair/at-613`). Titles are the colour numbers as on the files: Colour 2, 4, 12, 27, 30, 33, 35, 99, 99 B, 530, 613, Ginger and Ginger 1B.
   - 99_AT and Color99_AT are two takes of the same pack (owner): one product, "Colour 99", with both photos and videos. `/hair/at-99b` redirects to it. That leaves 12 attachments.
   - Price ₦5,200 per pack; wholesale ₦4,700 per pack from 25 packs. Pages say "one pack".
+
+## Update 9 (15 Dec 2026): The Craft, new film and detail
+- **New film:** the Craft film is a 12.6 s montage of a SLAY BRAIDS install from the owner's install videos (IMG_2833, 2838, 2844, 2853, 2870; Drive, 8 Dec), with short cross-fades.
+  - The scenes: the model with two bundles of copper curls, cornrows braided close to the scalp, the curls sewn along the braids, combing and styling, the finished look.
+  - Posters show the finished look. The film is about 3.3 MB at 720p and 5.8 MB at 1080p, and loads only when on screen. Script: `scripts/encode-craft.mjs`.
+- **Detail:** a new intro and four steps (Choose the hair, Braid the base, Sew it in, The finish), each with a still and a sentence describing what the footage shows (`craft` in `src/content/site.ts`).
+  - Simple view: step cards (4 across on desktop, 2 on phones).
+  - Immersive: a compact numbered list on desktop; on phones the steps stay for screen readers only.

@@ -26,11 +26,12 @@ export interface Still {
   height: number;
 }
 
+/** The Craft film (15 Dec 2026): a montage of an install, scripts/encode-craft.mjs. */
 export const craftClip: LoopClip = {
   id: "craft",
   base: "craft",
-  source: "IMG_2209.MOV",
-  alt: "Hands present a long, softly waved length of brown braiding hair against a pale wall.",
+  source: "IMG_2833, IMG_2838, IMG_2844, IMG_2853, IMG_2870 (montage)",
+  alt: "A SLAY BRAIDS install: the model holds two bundles of copper curls, cornrows are braided, the curls are sewn in and styled, and she smiles with the finished look.",
 };
 
 export const lookClips: LoopClip[] = [

@@ -4053,3 +4053,129 @@ html:not(.js) .catalogue-filters {
     padding-inline: 0;
   }
 }
+
+/* =====================================================================================
+   THE CRAFT, in detail (15 Dec 2026): four steps of an install, each with a still.
+   Simple view: full step cards under the story and the film. Immersive (a pinned 3D frame
+   with little room): a compact numbered list on desktop; on phones the steps stay for
+   screen readers only (visually hidden), so both views read the same.
+   ===================================================================================== */
+.craft-steps {
+  list-style: none;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 1.4rem;
+}
+.craft-step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 0.6rem;
+}
+.craft-step-num {
+  font: 600 11px/1 var(--font-sans);
+  letter-spacing: 0.2em;
+  color: var(--red-ink);
+}
+.craft-step-title {
+  margin: 0;
+  font: 600 14px/1.3 var(--font-sans);
+  color: var(--on-paper);
+}
+/* Immersive: titles only (the picture and the sentence are for the simple view). */
+:root:not([data-static="true"]) .craft-step-media,
+:root:not([data-static="true"]) .craft-step-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (orientation: portrait) {
+  :root:not([data-static="true"]) .craft-steps {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    margin: 0;
+  }
+}
+
+/* Simple view: the story and film, then the four steps as cards. */
+:root[data-static="true"] .ch2-copy > .craft-steps {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  margin: clamp(36px, 4vw, 64px) 0 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 36px);
+  counter-reset: none;
+}
+:root[data-static="true"] .craft-step {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: 0.55rem;
+}
+:root[data-static="true"] .craft-step-media {
+  display: block;
+  overflow: hidden;
+  margin-bottom: 0.6rem;
+  background: rgb(var(--on-paper-rgb) / 0.06);
+}
+:root[data-static="true"] .craft-step-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  transition: transform 700ms var(--ease-cinematic);
+}
+:root[data-static="true"] .craft-step:hover .craft-step-media img {
+  transform: scale(1.04);
+}
+:root[data-static="true"] .craft-step-num {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 12px;
+}
+:root[data-static="true"] .craft-step-num::after {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+}
+:root[data-static="true"] .craft-step-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 1rem + 0.7vw, 1.75rem);
+  line-height: 1.1;
+}
+:root[data-static="true"] .craft-step-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--on-paper-2);
+}
+@media (max-width: 900px) {
+  :root[data-static="true"] .ch2-copy > .craft-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+  :root[data-static="true"] .craft-step-text {
+    font-size: 14px;
+  }
+}
+@media (max-width: 900px) {
+  /* Phones: the story, the film, then the steps. */
+  :root[data-static="true"] .ch2-copy > .craft-steps {
+    order: 1;
+  }
+}
