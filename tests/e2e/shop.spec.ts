@@ -191,6 +191,37 @@ test.describe("trust and accessibility", () => {
     }
   });
 
+  test("search: unique titles and descriptions, canonicals, structured data", async ({ page }) => {
+    const seen = new Set<string>();
+    for (const path of ["/", "/shop", "/collections/futura", "/collections/attachments", "/hair/sb-02", "/hair/at-613", "/about", "/contact"]) {
+      await page.goto(path);
+      const title = await page.title();
+      const desc = await page.locator('meta[name="description"]').getAttribute("content");
+      expect(seen.has(title), `duplicate title ${title}`).toBe(false);
+      seen.add(title);
+      expect(desc!.length, path).toBeGreaterThan(50);
+      expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe(`https://www.slaybraid.com${path === "/" ? "" : path}`);
+      expect(await page.locator('meta[name="robots"]').count(), path).toBe(0);
+      for (const ld of await page.locator('script[type="application/ld+json"]').allTextContents()) JSON.parse(ld);
+    }
+    await page.goto("/");
+    const store = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent())!);
+    expect(store["@graph"][0]).toMatchObject({ "@type": "Store", name: "SLAY BRAIDS", telephone: "+2349036857758" });
+    await page.goto("/hair/at-613");
+    const lds = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
+    const product = lds.find((d) => d["@type"] === "Product");
+    expect(product.offers.map((o: { price: number }) => o.price)).toEqual([5200, 4900]);
+    expect(lds.some((d) => d["@type"] === "BreadcrumbList")).toBe(true);
+  });
+
+  test("empty collections stay out of search until they have products", async ({ page, request }) => {
+    await page.goto("/collections/kinky");
+    expect(await page.locator('meta[name="robots"]').getAttribute("content")).toContain("noindex");
+    const xml = await (await request.get("/sitemap.xml")).text();
+    expect(xml).not.toContain("/collections/kinky");
+    expect(xml).not.toContain("/bag");
+  });
+
   test("sitemap lists the shop pages", async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
     for (const p of ["/shop", "/collections/futura", "/about", "/contact", "/hair/sb-02"]) expect(xml).toContain(`https://www.slaybraid.com${p}<`);

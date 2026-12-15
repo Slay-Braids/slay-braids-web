@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { COLLECTIONS } from "@/content/catalogue";
+import { BUNDLES, COLLECTIONS } from "@/content/catalogue";
+import { collectionHasProducts, crumbsLd, itemListLd } from "@/content/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { ShopBrowser } from "@/components/shop/ShopBrowser";
 
 export const dynamicParams = false;
@@ -13,7 +15,16 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const c = COLLECTIONS.find((x) => x.slug === slug);
-  return c ? { title: c.title, description: c.blurb, alternates: { canonical: `/collections/${c.slug}` } } : {};
+  if (!c) return {};
+  const title = c.line === "Attachments" ? "Braiding hair attachments" : `${c.title} hair`;
+  return {
+    title,
+    description: c.blurb,
+    alternates: { canonical: `/collections/${c.slug}` },
+    openGraph: { title: `${title} · SLAY BRAIDS`, description: c.blurb, url: `/collections/${c.slug}` },
+    // Empty collections ("coming soon") stay out of search until they have products.
+    ...(collectionHasProducts(c) ? {} : { robots: { index: false, follow: true } }),
+  };
 }
 
 export default async function CollectionPage({ params }: Props) {
@@ -22,6 +33,14 @@ export default async function CollectionPage({ params }: Props) {
   if (!c) notFound();
   return (
     <div className="page">
+      <JsonLd
+        data={crumbsLd([
+          { name: "Home", path: "/" },
+          { name: "Shop all", path: "/shop" },
+          { name: c.title, path: `/collections/${c.slug}` },
+        ])}
+      />
+      {collectionHasProducts(c) && <JsonLd data={itemListLd(BUNDLES.filter((b) => b.line === c.line))} />}
       <nav className="crumbs" aria-label="Breadcrumb">
         <ol>
           <li>

@@ -10,6 +10,8 @@ import {
   type Bundle,
 } from "@/content/catalogue";
 import { SITE_URL } from "@/content/site";
+import { crumbsLd, productDescription } from "@/content/seo";
+import { JsonLd } from "../JsonLd";
 import { BuyBox } from "../shop/BuyBox";
 import { Gallery } from "../shop/Gallery";
 import { ProductCard } from "../shop/ProductCard";
@@ -29,13 +31,24 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: `${title} (${bundleKind(bundle)})`,
+    description: productDescription(bundle),
+    url: `${SITE_URL}/hair/${bundle.code}`,
     sku: bundleCode(bundle),
+    category: bundle.line === "Attachments" ? "Braiding hair attachments" : `${bundle.line} hair`,
+    ...(bundle.name ? { color: bundle.name } : {}),
     image: bundle.photos.map((k) => `${SITE_URL}/media/catalogue/${k}-960.jpg`),
     brand: { "@type": "Brand", name: "SLAY BRAIDS" },
     ...(bundle.price != null
       ? {
           offers: [
-            { "@type": "Offer", price: bundle.price, priceCurrency: "NGN", url: `${SITE_URL}/hair/${bundle.code}` },
+            {
+              "@type": "Offer",
+              price: bundle.price,
+              priceCurrency: "NGN",
+              itemCondition: "https://schema.org/NewCondition",
+              seller: { "@id": `${SITE_URL}/#store` },
+              url: `${SITE_URL}/hair/${bundle.code}`,
+            },
             ...(bundle.wholesale
               ? [
                   {
@@ -43,6 +56,8 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
                     price: bundle.wholesale.price,
                     priceCurrency: "NGN",
                     eligibleQuantity: { "@type": "QuantitativeValue", minValue: bundle.wholesale.min },
+                    itemCondition: "https://schema.org/NewCondition",
+                    seller: { "@id": `${SITE_URL}/#store` },
                     url: `${SITE_URL}/hair/${bundle.code}`,
                   },
                 ]
@@ -53,7 +68,14 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
   };
   return (
     <div className="page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <JsonLd data={ld} />
+      <JsonLd
+        data={crumbsLd([
+          { name: "Home", path: "/" },
+          ...(coll ? [{ name: coll.title, path: `/collections/${coll.slug}` }] : []),
+          { name: title, path: `/hair/${bundle.code}` },
+        ])}
+      />
       <nav className="crumbs" aria-label="Breadcrumb">
         <ol>
           <li>
@@ -76,6 +98,7 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
             {priceLabel(bundle)}
           </p>
           {bundle.wholesale && <p className="pdp-wholesale">{wholesaleLabel(bundle)}.</p>}
+          <p className="pdp-desc">{productDescription(bundle)}</p>
           <BuyBox bundle={bundle} />
           <section className="pdp-section" aria-labelledby="details-title">
             <h2 id="details-title">Hair details</h2>
