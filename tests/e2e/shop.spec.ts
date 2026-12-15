@@ -143,6 +143,15 @@ test.describe("motion", () => {
     expect(await page.locator("[data-hero-video]").evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
   });
 
+  test("before the page script runs (or without it), nothing is hidden", async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false });
+    const p = await ctx.newPage();
+    await p.goto("/shop");
+    expect(await p.locator(".grid > .card").first().evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+    expect(await p.locator(".page-title").evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+    await ctx.close();
+  });
+
   test("a product card plays its film on hover (desktop)", async ({ page }) => {
     test.skip(isPhone(page), "hover only");
     await page.goto("/shop");

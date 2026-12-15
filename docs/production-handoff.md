@@ -225,4 +225,5 @@ Source: `main`, merged from `claude/cool-ramanujan-0ln9mf` via [Slay-Braids/slay
   - Buttons fill on hover; nav links draw an underline; the menu, bag and search slide in.
   - Home has a new "From the studio" strip: the 12 studio photos scroll slowly by (pauses on hover) with a link to About.
   - With reduced motion (phone or computer setting), all of it is off: nothing is hidden, no smooth scrolling, the hero film stays still, the bar and strip stand still.
+  - Nothing is ever hidden before the page script is ready (slow connections show the page as normal); only what is below the fold waits to fade up.
   - Code: `src/components/shop/Motion.tsx`, `src/app/template.tsx`, "Motion" at the end of `src/styles/globals.css`. Tests: the "motion" block in `tests/e2e/shop.spec.ts`.

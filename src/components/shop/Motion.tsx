@@ -26,12 +26,6 @@ const REVEAL = [
   ".footer-col",
 ].join(",");
 
-declare global {
-  interface Window {
-    __motion?: boolean;
-  }
-}
-
 /**
  * The site's motion: smooth (inertial) wheel scrolling on desktop, sections and products that
  * fade up as they come into view, a header that tucks away while you scroll down and comes back
@@ -44,13 +38,8 @@ export function Motion() {
   const io = useRef<IntersectionObserver | null>(null);
 
   useEffect(() => {
-    window.__motion = true;
     const root = document.documentElement;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      root.classList.remove("motion");
-      return;
-    }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     // Smooth scrolling (wheel and trackpad; touch stays native).
     const l = new Lenis({ autoRaf: true, lerp: 0.09, wheelMultiplier: 1, anchors: true });
@@ -88,11 +77,18 @@ export function Motion() {
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
     );
+    // Nothing is hidden until this runs: what is already on screen stays as it is (the page
+    // fades in as a whole), and only what is further down waits to fade up into view.
     const scan = () => {
-      // Stagger siblings in a row (cards, collections) by their position.
+      const fold = window.innerHeight * 0.95;
       document.querySelectorAll(REVEAL).forEach((el) => {
         if (seen.has(el)) return;
         seen.add(el);
+        if (el.getBoundingClientRect().top < fold) {
+          el.classList.add("is-in");
+          return;
+        }
+        // Stagger siblings in a row (cards, collections) by their position.
         const parent = el.parentElement;
         if (parent && /grid|follow-links|steps|studio-grid|contact-list|footer-inner/.test(parent.className)) {
           const cols = getComputedStyle(parent).gridTemplateColumns.split(" ").length || 1;
@@ -103,6 +99,7 @@ export function Motion() {
       });
     };
     scan();
+    root.classList.add("motion");
     const added = new MutationObserver(scan);
     added.observe(document.body, { childList: true, subtree: true });
 
@@ -134,6 +131,7 @@ export function Motion() {
     document.addEventListener("pointerout", out);
 
     return () => {
+      root.classList.remove("motion");
       l.destroy();
       lenis.current = null;
       dialogs.disconnect();
@@ -153,9 +151,3 @@ export function Motion() {
 
   return null;
 }
-
-/**
- * Set before first paint: hide what will fade in, unless the visitor prefers reduced motion.
- * If the app never starts (script blocked), everything is shown again after 2.5 s.
- */
-export const MOTION_BOOT = `(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var r=document.documentElement;r.classList.add('motion');setTimeout(function(){if(!window.__motion)r.classList.remove('motion')},2500)}catch(e){}})();`;
