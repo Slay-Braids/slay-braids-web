@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const b = BUNDLES.find((x) => x.code === slug);
   if (!b) return {};
-  const title = `${bundleTitle(b)} · ${b.line}${b.texture ? ` ${b.texture.toLowerCase()}` : ""} · SLAY BRAIDS`;
+  const title = `${bundleTitle(b)} · ${b.line}${b.texture ? ` ${b.texture.toLowerCase()}` : ""}`;
   const description = `${bundleTitle(b)} (${bundleWords(b)}) hair from SLAY BRAIDS, ${bundleCode(b)}. ${priceLabel(b)}. Order on WhatsApp.`;
   return {
     title,
