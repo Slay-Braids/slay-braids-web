@@ -35,7 +35,7 @@ export default function Contact() {
         </div>
         <div>
           <dt>Ordering</dt>
-          <dd>{contact.ordering} Wholesale attachments: ₦4,700 per pack from 25 packs.</dd>
+          <dd>{contact.ordering} Wholesale attachments: ₦4,900 per pack from 25 packs.</dd>
         </div>
         <div>
           <dt>Follow us</dt>

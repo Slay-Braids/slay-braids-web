@@ -28,7 +28,7 @@ export const LINES: { line: Line; textures: boolean; empty: string }[] = [
     line: "Attachments",
     textures: false,
     empty:
-      "Attachments are coming to the catalogue soon: ₦5,200 per pack, or ₦4,700 per pack wholesale (from 25 packs).",
+      "Attachments are coming to the catalogue soon: ₦5,200 per pack, or ₦4,900 per pack wholesale (from 25 packs).",
   },
   { line: "Kinky", textures: false, empty: "Kinky hair is coming to the shop soon." },
   { line: "French curls", textures: false, empty: "French curls are coming to the shop soon." },
@@ -63,10 +63,11 @@ export interface Bundle {
 export const PRICE_NGN = 15500;
 
 /**
- * Attachments (owner, 15 Dec 2026): ₦5,200 per pack retail; wholesale ₦4,700 per pack, from 25
+ * Attachments (owner, 15 Dec 2026; wholesale raised from ₦4,700 to ₦4,900 the same day): ₦5,200 per
+ * pack retail; wholesale ₦4,900 per pack, from 25
  * packs. Attachment photos arrive on the Drive named by colour, ending in "AT".
  */
-export const ATTACHMENT_PRICING = { price: 5200, unit: "pack", wholesale: { price: 4700, min: 25 } } as const;
+export const ATTACHMENT_PRICING = { price: 5200, unit: "pack", wholesale: { price: 4900, min: 25 } } as const;
 /** An attachment: by colour only (no texture), at the attachment prices. */
 export const attachment = (code: string, name: string, look: string, photos: string[], videos: string[] = []): Bundle => ({
   code,
@@ -173,7 +174,7 @@ export const bundleHref = (x: Bundle, base = "/") => `${base}hair/${x.code}`;
 const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
 export const priceLabel = (x: Bundle) =>
   x.price == null ? "Price on request" : `${naira(x.price)}${x.unit ? ` per ${x.unit}` : ""}`;
-/** "Wholesale: ₦4,700 per pack, from 25 packs" (or null). */
+/** "Wholesale: ₦4,900 per pack, from 25 packs" (or null). */
 export const wholesaleLabel = (x: Bundle) =>
   x.wholesale
     ? `Wholesale: ${naira(x.wholesale.price)} per ${x.unit ?? "unit"}, from ${x.wholesale.min} ${x.unit ?? "unit"}s`
@@ -225,7 +226,7 @@ export const COLLECTIONS: Collection[] = [
     slug: "attachments",
     line: "Attachments",
     title: "Attachments",
-    blurb: "Braiding hair by the pack: ₦5,200 per pack, ₦4,700 per pack wholesale from 25 packs.",
+    blurb: "Braiding hair by the pack: ₦5,200 per pack, ₦4,900 per pack wholesale from 25 packs.",
     cover: "at-613",
   },
   { slug: "kinky", line: "Kinky", title: "Kinky", blurb: "Kinky hair is coming to the shop soon.", cover: null },

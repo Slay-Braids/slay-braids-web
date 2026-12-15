@@ -95,7 +95,7 @@ export default function Home() {
           <h2 id="wholesale-title" className="band-title">
             Buying for your salon?
           </h2>
-          <p>Attachments are ₦4,700 per pack from 25 packs. Add them to your bag and the wholesale price applies on its own.</p>
+          <p>Attachments are ₦4,900 per pack from 25 packs. Add them to your bag and the wholesale price applies on its own.</p>
           <Link href="/collections/attachments" className="btn btn-cream">
             Shop attachments
           </Link>
