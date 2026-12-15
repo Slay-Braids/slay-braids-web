@@ -6,7 +6,7 @@ import { BagProvider } from "@/components/shop/Bag";
 import { SiteHeader } from "@/components/shop/SiteHeader";
 import { SiteFooter } from "@/components/shop/SiteFooter";
 import { WhatsAppButton } from "@/components/WhatsApp";
-import { Motion, MOTION_BOOT } from "@/components/shop/Motion";
+import { Motion } from "@/components/shop/Motion";
 
 export const metadata: Metadata = {
   title: { default: "SLAY BRAIDS", template: "%s · SLAY BRAIDS" },
@@ -40,9 +40,6 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT }} />
-      </head>
       <body>
         <a href="#main" className="skip-link">
           Skip to content

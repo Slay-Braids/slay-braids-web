@@ -1617,7 +1617,7 @@ main {
   }
 }
 
-/* Things fade up as they scroll into view (only when html.motion is set before paint). */
+/* Things below the fold fade up as they scroll into view (html.motion is set once the page is ready). */
 html.motion
   :is(
     .section-title,
