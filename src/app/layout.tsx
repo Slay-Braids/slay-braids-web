@@ -7,16 +7,16 @@ import { SiteFooter } from "@/components/shop/SiteFooter";
 import { WhatsAppButton } from "@/components/WhatsApp";
 
 export const metadata: Metadata = {
-  title: { default: "SLAY BRAIDS: Premium look. Affordable price.", template: "%s · SLAY BRAIDS" },
+  title: { default: "SLAY BRAIDS", template: "%s · SLAY BRAIDS" },
   description:
-    "Shop SLAY BRAIDS braiding hair: FUTURA bundles and attachments. Premium look, affordable price. Order on WhatsApp.",
+    "Shop SLAY BRAIDS braiding hair: FUTURA bundles and attachments. Order on WhatsApp.",
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: SITE_URL,
     siteName: "SLAY BRAIDS",
-    title: "SLAY BRAIDS: Premium look. Affordable price.",
+    title: "SLAY BRAIDS",
     description: "Shop SLAY BRAIDS braiding hair: FUTURA bundles and attachments. Order on WhatsApp.",
     images: [{ url: "/media/og.jpg", width: 1200, height: 630, alt: "SLAY BRAIDS" }],
   },

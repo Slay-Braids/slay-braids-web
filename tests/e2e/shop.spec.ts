@@ -8,7 +8,7 @@ test.describe("shop structure", () => {
   test("home: bar, header, hero, collections, featured grid, footer", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".announce")).toContainText("+234 903 685 7758");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Premium look.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("SLAY BRAIDS");
     await expect(page.locator(".coll-grid > li")).toHaveCount(4);
     await expect(page.locator(".coll-card").filter({ hasText: "Kinky" })).toContainText("Coming soon");
     await expect(page.locator(".grid > .card")).toHaveCount(8);
