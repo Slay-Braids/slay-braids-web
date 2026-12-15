@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { BUNDLES, bundleTitle } from "../../src/content/catalogue";
+import { BUNDLES, bundleTitle, priceLabel } from "../../src/content/catalogue";
 
 /**
  * The hair catalogue (13 Dec 2026): section 2 of the home page, a page per bundle, ordering on
@@ -36,15 +36,20 @@ test("the catalogue is section 2, straight after the hero, with every bundle", a
   await expect(page.locator("#catalogue .cat-card:not([hidden])")).toHaveCount(0);
   await expect(page.locator('[data-empty-line="Kinky"]')).toBeVisible();
   await expect(page.locator('[data-empty-line="Kinky"] a')).toHaveAttribute("href", /^https:\/\/wa\.me\/2349036857758/);
-  // Attachments: the owner's prices show while the photos are on their way.
+  // Attachments (owner, 15 Dec 2026): by colour only, ₦5,200 per pack.
   await page.locator('[data-line-filter="Attachments"]').click();
-  await expect(page.locator('[data-empty-line="Attachments"]')).toContainText("₦5,200 per pack");
-  await expect(page.locator('[data-empty-line="Attachments"]')).toContainText("₦4,700 per pack wholesale (from 25 packs)");
+  await expect(page.locator("[data-texture-filters]")).toBeHidden();
+  const at = BUNDLES.filter((b) => b.line === "Attachments").length;
+  expect(at).toBe(13);
+  await expect(page.locator("#catalogue .cat-card:not([hidden])")).toHaveCount(at);
+  await expect(page.locator('[data-empty-line="Attachments"]')).toBeHidden();
+  for (const p of await page.locator("#catalogue .cat-card:not([hidden]) .cat-price").allTextContents())
+    expect(p).toBe("₦5,200 per pack");
   await page.locator('[data-line-filter="all"]').click();
   await expect(page.locator('[data-empty-line="Kinky"]')).toBeHidden();
-  // Names are not invented ("Colour NN" until SLAY BRAIDS sends them); the price is the owner's
-  // (13 Dec 2026: every hair ₦15,500).
-  for (const p of await page.locator("#catalogue .cat-price").allTextContents()) expect(p).toBe("₦15,500");
+  // Prices are the owner's: FUTURA ₦15,500 (13 Dec 2026), attachments ₦5,200 per pack (15 Dec 2026).
+  for (const p of await page.locator('#catalogue .cat-card[data-line="FUTURA"] .cat-price').allTextContents())
+    expect(p).toBe("₦15,500");
   // Official names (owner, 14 Dec 2026); a bundle without one is "Colour NN".
   await expect(page.locator("#catalogue .cat-title").first()).toHaveText("Copper Brown");
   await expect(page.locator('#catalogue a[href$="/hair/sb-11"] .cat-title')).toHaveText("Colour 11");
@@ -53,19 +58,26 @@ test("the catalogue is section 2, straight after the hero, with every bundle", a
 test("every bundle has its page: picture, price, WhatsApp order with its code", async ({ page }) => {
   // Named, one with several photos and videos (Champagne Glow), the split-off video bundle (Ashy),
   // and one still unnamed.
-  for (const code of ["sb-01", "sb-02", "sb-15", "sb-29", "sb-11"]) {
+  for (const code of ["sb-01", "sb-02", "sb-15", "sb-29", "sb-11", "at-613", "at-33"]) {
     const b = BUNDLES.find((x) => x.code === code)!;
     const r = await page.goto(`/hair/${b.code}`);
     expect(r?.status()).toBe(200);
     await expect(page.locator("h1")).toHaveText(bundleTitle(b));
-    await expect(page.locator(".pdp-price")).toHaveText("₦15,500");
+    await expect(page.locator(".pdp-price")).toContainText(priceLabel(b));
     const img = page.locator(".pdp-stage img").first();
     await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
     const order = page.getByRole("link", { name: /Order on WhatsApp/ });
     const href = decodeURIComponent((await order.getAttribute("href")) ?? "");
     expect(href).toMatch(/^https:\/\/wa\.me\/2349036857758\?text=/);
     expect(href).toContain(b.code.toUpperCase());
-    expect(href).toContain("₦15,500");
+    expect(href).toContain(priceLabel(b));
+    // Attachments: wholesale ₦4,700 per pack from 25 packs, with its own WhatsApp order.
+    if (b.wholesale) {
+      await expect(page.locator(".pdp-price")).toContainText("Wholesale: ₦4,700 per pack, from 25 packs");
+      const ws = decodeURIComponent((await page.getByRole("link", { name: /Order wholesale/ }).getAttribute("href")) ?? "");
+      expect(ws).toContain("25 packs or more at ₦4,700 per pack");
+      expect(ws).toContain(b.code.toUpperCase());
+    }
     // No cart, no payment form yet.
     await expect(page.locator("form, input")).toHaveCount(0);
     // Every picture and video of the bundle is in its gallery.

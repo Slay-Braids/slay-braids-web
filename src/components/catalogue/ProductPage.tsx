@@ -181,7 +181,7 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
               <h2 id="about-title">About</h2>
               <p>
                 {bundle.name ?? bundle.look} ({bundleWords(bundle).split(", ").slice(1).join(", ")}) hair from
-                SLAY BRAIDS, shown as one bundle in the hand
+                SLAY BRAIDS, shown as one {bundle.unit ?? "bundle"} in the hand
                 {bundle.video ? ", and in motion in the video" : ""}. Premium look, affordable price: {priceLabel(bundle)}.
                 Message us for the lengths and packs available in this colour.
               </p>
@@ -210,7 +210,7 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
                 )}
                 <div>
                   <dt>Shown</dt>
-                  <dd>One bundle</dd>
+                  <dd>One {bundle.unit ?? "bundle"}</dd>
                 </div>
                 <div>
                   <dt>Price</dt>

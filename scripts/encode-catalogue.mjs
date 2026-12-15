@@ -60,6 +60,21 @@ export const BUNDLES = {
   "sb-29": { video: ["IMG_3120.MOV", "1EC0QCJ-ftQCjqPZOXNgzVjwgiG3ghFI8", 2] },
   "sb-26": { video: ["IMG_3082.MOV", "1nfxxrPdCBAFhCrFWPCNJuaV-_UsqIU-6", 2] },
   "sb-28": { video: ["IMG_3089.MOV", "1kfhTZ-JDXYSB0Pjo5Al76s5BiMq-vBGi", 2] },
+  // Attachments (owner, 15 Dec 2026): packs, photographed and filmed in hand; files named by
+  // colour, ending in "AT" (Ginger1b too, owner). Videos are short phone clips, used from 0.3 s.
+  "at-2": { photo: ["Color2_AT.jpg", "1M1XpDeR6ljiiDU6QSig7FBe5zb72sHNp"], video: ["Color2_AT.mp4", "1V6Szeh1txqOS2nVBxguHQqrnIiPWaJ__", 0.3] },
+  "at-4": { photo: ["4_AT.jpg", "1QXX0xjnfpSKeGLYa8kyCxp3Ou0PHB043"], video: ["4_AT.mp4", "1X5gi3XAWCt3HX5YrMkPHTKQXQ-A72EwG", 0.3] },
+  "at-12": { photo: ["12_AT.jpg", "1DuMLdaO26SGbeK2bhHnQZ-ECo1Lygb8r"], video: ["12_AT.mp4", "1-yADQXM5c5Tsf-FbycoL1GkE6XKGr3-M", 0.3] },
+  "at-27": { photo: ["27_AT.jpg", "1NiLGIgmeFNztASJGIidos4eXzizVNR5o"], video: ["27_AT.mp4", "1hdjK7PW2qPRh8TbvUVaDkaftNoQi8NeK", 0.3] },
+  "at-30": { photo: ["30_AT.jpg", "1xLOq-pcIT3T9YcS3J2m5xJpbvg4Bk5Zk"], video: ["30_AT.mp4", "1Id3jHqHItCujngXt4RzkiuGiLPMrz9cp", 0.3] },
+  "at-33": { photo: ["33_AT.jpg", "1iw1nNCIwKg2kJKcWMAvlF3fDTEP3urwo"] },
+  "at-35": { photo: ["35_AT.jpg", "1zBbrdR4h7fBpoEDiTuvy-6JJN72f3Db0"], video: ["35_AT.mp4", "1w1Am4KxOjFnHM4h3U2_x02Pj7ZXcUQHY", 0.3] },
+  "at-99": { photo: ["99_AT.jpg", "1S3z6AM5xtN9E7BMEANfQFsTsFJoYuLyU"], video: ["99_AT.mp4", "1fo7buCvg3yS8ynOdW2slR4scXII2DUi3", 0.3] },
+  "at-99b": { photo: ["Color99_AT.jpg", "1mE6cCL6yDp-2wo9UD7qDFNgVr3HeH5Lm"], video: ["Color99_AT.mp4", "1yYnZs-EnvS2TSuYP1Dn4mDYMCQ-2neYW", 0.3] },
+  "at-530": { photo: ["530_AT.jpg", "1_KAegGCVsjjuW8iwVzj-iksNfFxBxi3t"] },
+  "at-613": { photo: ["613_AT.jpg", "1Lnk89wSxLHN3Bg_reho3gptBOiVO0Qga"], video: ["613_AT.mp4", "1QhC5KTOGlWzmpQ3i1YfiAiVgrNiZJjO5", 0.3] },
+  "at-ginger": { photo: ["Ginger_AT.jpg", "1KC6CbouhYBK4SKBPaXPOVQoQTUCPDdEg"], video: ["Ginger_AT.mp4", "11yy6c2KxhCwk6qpsYoqwnupE9Xzo2XD8", 0.3] },
+  "at-ginger-1b": { photo: ["Ginger1b.jpg", "1lIXKGABGNFgfOCw08MozAkB1zZeXvx1g"], video: ["Ginger1b.mp4", "1_Gx6gYfbwdM43VFsArNWwtbHiAp69A5m", 0.3] },
 };
 const SEG = 8; // seconds of loop
 
@@ -72,7 +87,7 @@ const fetchDrive = (id, file) => {
 const ff = (args) => execFileSync("ffmpeg", ["-v", "error", "-y", ...args], { stdio: "inherit" });
 const sha = async (p) => createHash("sha256").update(await readFile(p)).digest("hex");
 const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(",")) : null;
-const keyOf = (name) => name.match(/^(sb-\d+)/)?.[1];
+const keyOf = (name) => name.match(/^((?:sb|at)-[a-z0-9]+(?:-1b)?)-(?:\d+\.|720\.|poster\.)/)?.[1];
 let previous = [];
 try {
   previous = JSON.parse(await readFile(path.join(OUT, "manifest.json"), "utf8")).files;
