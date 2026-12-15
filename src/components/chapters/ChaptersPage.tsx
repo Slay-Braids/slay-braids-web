@@ -94,6 +94,24 @@ export function ChaptersPage({ assetBase = "/" }: { assetBase?: string }) {
                 {craft.title}
               </h2>
               <p className="ch2-text">{craft.text}</p>
+              <ol className="craft-steps">
+                {craft.steps.map((st, i) => (
+                  <li key={st.title} className="craft-step">
+                    <StillPicture
+                      still={{ base: `craft-step-${i + 1}`, source: "Drive", alt: st.alt, width: 960, height: 1707 }}
+                      base={assetBase}
+                      className="craft-step-media"
+                      sizes="(max-width: 900px) 40vw, 12vw"
+                      widths={[480, 960]}
+                    />
+                    <span className="craft-step-num" aria-hidden="true">
+                      {pad(i + 1)}
+                    </span>
+                    <h3 className="craft-step-title">{st.title}</h3>
+                    <p className="craft-step-text">{st.text}</p>
+                  </li>
+                ))}
+              </ol>
               <figure className="ch2-film">
                 <LoopVideo clip={craftClip} base={assetBase} />
                 <figcaption className="film-caption">{craft.caption}</figcaption>

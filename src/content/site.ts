@@ -102,10 +102,38 @@ export const futura = {
     "Fibre information: Kaneka Corporation (kanekalon.com). futura is a fibre made by Kaneka, and other hair brands use it too.",
 } as const;
 
+/**
+ * The Craft (owner request, 15 Dec 2026: new film, more detail). Written from what the install
+ * videos show (Drive, 8 Dec 2026): a model with two bundles of copper curls, cornrows braided
+ * close to the scalp, the hair sewn along the braids with needle and thread, then combed and
+ * styled. No product, length or time claims.
+ */
 export const craft = {
   title: "The Craft",
-  text: "Every look starts here: a length of hair in the hand, before it is braided, twisted or worn loose. Soft, waved and full of movement, shown exactly as it comes.",
-  caption: "Braiding hair, before styling",
+  text: "Every look starts with hair in the hand and ends with it worn. Here is one SLAY BRAIDS install from start to finish: one model, one colour, our team's hands.",
+  caption: "A SLAY BRAIDS install, from bundles to finished curls",
+  steps: [
+    {
+      title: "Choose the hair",
+      text: "It starts with the colour and texture. Here, two bundles of copper curls, straight from the pack.",
+      alt: "The model holds up two bundles of copper curls.",
+    },
+    {
+      title: "Braid the base",
+      text: "Her own hair is braided into neat cornrows, close to the scalp, so the finished look lies flat and natural.",
+      alt: "Close-up of hands braiding cornrows along the model's hairline.",
+    },
+    {
+      title: "Sew it in",
+      text: "The curls are sewn along the braided base, row by row, with needle and thread.",
+      alt: "Rows of cornrows at the back of the head, with curly hair sewn along them.",
+    },
+    {
+      title: "The finish",
+      text: "Combed through, shaped and styled: soft, full curls that move, ready to wear.",
+      alt: "The finished look: long copper curls, styled and smiling.",
+    },
+  ],
 } as const;
 
 export const unbraiding = {

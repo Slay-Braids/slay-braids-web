@@ -1,78 +1,8 @@
 {
   "version": "brand_media_v1",
-  "generated": "2026-11-27T13:47:52.493Z",
+  "generated": "2026-12-15T12:04:27.150Z",
   "source": "Google Drive · Slay shoot footages",
   "files": [
-    {
-      "name": "craft-720.mp4",
-      "bytes": 3943713,
-      "sha256": "1d8fa1167da128d201f639737aa62e99bc81c2a024c4b59e1108bab162027bd8",
-      "source": "IMG_2209.MOV",
-      "driveId": "1oJ8N843Abw3nFjn8r2yc13xUxaIKj2_8",
-      "segment": [
-        9,
-        17
-      ]
-    },
-    {
-      "name": "craft-1080.mp4",
-      "bytes": 6527561,
-      "sha256": "c9c6c79062b76744d0646e2938ed98a1a063786c499a89673b8db6fdd57d4af3",
-      "source": "IMG_2209.MOV",
-      "driveId": "1oJ8N843Abw3nFjn8r2yc13xUxaIKj2_8",
-      "segment": [
-        9,
-        17
-      ]
-    },
-    {
-      "name": "craft-poster-540.avif",
-      "bytes": 33203,
-      "sha256": "3a6621ffbc38c0a7789a5ce36f0caf3442dfc8f9e2c3faf84cd9cc3bc5fb7cd1",
-      "source": "IMG_2209.MOV",
-      "driveId": "1oJ8N843Abw3nFjn8r2yc13xUxaIKj2_8",
-      "at": 9
-    },
-    {
-      "name": "craft-poster-540.webp",
-      "bytes": 41518,
-      "sha256": "bda2426efff14528ee068d7469415c874ff755f76a091e07cb50bf7f35dc1a7b",
-      "source": "IMG_2209.MOV",
-      "driveId": "1oJ8N843Abw3nFjn8r2yc13xUxaIKj2_8",
-      "at": 9
-    },
-    {
-      "name": "craft-poster-540.jpg",
-      "bytes": 55420,
-      "sha256": "720c578a480837b768ef7d8edeb60b33032937c2c48f56db3ef6a1d48d72bd6a",
-      "source": "IMG_2209.MOV",
-      "driveId": "1oJ8N843Abw3nFjn8r2yc13xUxaIKj2_8",
-      "at": 9
-    },
-    {
-      "name": "craft-poster-1080.avif",
-      "bytes": 100920,
-      "sha256": "fc204662fc611d040e4a6e9895e79dce85d63b9b73b916adf899b3f92f9a58c4",
-      "source": "IMG_2209.MOV",
-      "driveId": "1oJ8N843Abw3nFjn8r2yc13xUxaIKj2_8",
-      "at": 9
-    },
-    {
-      "name": "craft-poster-1080.webp",
-      "bytes": 120510,
-      "sha256": "f7fc8e8498511d53a867e56f79454528438d75c4e2ca333ce72f1915bc948992",
-      "source": "IMG_2209.MOV",
-      "driveId": "1oJ8N843Abw3nFjn8r2yc13xUxaIKj2_8",
-      "at": 9
-    },
-    {
-      "name": "craft-poster-1080.jpg",
-      "bytes": 178745,
-      "sha256": "da15d517877fe4a56cf219d4565e0e40e7b810cbdf6c1f13737ba04fb3e35288",
-      "source": "IMG_2209.MOV",
-      "driveId": "1oJ8N843Abw3nFjn8r2yc13xUxaIKj2_8",
-      "at": 9
-    },
     {
       "name": "look-copper-720.mp4",
       "bytes": 2983668,
@@ -646,6 +576,342 @@
       "source": "IMG-20261123-WA0135-removebg-preview.png",
       "driveId": "1YXzbaz6yXTFei0yJLb5t0jlKPJJjCj8k",
       "size": "338×232"
+    },
+    {
+      "name": "craft-720.mp4",
+      "bytes": 3324234,
+      "sha256": "ffca6960b81602807793b13bff93e35a2787e728b5030581347502e0ec321d8a",
+      "montage": [
+        {
+          "source": "IMG_2833.MOV",
+          "driveId": "10sUpmo4Vm0w1VN-AYA35oubNXxei2ZAn",
+          "segment": [
+            1,
+            3.6
+          ]
+        },
+        {
+          "source": "IMG_2838.MOV",
+          "driveId": "1cxqgYPCxdw0xl9NjmGrR4Ryh_Y_YdmKx",
+          "segment": [
+            3,
+            5.8
+          ]
+        },
+        {
+          "source": "IMG_2844.MOV",
+          "driveId": "15QGGNU1WHZO4hGgMR-YkQKliviqSKEUo",
+          "segment": [
+            0.5,
+            3.3
+          ]
+        },
+        {
+          "source": "IMG_2853.MOV",
+          "driveId": "16-D69-1zBcDhnbYt-Rf3QUb0b4bE8ABz",
+          "segment": [
+            1.5,
+            4.1
+          ]
+        },
+        {
+          "source": "IMG_2870.MOV",
+          "driveId": "1AhX04d-MoWkbhg3_j6pOhgZNnATDZT7j",
+          "segment": [
+            0.5,
+            3.7
+          ]
+        }
+      ],
+      "crossfade": 0.35
+    },
+    {
+      "name": "craft-1080.mp4",
+      "bytes": 5814749,
+      "sha256": "60eef59a725fd1b6a5786943e99574334c5df6354e9ce1e72d0d1313b2f0ea13",
+      "montage": [
+        {
+          "source": "IMG_2833.MOV",
+          "driveId": "10sUpmo4Vm0w1VN-AYA35oubNXxei2ZAn",
+          "segment": [
+            1,
+            3.6
+          ]
+        },
+        {
+          "source": "IMG_2838.MOV",
+          "driveId": "1cxqgYPCxdw0xl9NjmGrR4Ryh_Y_YdmKx",
+          "segment": [
+            3,
+            5.8
+          ]
+        },
+        {
+          "source": "IMG_2844.MOV",
+          "driveId": "15QGGNU1WHZO4hGgMR-YkQKliviqSKEUo",
+          "segment": [
+            0.5,
+            3.3
+          ]
+        },
+        {
+          "source": "IMG_2853.MOV",
+          "driveId": "16-D69-1zBcDhnbYt-Rf3QUb0b4bE8ABz",
+          "segment": [
+            1.5,
+            4.1
+          ]
+        },
+        {
+          "source": "IMG_2870.MOV",
+          "driveId": "1AhX04d-MoWkbhg3_j6pOhgZNnATDZT7j",
+          "segment": [
+            0.5,
+            3.7
+          ]
+        }
+      ],
+      "crossfade": 0.35
+    },
+    {
+      "name": "craft-poster-540.avif",
+      "bytes": 35211,
+      "sha256": "d3ad420b391a9d2d361eb6ef21d12081089b15f2754776492dc134f888dd4b82",
+      "source": "IMG_2870.MOV",
+      "driveId": "1AhX04d-MoWkbhg3_j6pOhgZNnATDZT7j",
+      "at": 1
+    },
+    {
+      "name": "craft-poster-540.webp",
+      "bytes": 46000,
+      "sha256": "7d34ded51f7fb314f86b8d8b0ead6913715de74c01a6a5b7266d9f501c99468c",
+      "source": "IMG_2870.MOV",
+      "driveId": "1AhX04d-MoWkbhg3_j6pOhgZNnATDZT7j",
+      "at": 1
+    },
+    {
+      "name": "craft-poster-540.jpg",
+      "bytes": 60058,
+      "sha256": "6346d1c6c5dc040535eb3df37434b0cc89a82917c7c1704b343b780235287a85",
+      "source": "IMG_2870.MOV",
+      "driveId": "1AhX04d-MoWkbhg3_j6pOhgZNnATDZT7j",
+      "at": 1
+    },
+    {
+      "name": "craft-poster-1080.avif",
+      "bytes": 82837,
+      "sha256": "e6725d464033f07cfdeb6ee5e5ae8cf6907a03746bfc9b4af1221bb63a176790",
+      "source": "IMG_2870.MOV",
+      "driveId": "1AhX04d-MoWkbhg3_j6pOhgZNnATDZT7j",
+      "at": 1
+    },
+    {
+      "name": "craft-poster-1080.webp",
+      "bytes": 103502,
+      "sha256": "0ea05a4a21b4b5a6e73208814649c2060287311c8fb13cfffcbc2068d10c3d54",
+      "source": "IMG_2870.MOV",
+      "driveId": "1AhX04d-MoWkbhg3_j6pOhgZNnATDZT7j",
+      "at": 1
+    },
+    {
+      "name": "craft-poster-1080.jpg",
+      "bytes": 165778,
+      "sha256": "078397a427b5b40e2f4b0b333fe55bd1964ca92278b271be574cb894bd015dc0",
+      "source": "IMG_2870.MOV",
+      "driveId": "1AhX04d-MoWkbhg3_j6pOhgZNnATDZT7j",
+      "at": 1
+    },
+    {
+      "name": "craft-step-1-480.avif",
+      "bytes": 23682,
+      "sha256": "1db386e0d5f95caf3e33f8349b12c533c74db3e83ae90e2a292a8add2516ed2a",
+      "source": "IMG_2833.MOV",
+      "driveId": "10sUpmo4Vm0w1VN-AYA35oubNXxei2ZAn",
+      "at": 2
+    },
+    {
+      "name": "craft-step-1-480.webp",
+      "bytes": 31790,
+      "sha256": "ac763e0148b66561b9748b7ba209005611c9565c564736cebb428577a1e3aa8a",
+      "source": "IMG_2833.MOV",
+      "driveId": "10sUpmo4Vm0w1VN-AYA35oubNXxei2ZAn",
+      "at": 2
+    },
+    {
+      "name": "craft-step-1-480.jpg",
+      "bytes": 44950,
+      "sha256": "54fec618f6cf5c681bae3f266876a8db5c889a523d1b3b2c28da6f23250de461",
+      "source": "IMG_2833.MOV",
+      "driveId": "10sUpmo4Vm0w1VN-AYA35oubNXxei2ZAn",
+      "at": 2
+    },
+    {
+      "name": "craft-step-1-960.avif",
+      "bytes": 65066,
+      "sha256": "bd5eedfda8a998525beb8cc3125f3233141e670ca88fb4af423ff47eeb639463",
+      "source": "IMG_2833.MOV",
+      "driveId": "10sUpmo4Vm0w1VN-AYA35oubNXxei2ZAn",
+      "at": 2
+    },
+    {
+      "name": "craft-step-1-960.webp",
+      "bytes": 86674,
+      "sha256": "112ef22fb1d5fec25d991dd1cea81eabad7e96caf45349dfb169e0b768cc0b22",
+      "source": "IMG_2833.MOV",
+      "driveId": "10sUpmo4Vm0w1VN-AYA35oubNXxei2ZAn",
+      "at": 2
+    },
+    {
+      "name": "craft-step-1-960.jpg",
+      "bytes": 135577,
+      "sha256": "c2dd6b0118b84c8307c61e2ba300c79fa49182752294f2844adfb214eefc5e49",
+      "source": "IMG_2833.MOV",
+      "driveId": "10sUpmo4Vm0w1VN-AYA35oubNXxei2ZAn",
+      "at": 2
+    },
+    {
+      "name": "craft-step-2-480.avif",
+      "bytes": 25928,
+      "sha256": "c04af2f2f0975363f2868fda99fb0e2686ca5fb2d4ac052f78416b9caafade27",
+      "source": "IMG_2838.MOV",
+      "driveId": "1cxqgYPCxdw0xl9NjmGrR4Ryh_Y_YdmKx",
+      "at": 3
+    },
+    {
+      "name": "craft-step-2-480.webp",
+      "bytes": 32086,
+      "sha256": "6c1bb810f9330200ff72e4227b823e0183268a4b3908317e831e9f0db06d112d",
+      "source": "IMG_2838.MOV",
+      "driveId": "1cxqgYPCxdw0xl9NjmGrR4Ryh_Y_YdmKx",
+      "at": 3
+    },
+    {
+      "name": "craft-step-2-480.jpg",
+      "bytes": 44501,
+      "sha256": "bae9f5e55f6f49a531fb00b73053489d89913fefcf73ad423f6d7d8f8631b926",
+      "source": "IMG_2838.MOV",
+      "driveId": "1cxqgYPCxdw0xl9NjmGrR4Ryh_Y_YdmKx",
+      "at": 3
+    },
+    {
+      "name": "craft-step-2-960.avif",
+      "bytes": 58518,
+      "sha256": "b6ab3505be79a9825f92e0e85fd50818a54097cf1a4610152b3cc2521e1c13f1",
+      "source": "IMG_2838.MOV",
+      "driveId": "1cxqgYPCxdw0xl9NjmGrR4Ryh_Y_YdmKx",
+      "at": 3
+    },
+    {
+      "name": "craft-step-2-960.webp",
+      "bytes": 75618,
+      "sha256": "2f492b1f55bc79fd7a8b0af28cc46a3e6807348e61b8b939a240b8f6353b7243",
+      "source": "IMG_2838.MOV",
+      "driveId": "1cxqgYPCxdw0xl9NjmGrR4Ryh_Y_YdmKx",
+      "at": 3
+    },
+    {
+      "name": "craft-step-2-960.jpg",
+      "bytes": 122354,
+      "sha256": "8ef870f35e2d89eaf10418f7e41a67f93b7f4eb9561e669b57395643b632605c",
+      "source": "IMG_2838.MOV",
+      "driveId": "1cxqgYPCxdw0xl9NjmGrR4Ryh_Y_YdmKx",
+      "at": 3
+    },
+    {
+      "name": "craft-step-3-480.avif",
+      "bytes": 39783,
+      "sha256": "e0cf751884ad9d86e08897ae0db95ce653f4763f44b2ba7a9e5db4a30a567d07",
+      "source": "IMG_2844.MOV",
+      "driveId": "15QGGNU1WHZO4hGgMR-YkQKliviqSKEUo",
+      "at": 1
+    },
+    {
+      "name": "craft-step-3-480.webp",
+      "bytes": 59398,
+      "sha256": "daea6c4a37d2758d3033e0d635ce564d0a74834ebc6f7709387d37d758c52546",
+      "source": "IMG_2844.MOV",
+      "driveId": "15QGGNU1WHZO4hGgMR-YkQKliviqSKEUo",
+      "at": 1
+    },
+    {
+      "name": "craft-step-3-480.jpg",
+      "bytes": 64415,
+      "sha256": "3e715a947c82b6f4dd8022048571b04299853ab8169c6709566169c68b39eb77",
+      "source": "IMG_2844.MOV",
+      "driveId": "15QGGNU1WHZO4hGgMR-YkQKliviqSKEUo",
+      "at": 1
+    },
+    {
+      "name": "craft-step-3-960.avif",
+      "bytes": 97010,
+      "sha256": "11aa33ea12044128da7fb80e9872b17105e4b3305c293e9ed81b9ae843355066",
+      "source": "IMG_2844.MOV",
+      "driveId": "15QGGNU1WHZO4hGgMR-YkQKliviqSKEUo",
+      "at": 1
+    },
+    {
+      "name": "craft-step-3-960.webp",
+      "bytes": 145828,
+      "sha256": "a7474e6087967cb53039aa0f46b36eb51dc29418bce577522ba19d53c7a66e0c",
+      "source": "IMG_2844.MOV",
+      "driveId": "15QGGNU1WHZO4hGgMR-YkQKliviqSKEUo",
+      "at": 1
+    },
+    {
+      "name": "craft-step-3-960.jpg",
+      "bytes": 187195,
+      "sha256": "efab0f6dd4cba37e6a972abd7d13c8739129cd4ec2877d65367d4b0290b3c7f9",
+      "source": "IMG_2844.MOV",
+      "driveId": "15QGGNU1WHZO4hGgMR-YkQKliviqSKEUo",
+      "at": 1
+    },
+    {
+      "name": "craft-step-4-480.avif",
+      "bytes": 29668,
+      "sha256": "5d81c5499ed489de953d67194454db3fa8f89b277f0b14705272da06e8d4b315",
+      "source": "IMG_2870.MOV",
+      "driveId": "1AhX04d-MoWkbhg3_j6pOhgZNnATDZT7j",
+      "at": 1
+    },
+    {
+      "name": "craft-step-4-480.webp",
+      "bytes": 38756,
+      "sha256": "873b355d52893b7704f3a387b77ea36477e042b89b8b57c7dfa6a8c7bfc247f1",
+      "source": "IMG_2870.MOV",
+      "driveId": "1AhX04d-MoWkbhg3_j6pOhgZNnATDZT7j",
+      "at": 1
+    },
+    {
+      "name": "craft-step-4-480.jpg",
+      "bytes": 49805,
+      "sha256": "3e05c01bb422c4ef2ce31f8426a93e8b3e9c81d1c6b286f5e3758f60f6ef7767",
+      "source": "IMG_2870.MOV",
+      "driveId": "1AhX04d-MoWkbhg3_j6pOhgZNnATDZT7j",
+      "at": 1
+    },
+    {
+      "name": "craft-step-4-960.avif",
+      "bytes": 72811,
+      "sha256": "e6a5c381bca9152e16f1252bd93ce808cd391a8e61a11c9479e09b8b2dca0632",
+      "source": "IMG_2870.MOV",
+      "driveId": "1AhX04d-MoWkbhg3_j6pOhgZNnATDZT7j",
+      "at": 1
+    },
+    {
+      "name": "craft-step-4-960.webp",
+      "bytes": 90924,
+      "sha256": "517fac1190264ccfdf03922417759666025f91a9e78cf3e0fade46a4705914c9",
+      "source": "IMG_2870.MOV",
+      "driveId": "1AhX04d-MoWkbhg3_j6pOhgZNnATDZT7j",
+      "at": 1
+    },
+    {
+      "name": "craft-step-4-960.jpg",
+      "bytes": 141795,
+      "sha256": "87c68fe261116e48e97a7f1933bc7703a18cab836c86877ccdf61052b0708461",
+      "source": "IMG_2870.MOV",
+      "driveId": "1AhX04d-MoWkbhg3_j6pOhgZNnATDZT7j",
+      "at": 1
     }
   ]
 }
