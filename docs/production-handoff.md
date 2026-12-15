@@ -215,3 +215,14 @@ Source: `main`, merged from `claude/cool-ramanujan-0ln9mf` via [Slay-Braids/slay
 - **Tests:** `tests/e2e/shop.spec.ts` (desktop and Pixel 7): structure, navigation, filters and sort, search, gallery, quantity and the wholesale switch, bag totals and the WhatsApp text, 404, sitemap, axe (no serious or critical issues), and a guard that only the owner's prices, phone number and handles appear. Unit tests cover the bag pricing and order text.
 - **Owner, 15 Dec 2026:** don't use "Premium look. Affordable price."; just say SLAY BRAIDS. The home hero, the About heading, the footer and the page titles now read "SLAY BRAIDS", and the line was removed from `src/content/site.ts`.
 - **Hero film (owner, 15 Dec 2026):** the home hero is now a video of a model showing off her hair, not the studio photo. For now it's the platinum-waves clip (IMG_2471): she runs her hands through her hair, flips it and lifts it. On desktop it sits beside the SLAY BRAIDS title on burgundy; on phones it fills the screen behind the title. It's muted, loops and plays on arrival; with reduced motion it stays on its still. The owner will add a new video to the Drive to replace it: encode it like the look clips (720/1080 MP4 plus posters) and point `heroClip` in `src/content/media.ts` at it.
+- **Motion (owner, 15 Dec 2026: "fluid scrolling, and animations at least"):** still a simple shop, but it moves.
+  - Smooth, inertial scrolling for mouse wheels and trackpads (Lenis); phones keep their own native scrolling. It pauses while the menu, search or bag is open.
+  - Sections, collections and products fade up as they scroll into view, a row at a time. Each page fades in on arrival.
+  - The header tucks away while you scroll down and comes back when you scroll up.
+  - The announcement bar scrolls its messages by (WhatsApp number, wholesale from 25 packs, FUTURA ₦15,500, attachments ₦5,200 per pack); it pauses on hover.
+  - Hero: the title rises in, the buttons follow, the film settles in and drifts slower than the page as you scroll past.
+  - Product cards: the photo eases closer on hover, and cards with a video play it on hover (desktop mouse only, loaded only then). "Add to bag" turns to "Added ✓" and the bag count bumps.
+  - Buttons fill on hover; nav links draw an underline; the menu, bag and search slide in.
+  - Home has a new "From the studio" strip: the 12 studio photos scroll slowly by (pauses on hover) with a link to About.
+  - With reduced motion (phone or computer setting), all of it is off: nothing is hidden, no smooth scrolling, the hero film stays still, the bar and strip stand still.
+  - Code: `src/components/shop/Motion.tsx`, `src/app/template.tsx`, "Motion" at the end of `src/styles/globals.css`. Tests: the "motion" block in `tests/e2e/shop.spec.ts`.

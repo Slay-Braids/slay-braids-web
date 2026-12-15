@@ -119,6 +119,42 @@ test.describe("product page and bag", () => {
   });
 });
 
+test.describe("motion", () => {
+  test("smooth scroll, reveals on scroll, header tucks away and returns", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveClass(/motion/);
+    if (!isPhone(page)) await expect(page.locator("html")).toHaveClass(/lenis/);
+    const last = page.locator(".grid > .card").last();
+    await expect(last).not.toHaveClass(/is-in/);
+    await last.scrollIntoViewIfNeeded();
+    await expect(last).toHaveClass(/is-in/);
+    await page.mouse.wheel(0, 1600);
+    await expect(page.locator("html")).toHaveAttribute("data-scroll-dir", "down");
+    await expect(page.locator("html")).not.toHaveClass(/lenis-scrolling/);
+    await page.mouse.wheel(0, -400);
+    await expect(page.locator("html")).toHaveAttribute("data-scroll-dir", "up");
+  });
+
+  test("reduced motion: nothing hidden, no smooth scroll, hero film still", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await expect(page.locator("html")).not.toHaveClass(/motion|lenis/);
+    expect(await page.locator(".grid > .card").last().evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+    expect(await page.locator("[data-hero-video]").evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  });
+
+  test("a product card plays its film on hover (desktop)", async ({ page }) => {
+    test.skip(isPhone(page), "hover only");
+    await page.goto("/shop");
+    const link = page.locator('[data-code="sb-02"] .card-link');
+    await link.scrollIntoViewIfNeeded();
+    await link.hover();
+    await expect(link).toHaveClass(/is-playing/);
+    await page.mouse.move(2, 400);
+    await expect(link).not.toHaveClass(/is-playing/);
+  });
+});
+
 test.describe("trust and accessibility", () => {
   test("only owner-confirmed prices, phone and handles appear", async ({ page }) => {
     for (const path of PAGES) {
@@ -136,6 +172,8 @@ test.describe("trust and accessibility", () => {
   });
 
   test("no critical or serious axe violations", async ({ page }) => {
+    // Checked at rest: fades are mid-way on load, so axe runs with reduced motion (same colours).
+    await page.emulateMedia({ reducedMotion: "reduce" });
     for (const path of PAGES) {
       await page.goto(path);
       const r = await new AxeBuilder({ page }).analyze();

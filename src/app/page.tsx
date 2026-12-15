@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { COLLECTIONS, findBundle } from "@/content/catalogue";
 import { contact } from "@/content/site";
-import { heroClip } from "@/content/media";
+import { heroClip, studioPhotos } from "@/content/media";
+import { StillPicture } from "@/components/Media";
 import { HeroVideo } from "@/components/shop/HeroVideo";
 import { CollectionCard } from "@/components/shop/CollectionCard";
 import { ProductCard } from "@/components/shop/ProductCard";
@@ -18,8 +19,13 @@ export default function Home() {
           <HeroVideo clip={heroClip} />
         </div>
         <div className="hero-copy">
-          <h1 id="hero-title" className="hero-title">
-            SLAY BRAIDS
+          <h1 id="hero-title" className="hero-title" aria-label="SLAY BRAIDS">
+            <span className="hero-word" aria-hidden="true">
+              <span>SLAY</span>
+            </span>{" "}
+            <span className="hero-word" aria-hidden="true">
+              <span>BRAIDS</span>
+            </span>
           </h1>
           <div className="hero-ctas">
             <Link href="/shop" className="btn btn-cream">
@@ -57,6 +63,31 @@ export default function Home() {
             View all
           </Link>
         </p>
+      </section>
+
+      <section className="strip-section" aria-labelledby="studio-title">
+        <div className="strip-head">
+          <h2 id="studio-title" className="section-title">
+            From the studio
+          </h2>
+          <Link href="/about" className="text-link">
+            About SLAY BRAIDS <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+        <div className="strip">
+          <ul className="strip-track">
+            {[...studioPhotos, ...studioPhotos].map((p, k) => (
+              <li key={`${p.key}-${k}`} aria-hidden={k >= studioPhotos.length || undefined}>
+                <StillPicture
+                  still={{ base: `photo-${p.key}`, source: "Drive", alt: k >= studioPhotos.length ? "" : p.alt, width: p.width, height: p.height }}
+                  base="/"
+                  sizes="(max-width: 760px) 56vw, 22vw"
+                  widths={[480, 960]}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="band" aria-labelledby="wholesale-title">

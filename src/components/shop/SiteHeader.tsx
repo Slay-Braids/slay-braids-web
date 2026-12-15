@@ -33,6 +33,14 @@ const Icon = {
   ),
 };
 
+/** The announcement bar's messages (owner-confirmed facts only); they scroll by in a loop. */
+const ANNOUNCE = [
+  `Order on WhatsApp: ${contact.whatsapp.display}`,
+  "Wholesale attachments from 25 packs",
+  "FUTURA by SLAY BRAIDS: ₦15,500",
+  "Attachments: ₦5,200 per pack",
+];
+
 /** The announcement bar, the header (logo, menu, search, bag) and their panels. */
 export function SiteHeader() {
   const bag = useBag();
@@ -71,8 +79,18 @@ export function SiteHeader() {
     <>
       <div className="announce">
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-          Order on WhatsApp: {contact.whatsapp.display} · Wholesale attachments from 25 packs
-          <span className="sr-only"> (opens WhatsApp)</span>
+          <span className="sr-only">
+            Order on WhatsApp: {contact.whatsapp.display}. Wholesale attachments from 25 packs. (Opens WhatsApp.)
+          </span>
+          <span className="announce-track" aria-hidden="true">
+            {[0, 1].map((k) => (
+              <span className="announce-set" key={k}>
+                {ANNOUNCE.map((t) => (
+                  <span key={t}>{t}</span>
+                ))}
+              </span>
+            ))}
+          </span>
         </a>
       </div>
       <header className="site-header">
@@ -131,7 +149,7 @@ export function SiteHeader() {
             <button type="button" className="icon-btn bag-btn" aria-label={`Bag, ${bag.count} item${bag.count === 1 ? "" : "s"}`} onClick={() => bag.setOpen(true)}>
               {Icon.bag}
               {bag.count > 0 && (
-                <span className="bag-count" aria-hidden="true" data-bag-count>
+                <span className="bag-count" aria-hidden="true" data-bag-count key={bag.count}>
                   {bag.count}
                 </span>
               )}
@@ -141,7 +159,7 @@ export function SiteHeader() {
       </header>
 
       {/* Phones: the menu. */}
-      <dialog ref={menuRef} className="drawer drawer-left" aria-label="Menu">
+      <dialog ref={menuRef} className="drawer drawer-left" aria-label="Menu" data-lenis-prevent>
         <div className="drawer-head">
           <p className="drawer-title">Menu</p>
           <button type="button" className="icon-btn" aria-label="Close menu" onClick={() => menuRef.current?.close()}>
@@ -182,7 +200,7 @@ export function SiteHeader() {
       </dialog>
 
       {/* Search across every product. */}
-      <dialog ref={searchRef} className="search-panel" aria-label="Search">
+      <dialog ref={searchRef} className="search-panel" aria-label="Search" data-lenis-prevent>
         <div className="search-inner">
           <label className="search-field">
             <span className="sr-only">Search the shop</span>
@@ -225,7 +243,7 @@ export function SiteHeader() {
       </dialog>
 
       {/* The bag. */}
-      <dialog ref={bagRef} className="drawer drawer-right" aria-label="Bag" onClose={() => bag.setOpen(false)}>
+      <dialog ref={bagRef} className="drawer drawer-right" aria-label="Bag" onClose={() => bag.setOpen(false)} data-lenis-prevent>
         <div className="drawer-head">
           <p className="drawer-title">Your bag</p>
           <button type="button" className="icon-btn" aria-label="Close bag" onClick={() => bag.setOpen(false)}>
