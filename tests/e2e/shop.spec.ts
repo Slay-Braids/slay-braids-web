@@ -14,6 +14,10 @@ test.describe("shop structure", () => {
     await expect(page.locator(".grid > .card")).toHaveCount(8);
     await expect(page.locator(".site-footer")).toContainText("11 Udeco Medical Road");
     await expect(page.locator("canvas")).toHaveCount(0);
+    // The hero is a model showing off her hair (a film), and it plays.
+    const hero = page.locator("[data-hero-video]");
+    await expect(hero).toHaveAttribute("aria-label", /model/);
+    await expect.poll(() => hero.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0)).toBe(true);
   });
 
   test("navigation: collections menu (desktop) or drawer (phone)", async ({ page }) => {

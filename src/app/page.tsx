@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { COLLECTIONS, findBundle } from "@/content/catalogue";
 import { contact } from "@/content/site";
+import { heroClip } from "@/content/media";
+import { HeroVideo } from "@/components/shop/HeroVideo";
 import { CollectionCard } from "@/components/shop/CollectionCard";
 import { ProductCard } from "@/components/shop/ProductCard";
 
@@ -12,22 +14,9 @@ export default function Home() {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
-        <picture className="hero-media">
-          <source media="(max-width: 760px)" type="image/avif" srcSet="/media/photo-studio-auburn-side-960.avif" />
-          <source media="(max-width: 760px)" type="image/webp" srcSet="/media/photo-studio-auburn-side-960.webp" />
-          <source media="(max-width: 760px)" srcSet="/media/photo-studio-auburn-side-960.jpg" />
-          <source type="image/avif" srcSet="/media/photo-studio-group-960.avif 960w, /media/photo-studio-group-1536.avif 1536w" sizes="100vw" />
-          <source type="image/webp" srcSet="/media/photo-studio-group-960.webp 960w, /media/photo-studio-group-1536.webp 1536w" sizes="100vw" />
-          <img
-            src="/media/photo-studio-group-1536.jpg"
-            srcSet="/media/photo-studio-group-960.jpg 960w, /media/photo-studio-group-1536.jpg 1536w"
-            sizes="100vw"
-            alt="Four models in red tops, each wearing a different long braided look."
-            width={1536}
-            height={1024}
-            fetchPriority="high"
-          />
-        </picture>
+        <div className="hero-media">
+          <HeroVideo clip={heroClip} />
+        </div>
         <div className="hero-copy">
           <h1 id="hero-title" className="hero-title">
             SLAY BRAIDS
