@@ -227,3 +227,4 @@ Source: `main`, merged from `claude/cool-ramanujan-0ln9mf` via [Slay-Braids/slay
   - With reduced motion (phone or computer setting), all of it is off: nothing is hidden, no smooth scrolling, the hero film stays still, the bar and strip stand still.
   - Nothing is ever hidden before the page script is ready (slow connections show the page as normal); only what is below the fold waits to fade up.
   - Code: `src/components/shop/Motion.tsx`, `src/app/template.tsx`, "Motion" at the end of `src/styles/globals.css`. Tests: the "motion" block in `tests/e2e/shop.spec.ts`.
+- **Wholesale price (owner, 15 Dec 2026):** attachments wholesale is now ₦4,900 per pack (was ₦4,700), still from 25 packs; retail stays ₦5,200. Changed in `ATTACHMENT_PRICING` and the texts that quote it (home wholesale band, Contact, the Attachments collection blurb).

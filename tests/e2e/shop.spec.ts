@@ -82,16 +82,16 @@ test.describe("product page and bag", () => {
     await qty.fill("24");
     await expect(page.locator("[data-buy-total]")).toContainText("₦124,800");
     await page.locator(".buybox").getByRole("button", { name: "One more" }).click();
-    await expect(page.locator("[data-buy-total]")).toContainText("₦117,500");
+    await expect(page.locator("[data-buy-total]")).toContainText("₦122,500");
     await expect(page.locator("[data-buy-total]")).toContainText("Wholesale");
     const buyNow = decodeURIComponent((await page.locator("[data-buy-now]").getAttribute("href"))!);
     expect(buyNow).toContain("https://wa.me/2349036857758?text=");
-    expect(buyNow).toContain("× 25 = ₦117,500, wholesale");
+    expect(buyNow).toContain("× 25 = ₦122,500, wholesale");
 
     await page.locator(".buybox [data-add]").click();
     const drawer = page.locator(".drawer-right");
     await expect(drawer).toBeVisible();
-    await expect(drawer.locator("[data-bag-total]")).toHaveText("₦117,500");
+    await expect(drawer.locator("[data-bag-total]")).toHaveText("₦122,500");
     await drawer.getByRole("button", { name: "One fewer" }).click();
     await expect(drawer.locator("[data-bag-total]")).toHaveText("₦124,800");
     await drawer.getByRole("button", { name: "Close bag" }).click();
@@ -172,7 +172,7 @@ test.describe("trust and accessibility", () => {
       for (const m of text.match(/₦[\d,]+/g) ?? []) {
         const n = Number(m.slice(1).replace(/,/g, ""));
         // Unit prices, or multiples of them (bag and buy-box totals).
-        expect(n % 15500 === 0 || n % 5200 === 0 || n % 4700 === 0, `${path}: ${m}`).toBe(true);
+        expect(n % 15500 === 0 || n % 5200 === 0 || n % 4900 === 0, `${path}: ${m}`).toBe(true);
       }
       for (const m of text.match(/\+?\d[\d ]{9,}\d/g) ?? []) expect(m.replace(/\D/g, ""), path).toMatch(/^(234)?9036857758$|^0?9036857758$/);
       for (const m of text.match(/@[a-z0-9_.]+/gi) ?? [])
