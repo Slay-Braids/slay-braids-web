@@ -661,7 +661,6 @@ main {
   grid-row: 1;
   background: #2a0003;
 }
-.hero-video,
 .hero-poster,
 .hero-poster img {
   position: absolute;
@@ -669,14 +668,7 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 28%;
-}
-.hero-video {
-  opacity: 0;
-  transition: opacity 0.9s var(--ease-out, ease);
-}
-.hero-video[data-playing] {
-  opacity: 1;
+  object-position: center 22%;
 }
 .hero-copy {
   grid-column: 1;
@@ -715,9 +707,8 @@ main {
     inset: 0;
     background: linear-gradient(180deg, rgb(40 0 3 / 0) 40%, rgb(40 0 3 / 0.6) 65%, rgb(40 0 3 / 0.92) 100%);
   }
-  .hero-video,
   .hero-poster img {
-    object-position: center 20%;
+    object-position: center 12%;
   }
   .hero-copy {
     position: relative;
@@ -1684,7 +1675,7 @@ html.motion
     transform 0.9s var(--ease-out) var(--d, 0ms);
 }
 
-/* Hero: the title rises out of a mask, the buttons follow, the film settles in. */
+/* Hero: the title rises out of a mask, the buttons follow, the photo settles in. */
 .hero-word {
   display: inline-block;
   overflow: hidden;
@@ -1701,7 +1692,6 @@ html.motion
 .hero-ctas {
   animation: fade-up 0.9s var(--ease-out) 0.45s both;
 }
-.hero-video,
 .hero-poster img {
   animation: settle 2.4s var(--ease-out) both;
 }
@@ -1718,16 +1708,14 @@ html.motion
 }
 @keyframes settle {
   from {
-    transform: scale(1.1);
-    opacity: 0.4;
+    transform: scale(1.08);
   }
 }
-/* Scrolling past the hero, the film drifts slower than the page (where supported). */
+/* Scrolling past the hero, the photo drifts slower than the page (where supported). */
 @supports (animation-timeline: view()) {
   .hero-media {
     overflow: hidden;
   }
-  .hero-video,
   .hero-poster img {
     animation:
       settle 2.4s var(--ease-out) both,
