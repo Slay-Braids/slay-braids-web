@@ -860,7 +860,7 @@ main {
   text-align: center;
 }
 .band-inner {
-  max-width: 720px;
+  max-width: 880px;
   margin: 0 auto;
   padding: clamp(48px, 7vw, 80px) var(--gutter);
 }
@@ -870,7 +870,56 @@ main {
 }
 .band p {
   font-size: 17px;
-  margin-bottom: 26px;
+  margin: 0 auto 26px;
+  max-width: 60ch;
+}
+.band-kicker {
+  margin-bottom: 8px !important;
+  font-size: 12px !important;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.ws-tiles {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.ws-tiles li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 28px 20px;
+  border: 1px solid rgb(245 230 207 / 0.4);
+}
+.ws-tile-name {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.ws-tile-price {
+  font-family: var(--serif);
+  font-size: clamp(34px, 4.4vw, 48px);
+  line-height: 1.1;
+}
+.ws-tile-meta {
+  font-size: 15px;
+}
+.ws-tile-was {
+  font-size: 13px;
+  opacity: 0.75;
+  text-decoration: line-through;
+  margin-bottom: 14px;
+}
+@media (max-width: 600px) {
+  .ws-tiles {
+    grid-template-columns: 1fr;
+  }
 }
 .follow {
   text-align: center;
@@ -1868,40 +1917,68 @@ dialog::backdrop {
   animation-delay: 280ms;
 }
 
-/* Product cards: the image eases in closer; cards with a film play it on hover (desktop). */
+/* Product cards: a single photo eases closer on hover. Cards with more photos or a video show
+   them instead, each wiping in as a circle that opens from the pointer (desktop mouse only). */
 .card-media img,
 .coll-media img {
   transition: transform 1.2s var(--ease-out);
 }
-.card-link:hover .card-media img,
+.card-link:not(.has-alt):hover .card-media img,
 .coll-link:hover .coll-media img {
   transform: scale(1.06);
 }
-.card-video {
+.card-layer {
   position: absolute;
   inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.5s var(--ease-out);
   pointer-events: none;
+  clip-path: circle(0% at var(--x, 50%) var(--y, 50%));
+  transition: clip-path 0.85s var(--ease-out);
+  will-change: clip-path;
 }
-.card-link.is-playing .card-video {
-  opacity: 1;
+.card-layer.is-on {
+  clip-path: circle(142% at var(--x, 50%) var(--y, 50%));
 }
-.card-link.is-playing .card-badge {
-  opacity: 0;
+.card-layer picture,
+.card-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card-layer.is-on img {
+  animation: layer-in 1.6s var(--ease-out) both;
+}
+@keyframes layer-in {
+  from {
+    transform: scale(1.12);
+  }
+}
+.card-video {
+  background: var(--cream-soft);
+}
+.card-badge,
+.ws-tag {
+  z-index: 2;
 }
 .card-badge {
-  z-index: 1;
   transition: opacity 0.3s;
+}
+.card-link:hover .card-badge {
+  opacity: 0;
 }
 .card-title {
   transition: color 0.2s;
 }
 .card-link:hover .card-title {
   color: var(--burgundy);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-layer {
+    display: none;
+  }
 }
 
 /* Gallery: views cross-fade. */
@@ -1975,4 +2052,132 @@ dialog::backdrop {
   .strip-track li[aria-hidden="true"] {
     display: none;
   }
+}
+
+
+/* ───────────── Wholesale ───────────── */
+/* The price-tag sticker on product cards. */
+.ws-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  padding: 6px 10px 7px 18px;
+  background: var(--burgundy);
+  color: var(--cream);
+  border-radius: 3px 6px 6px 3px;
+  line-height: 1.15;
+  transform: rotate(-3deg);
+  transform-origin: left top;
+  box-shadow: 0 4px 12px rgb(40 0 3 / 0.25);
+  transition: transform 0.4s var(--ease-out, ease);
+}
+.ws-tag::before {
+  /* the punched hole of a price tag */
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: var(--cream);
+}
+.card-link:hover .ws-tag {
+  transform: rotate(0deg);
+}
+.ws-tag-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+.ws-tag-price {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+}
+.ws-tag-min {
+  font-size: 10.5px;
+  opacity: 0.95;
+}
+@media (max-width: 760px) {
+  .ws-tag {
+    top: 8px;
+    left: 8px;
+    padding: 5px 8px 6px 15px;
+  }
+  .ws-tag::before {
+    left: 5px;
+  }
+  .ws-tag-price {
+    font-size: 15px;
+  }
+  .ws-tag-min {
+    font-size: 10px;
+  }
+}
+
+/* The wholesale box on product pages. */
+.ws-box {
+  justify-self: stretch;
+  display: grid;
+  gap: 6px;
+  padding: 16px 18px;
+  background: var(--cream-soft);
+  border-left: 3px solid var(--burgundy);
+}
+.ws-box p {
+  margin: 0;
+}
+.ws-box-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+.ws-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--burgundy);
+}
+.ws-box-text {
+  font-size: 15px;
+}
+.ws-box-text strong {
+  color: var(--burgundy);
+  font-size: 17px;
+}
+.ws-box-ok {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--burgundy);
+}
+.ws-box-btn {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 8px 14px;
+  border: 1px solid var(--burgundy);
+  border-radius: 40px;
+  background: var(--white);
+  color: var(--burgundy);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.ws-box-btn:hover {
+  background: var(--burgundy);
+  color: var(--cream);
 }

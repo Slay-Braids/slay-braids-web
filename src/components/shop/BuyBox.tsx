@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { bagOrderText, formatNaira, lineTotal, unitPrice, type Bundle } from "@/content/catalogue";
+import { bagOrderText, formatNaira, lineTotal, unitName, unitPrice, type Bundle } from "@/content/catalogue";
 import { contact } from "@/content/site";
 import { useBag } from "./Bag";
 import { Qty } from "./Qty";
@@ -17,7 +17,7 @@ export function BuyBox({ bundle: b }: { bundle: Bundle }) {
   return (
     <div className="buybox">
       <p className="buybox-label" id="qty-label">
-        Quantity{b.unit ? ` (${b.unit}s)` : ""}
+        Quantity ({unitName(b)}s)
       </p>
       <Qty value={qty} onChange={setQty} label="Quantity" />
       {qty > 1 && u != null && (
@@ -28,8 +28,27 @@ export function BuyBox({ bundle: b }: { bundle: Bundle }) {
       )}
       {b.wholesale && !wholesale && qty > 1 && (
         <p className="buybox-hint">
-          Add {b.wholesale.min - qty} more for the wholesale price ({formatNaira(b.wholesale.price)} per {b.unit}).
+          Add {b.wholesale.min - qty} more for the wholesale price ({formatNaira(b.wholesale.price)} per {unitName(b)}).
         </p>
+      )}
+      {b.wholesale && (
+        <div className="ws-box" data-wholesale>
+          <p className="ws-box-title">
+            <span className="ws-dot" aria-hidden="true" />
+            Wholesale available
+          </p>
+          <p className="ws-box-text">
+            <strong>{formatNaira(b.wholesale.price)}</strong> per {unitName(b)} when you buy {b.wholesale.min} or more{" "}
+            {unitName(b)}s (instead of {formatNaira(b.price!)}).
+          </p>
+          {wholesale ? (
+            <p className="ws-box-ok">✓ Wholesale price applied</p>
+          ) : (
+            <button type="button" className="ws-box-btn" onClick={() => setQty(b.wholesale!.min)} data-buy-wholesale>
+              Buy wholesale: {b.wholesale.min} {unitName(b)}s
+            </button>
+          )}
+        </div>
       )}
       <button type="button" className="btn btn-outline btn-block" data-add={b.code} onClick={() => bag.add(b.code, qty)}>
         Add to bag

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { bagOrderText, bundleCode, bundleHref, bundleKind, bundleTitle, formatNaira, lineTotal, unitPrice } from "@/content/catalogue";
+import { bagOrderText, bundleCode, bundleHref, bundleKind, bundleTitle, formatNaira, lineTotal, unitPrice, unitName } from "@/content/catalogue";
 import { contact } from "@/content/site";
 import { BundlePicture } from "../catalogue/BundleMedia";
 import { useBag } from "./Bag";
@@ -42,12 +42,13 @@ export function BagView({ onNavigate }: { onNavigate?: () => void }) {
                   {bundleKind(b)} · {bundleCode(b)}
                 </p>
                 <p className="bag-unit">
-                  {u == null ? "Price on request" : `${formatNaira(u)}${b.unit ? ` per ${b.unit}` : ""}`}
+                  {u == null ? "Price on request" : `${formatNaira(u)} per ${unitName(b)}`}
                   {wholesale && <span className="bag-tag">Wholesale</span>}
                 </p>
                 {b.wholesale && !wholesale && (
                   <p className="bag-hint">
-                    {formatNaira(b.wholesale.price)} per {b.unit} from {b.wholesale.min} {b.unit}s
+                    Wholesale {formatNaira(b.wholesale.price)} per {unitName(b)} from {b.wholesale.min} {unitName(b)}s: add{" "}
+                    {b.wholesale.min - qty} more
                   </p>
                 )}
                 <div className="bag-row">

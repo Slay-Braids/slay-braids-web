@@ -243,3 +243,10 @@ Source: `main`, merged from `claude/cool-ramanujan-0ln9mf` via [Slay-Braids/slay
   - Bing Webmaster Tools can import from Search Console.
   - Put the website link in the Instagram and TikTok bios.
 - **Hero photo (owner, 16 Dec 2026):** the home hero is now the studio portrait in long black braids and a red top (the same Drive photo as "studio-black-long" in the studio edit), replacing the platinum-waves film. `heroPhoto` in `src/content/media.ts`; the film component was removed. Lighthouse mobile home 96–97 (main image 0.8 s, was 3.9 s with the film), desktop 100.
+
+### Update 12: FUTURA wholesale, price-tag stickers, hover previews
+
+- FUTURA wholesale confirmed by the owner: ₦13,500 per bundle from 12 bundles (retail ₦15,500). Attachments stay ₦4,900 per pack from 25 packs (retail ₦5,200).
+- Every product card carries a burgundy "Wholesale" price-tag sticker with the wholesale price and minimum. Product pages have a "Wholesale available" box with a one-tap "Buy wholesale" button that sets the quantity to the minimum. The home page has a wholesale band with one tile per range. The announcement bar, Contact page, structured data and search descriptions include both wholesale prices.
+- The minimum counts per product (per colour), as before. If mixed colours should count towards 12 bundles or 25 packs, that is a small change in `unitPrice` and `bagOrderText` in `src/content/catalogue.ts`.
+- Hovering a card (desktop mouse) no longer zooms when the product has more photos or a video. Those wipe in one after another as a circle that opens from the pointer, and the video plays. Single-photo cards keep the gentle zoom. Touch screens and reduced-motion settings show the cover photo only.

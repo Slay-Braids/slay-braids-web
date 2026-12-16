@@ -6,7 +6,8 @@
  * - `name`: the official colour names from SLAY BRAIDS (owner, 14 Dec 2026). A bundle without one
  *   is shown as "Colour NN" with a plain description of what the picture shows (`look`). Several
  *   bundles share a name (the same colour in different textures).
- * - `price`: ₦15,500 for every bundle (owner, 13 Dec 2026: "All hair is 15,500 naira"). The order
+ * - `price`: ₦15,500 for every bundle (owner, 13 Dec 2026: "All hair is 15,500 naira"); wholesale
+ *   ₦13,500 per bundle from 12 bundles (owner, 16 Dec 2026). The order
  *   button opens WhatsApp with the bundle's code. A bundle without a price says "Price on request".
  * - No fibre, length, weight or care claims are made per bundle.
  *
@@ -61,6 +62,8 @@ export interface Bundle {
 
 /** Owner, 13 Dec 2026: "All hair is 15,500 naira". */
 export const PRICE_NGN = 15500;
+/** FUTURA wholesale (owner, 16 Dec 2026): ₦13,500 per bundle, from 12 bundles. */
+export const FUTURA_WHOLESALE = { price: 13500, min: 12 } as const;
 
 /**
  * Attachments (owner, 15 Dec 2026; wholesale raised from ₦4,700 to ₦4,900 the same day): ₦5,200 per
@@ -90,7 +93,18 @@ const b = (
   texture: Texture,
   photos: string[],
   videos: string[] = [],
-): Bundle => ({ code, name, look, line: "FUTURA", texture, price: PRICE_NGN, photos, videos, video: videos.length > 0 });
+): Bundle => ({
+  code,
+  name,
+  look,
+  line: "FUTURA",
+  texture,
+  price: PRICE_NGN,
+  wholesale: { ...FUTURA_WHOLESALE },
+  photos,
+  videos,
+  video: videos.length > 0,
+});
 
 /**
  * Names, merges and removals: owner, 14 Dec 2026.
@@ -171,18 +185,20 @@ export const bundleWords = (x: Bundle) => {
   return x.name ? `${x.name}, ${kind}` : `${x.look.toLowerCase()}, ${kind}`;
 };
 export const bundleHref = (x: Bundle, base = "/") => `${base}hair/${x.code}`;
+/** What one unit is: "pack" for attachments, "bundle" otherwise. */
+export const unitName = (x: Bundle) => x.unit ?? "bundle";
 const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
 export const priceLabel = (x: Bundle) =>
   x.price == null ? "Price on request" : `${naira(x.price)}${x.unit ? ` per ${x.unit}` : ""}`;
 /** "Wholesale: ₦4,900 per pack, from 25 packs" (or null). */
 export const wholesaleLabel = (x: Bundle) =>
   x.wholesale
-    ? `Wholesale: ${naira(x.wholesale.price)} per ${x.unit ?? "unit"}, from ${x.wholesale.min} ${x.unit ?? "unit"}s`
+    ? `Wholesale: ${naira(x.wholesale.price)} per ${unitName(x)}, from ${x.wholesale.min} ${unitName(x)}s`
     : null;
 /** WhatsApp message for a wholesale order. */
 export const wholesaleOrderText = (x: Bundle) =>
   x.wholesale
-    ? `Hello SLAY BRAIDS, I'd like a wholesale order of ${x.line} ${bundleTitle(x)} (${bundleCode(x)}): ${x.wholesale.min} ${x.unit ?? "unit"}s or more at ${naira(x.wholesale.price)} per ${x.unit ?? "unit"}.`
+    ? `Hello SLAY BRAIDS, I'd like a wholesale order of ${x.line} ${bundleTitle(x)} (${bundleCode(x)}): ${x.wholesale.min} ${unitName(x)}s or more at ${naira(x.wholesale.price)} per ${unitName(x)}.`
     : null;
 /** WhatsApp message that names the bundle exactly. */
 export const orderText = (x: Bundle) =>
@@ -219,7 +235,8 @@ export const COLLECTIONS: Collection[] = [
     slug: "futura",
     line: "FUTURA",
     title: "FUTURA",
-    blurb: "FUTURA by SLAY BRAIDS: straight, body wave, spiral curl and curly, ₦15,500.",
+    blurb:
+      "FUTURA by SLAY BRAIDS: straight, body wave, spiral curl and curly. ₦15,500 per bundle, or ₦13,500 per bundle wholesale from 12 bundles.",
     cover: "sb-06",
   },
   {

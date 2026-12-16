@@ -113,6 +113,23 @@ test.describe("product page and bag", () => {
     await expect(page.locator("main [data-bag-line]")).toHaveCount(1);
   });
 
+  test("wholesale: price-tag stickers on cards; FUTURA at 12 bundles", async ({ page }) => {
+    await page.goto("/shop");
+    await expect(page.locator(".grid > .card [data-ws-tag]")).toHaveCount(35);
+    await expect(page.locator('[data-code="sb-02"] [data-ws-tag]')).toContainText("₦13,500");
+    await expect(page.locator('[data-code="sb-02"] [data-ws-tag]')).toContainText("from 12 bundles");
+    await expect(page.locator('[data-code="at-613"] [data-ws-tag]')).toContainText("from 25 packs");
+
+    await page.goto("/hair/sb-02");
+    await expect(page.locator("[data-wholesale]")).toContainText("₦13,500 per bundle when you buy 12 or more bundles");
+    await page.locator("[data-buy-wholesale]").click();
+    await expect(page.locator(".buybox .qty-input")).toHaveValue("12");
+    await expect(page.locator("[data-buy-total]")).toContainText("₦162,000");
+    await expect(page.locator("[data-wholesale]")).toContainText("Wholesale price applied");
+    const buyNow = decodeURIComponent((await page.locator("[data-buy-now]").getAttribute("href"))!);
+    expect(buyNow).toContain("× 12 = ₦162,000, wholesale");
+  });
+
   test("unknown pages show the 404 page", async ({ page }) => {
     const res = await page.goto("/hair/sb-404-not-here");
     expect(res?.status()).toBe(404);
@@ -152,15 +169,24 @@ test.describe("motion", () => {
     await ctx.close();
   });
 
-  test("a product card plays its film on hover (desktop)", async ({ page }) => {
+  test("hovering a card wipes in its other photos and film instead of zooming (desktop)", async ({ page }) => {
     test.skip(isPhone(page), "hover only");
     await page.goto("/shop");
+    // A card with a film: the film wipes in and plays, then closes when the pointer leaves.
     const link = page.locator('[data-code="sb-02"] .card-link');
     await link.scrollIntoViewIfNeeded();
+    await expect(link).toHaveClass(/has-alt/);
     await link.hover();
-    await expect(link).toHaveClass(/is-playing/);
+    const film = link.locator(".card-layer.card-video");
+    await expect(film).toHaveClass(/is-on/);
+    await expect.poll(() => film.evaluate((v: HTMLVideoElement) => !v.paused)).toBe(true);
     await page.mouse.move(2, 400);
-    await expect(link).not.toHaveClass(/is-playing/);
+    await expect(film).not.toHaveClass(/is-on/);
+    // A card with several photos: the next photo wipes in.
+    const multi = page.locator(".card-link.has-alt:not(:has(video))").first();
+    await multi.scrollIntoViewIfNeeded();
+    await multi.hover();
+    await expect(multi.locator(".card-layer").first()).toHaveClass(/is-on/);
   });
 });
 
@@ -172,7 +198,7 @@ test.describe("trust and accessibility", () => {
       for (const m of text.match(/₦[\d,]+/g) ?? []) {
         const n = Number(m.slice(1).replace(/,/g, ""));
         // Unit prices, or multiples of them (bag and buy-box totals).
-        expect(n % 15500 === 0 || n % 5200 === 0 || n % 4900 === 0, `${path}: ${m}`).toBe(true);
+        expect(n % 15500 === 0 || n % 13500 === 0 || n % 5200 === 0 || n % 4900 === 0, `${path}: ${m}`).toBe(true);
       }
       for (const m of text.match(/\+?\d[\d ]{9,}\d/g) ?? []) expect(m.replace(/\D/g, ""), path).toMatch(/^(234)?9036857758$|^0?9036857758$/);
       for (const m of text.match(/@[a-z0-9_.]+/gi) ?? [])
