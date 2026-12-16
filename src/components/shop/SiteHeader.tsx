@@ -36,9 +36,9 @@ const Icon = {
 /** The announcement bar's messages (owner-confirmed facts only); they scroll by in a loop. */
 const ANNOUNCE = [
   `Order on WhatsApp: ${contact.whatsapp.display}`,
-  "Wholesale attachments from 25 packs",
-  "FUTURA by SLAY BRAIDS: ₦15,500",
-  "Attachments: ₦5,200 per pack",
+  "Wholesale FUTURA: ₦13,500 per bundle from 12 bundles",
+  "Wholesale attachments: ₦4,900 per pack from 25 packs",
+  "FUTURA by SLAY BRAIDS: ₦15,500 per bundle",
 ];
 
 /** The announcement bar, the header (logo, menu, search, bag) and their panels. */
@@ -80,7 +80,7 @@ export function SiteHeader() {
       <div className="announce">
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
           <span className="sr-only">
-            Order on WhatsApp: {contact.whatsapp.display}. Wholesale attachments from 25 packs. (Opens WhatsApp.)
+            {ANNOUNCE.join(". ")}. (Opens WhatsApp.)
           </span>
           <span className="announce-track" aria-hidden="true">
             {[0, 1].map((k) => (

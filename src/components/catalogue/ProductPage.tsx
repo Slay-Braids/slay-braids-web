@@ -6,6 +6,7 @@ import {
   bundleTitle,
   collectionOf,
   priceLabel,
+  unitName,
   wholesaleLabel,
   type Bundle,
 } from "@/content/catalogue";
@@ -97,7 +98,6 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
           <p className="pdp-price" data-price>
             {priceLabel(bundle)}
           </p>
-          {bundle.wholesale && <p className="pdp-wholesale">{wholesaleLabel(bundle)}.</p>}
           <p className="pdp-desc">{productDescription(bundle)}</p>
           <BuyBox bundle={bundle} />
           <section className="pdp-section" aria-labelledby="details-title">
@@ -119,7 +119,7 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
               )}
               <div>
                 <dt>Sold as</dt>
-                <dd>One {bundle.unit ?? "bundle"}</dd>
+                <dd>One {unitName(bundle)}</dd>
               </div>
               {bundle.wholesale && (
                 <div>

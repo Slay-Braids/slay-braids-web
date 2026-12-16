@@ -7,7 +7,7 @@ import { ShopBrowser } from "@/components/shop/ShopBrowser";
 export const metadata: Metadata = {
   title: "Shop all",
   description:
-    "Every SLAY BRAIDS hair with prices: FUTURA bundles (₦15,500) and braiding attachments (₦5,200 per pack, ₦4,900 wholesale from 25 packs). Order on WhatsApp.",
+    "Every SLAY BRAIDS hair with prices: FUTURA bundles (₦15,500; wholesale ₦13,500 from 12 bundles) and braiding attachments (₦5,200 per pack; wholesale ₦4,900 from 25 packs). Order on WhatsApp.",
   alternates: { canonical: "/shop" },
 };
 

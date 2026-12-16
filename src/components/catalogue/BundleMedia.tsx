@@ -1,4 +1,4 @@
-import { bundleTitle, bundleWords, type Bundle } from "@/content/catalogue";
+import { bundleTitle, bundleWords, unitName, type Bundle } from "@/content/catalogue";
 
 /** A bundle's picture (its photo, or a frame of its video): 480/960 px wide, 9:16. */
 export function BundlePicture({
@@ -29,7 +29,7 @@ export function BundlePicture({
         src={`${m}-960.jpg`}
         srcSet={set("jpg")}
         sizes={sizes}
-        alt={alt ?? `${bundleTitle(bundle)} (${bundleWords(bundle)}): one ${bundle.unit ?? "bundle"} held in the hand.`}
+        alt={alt ?? `${bundleTitle(bundle)} (${bundleWords(bundle)}): one ${unitName(bundle)} held in the hand.`}
         width={960}
         height={1707}
         loading={eager ? "eager" : "lazy"}

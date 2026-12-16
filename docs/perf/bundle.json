@@ -1,23 +1,23 @@
 {
   "initialJS": {
     "files": 9,
-    "raw": 507934,
-    "gzip": 153549,
-    "brotli": 128516
+    "raw": 508743,
+    "gzip": 153825,
+    "brotli": 128767
   },
   "lazyJS": {
     "files": 17,
-    "raw": 377960,
-    "gzip": 119412
+    "raw": 380315,
+    "gzip": 119986
   },
   "legacyBrowsersOnly": [
     "/_next/static/chunks/polyfills-42372ed130431b0a.js"
   ],
   "css": [
     {
-      "file": "/_next/static/css/47e26a28d6ad8305.css",
-      "raw": 36125,
-      "gzip": 8718
+      "file": "/_next/static/css/7588c1215eefe957.css",
+      "raw": 39000,
+      "gzip": 9298
     }
   ],
   "labelledLazy": []

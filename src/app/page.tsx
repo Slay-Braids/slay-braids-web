@@ -109,13 +109,31 @@ export default function Home() {
 
       <section className="band" aria-labelledby="wholesale-title">
         <div className="band-inner">
+          <p className="band-kicker">Wholesale</p>
           <h2 id="wholesale-title" className="band-title">
             Buying for your salon?
           </h2>
-          <p>Attachments are ₦4,900 per pack from 25 packs. Add them to your bag and the wholesale price applies on its own.</p>
-          <Link href="/collections/attachments" className="btn btn-cream">
-            Shop attachments
-          </Link>
+          <p>Buy in bulk and pay less. Add the hair to your bag: the wholesale price applies on its own once you reach the minimum.</p>
+          <ul className="ws-tiles">
+            <li>
+              <span className="ws-tile-name">FUTURA</span>
+              <span className="ws-tile-price">₦13,500</span>
+              <span className="ws-tile-meta">per bundle, from 12 bundles</span>
+              <span className="ws-tile-was">Retail ₦15,500</span>
+              <Link href="/collections/futura" className="btn btn-cream">
+                Shop FUTURA
+              </Link>
+            </li>
+            <li>
+              <span className="ws-tile-name">Attachments</span>
+              <span className="ws-tile-price">₦4,900</span>
+              <span className="ws-tile-meta">per pack, from 25 packs</span>
+              <span className="ws-tile-was">Retail ₦5,200</span>
+              <Link href="/collections/attachments" className="btn btn-cream">
+                Shop attachments
+              </Link>
+            </li>
+          </ul>
         </div>
       </section>
 

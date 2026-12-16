@@ -35,7 +35,16 @@ export default function Contact() {
         </div>
         <div>
           <dt>Ordering</dt>
-          <dd>{contact.ordering} Wholesale attachments: ₦4,900 per pack from 25 packs.</dd>
+          <dd>{contact.ordering}</dd>
+        </div>
+        <div>
+          <dt>Wholesale</dt>
+          <dd>
+            <ul className="plain">
+              <li>FUTURA: ₦13,500 per bundle from 12 bundles (retail ₦15,500).</li>
+              <li>Attachments: ₦4,900 per pack from 25 packs (retail ₦5,200).</li>
+            </ul>
+          </dd>
         </div>
         <div>
           <dt>Follow us</dt>

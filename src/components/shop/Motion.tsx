@@ -103,29 +103,53 @@ export function Motion() {
     const added = new MutationObserver(scan);
     added.observe(document.body, { childList: true, subtree: true });
 
-    // Product cards with a video: play it on hover (mouse only), after a short pause.
+    // Product cards with more photos or a video (mouse only): on hover they wipe in one after
+    // another, as a circle that opens from the pointer; the video plays and stays. Leaving the
+    // card closes them back towards the pointer.
     let timer = 0;
+    let active: HTMLElement | null = null;
+    const at = (link: HTMLElement, e: PointerEvent) => {
+      const r = link.querySelector(".card-media")!.getBoundingClientRect();
+      link.style.setProperty("--x", `${((e.clientX - r.left) / r.width) * 100}%`);
+      link.style.setProperty("--y", `${((e.clientY - r.top) / r.height) * 100}%`);
+    };
+    const show = (link: HTMLElement, i: number) => {
+      const layers = [...link.querySelectorAll<HTMLElement>(".card-layer")];
+      if (active !== link || !layers.length) return;
+      if (i >= layers.length) {
+        // Photos only: close them all and start again from the cover.
+        layers.forEach((l) => l.classList.remove("is-on"));
+        timer = window.setTimeout(() => show(link, 0), 1200);
+        return;
+      }
+      const layer = layers[i]!;
+      layer.classList.add("is-on");
+      if (layer instanceof HTMLVideoElement) {
+        layer.preload = "auto";
+        void layer.play().catch(() => undefined);
+        return; // the video is the last layer: it stays and plays
+      }
+      timer = window.setTimeout(() => show(link, i + 1), 1500);
+    };
     const over = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
-      const link = (e.target as Element).closest?.(".card-link");
-      const v = link?.querySelector<HTMLVideoElement>("video.card-video");
-      if (!v || link!.contains(e.relatedTarget as Node | null)) return;
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        v.preload = "auto";
-        void v.play().then(() => link!.classList.add("is-playing")).catch(() => undefined);
-      }, 160);
-    };
-    const out = (e: PointerEvent) => {
-      const link = (e.target as Element).closest?.(".card-link");
+      const link = (e.target as Element).closest?.<HTMLElement>(".card-link.has-alt");
       if (!link || link.contains(e.relatedTarget as Node | null)) return;
       window.clearTimeout(timer);
-      const v = link.querySelector<HTMLVideoElement>("video.card-video");
-      link.classList.remove("is-playing");
-      if (v) {
-        v.pause();
-        v.currentTime = 0;
-      }
+      active = link;
+      at(link, e);
+      timer = window.setTimeout(() => show(link, 0), 90);
+    };
+    const out = (e: PointerEvent) => {
+      const link = (e.target as Element).closest?.<HTMLElement>(".card-link.has-alt");
+      if (!link || link.contains(e.relatedTarget as Node | null)) return;
+      window.clearTimeout(timer);
+      if (active === link) active = null;
+      at(link, e);
+      link.querySelectorAll<HTMLElement>(".card-layer").forEach((l) => {
+        l.classList.remove("is-on");
+        if (l instanceof HTMLVideoElement) window.setTimeout(() => l.pause(), 700);
+      });
     };
     document.addEventListener("pointerover", over);
     document.addEventListener("pointerout", out);

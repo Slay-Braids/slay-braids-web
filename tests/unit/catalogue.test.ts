@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { BUNDLES, COLLECTIONS, LINES, attachment, bagOrderText, findBundle, lineTotal, orderText, priceLabel, unitPrice, wholesaleLabel, wholesaleOrderText } from "@/content/catalogue";
 
 describe("catalogue prices (owner)", () => {
-  it("FUTURA: every bundle ₦15,500, no wholesale", () => {
+  it("FUTURA: every bundle ₦15,500; wholesale ₦13,500 per bundle from 12 bundles", () => {
     for (const b of BUNDLES.filter((x) => x.line === "FUTURA")) {
       expect(priceLabel(b)).toBe("₦15,500");
-      expect(wholesaleLabel(b)).toBeNull();
+      expect(wholesaleLabel(b)).toBe("Wholesale: ₦13,500 per bundle, from 12 bundles");
     }
   });
   it("Attachments: ₦5,200 per pack retail, ₦4,900 per pack wholesale from 25 packs", () => {
@@ -22,11 +22,13 @@ describe("catalogue prices (owner)", () => {
 describe("bag pricing and the WhatsApp order", () => {
   const futura = findBundle("sb-02")!;
   const at = findBundle("at-613")!;
-  it("switches attachments to wholesale at 25 packs, never FUTURA", () => {
+  it("switches to wholesale at the minimum: 25 packs of attachments, 12 FUTURA bundles", () => {
     expect(unitPrice(at, 24)).toBe(5200);
     expect(unitPrice(at, 25)).toBe(4900);
     expect(lineTotal(at, 25)).toBe(122500);
-    expect(unitPrice(futura, 50)).toBe(15500);
+    expect(unitPrice(futura, 11)).toBe(15500);
+    expect(unitPrice(futura, 12)).toBe(13500);
+    expect(lineTotal(futura, 12)).toBe(162000);
     expect(lineTotal(futura, 2)).toBe(31000);
   });
   it("writes the whole bag into the order text with a total", () => {
