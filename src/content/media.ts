@@ -143,12 +143,7 @@ export const studioPhotos: StudioPhoto[] = [
 export const portraitStudio = studioPhotos[1]!;
 
 /**
- * Home hero film (owner, 15 Dec 2026: a model showing off her hair, not the studio photo).
- * For now the platinum-waves clip (IMG_2471): she runs her hands through it, flips it and lifts it.
- * The owner will add a new video to the Drive to replace it: encode it like the look clips
- * (720 and 1080 MP4 plus posters) and point `base` at it.
+ * Home hero (owner, 16 Dec 2026): the studio portrait in long black braids and a red top.
+ * (It replaced the platinum-waves film that was there from 15 Dec.)
  */
-export const heroClip: LoopClip = {
-  ...lookClips[1]!,
-  alt: "A model runs her hands through long platinum waves and flips them over her shoulder.",
-};
+export const heroPhoto: StudioPhoto = studioPhotos.find((p) => p.key === "studio-black-long")!;

@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { COLLECTIONS, findBundle } from "@/content/catalogue";
 import { contact } from "@/content/site";
-import { heroClip, studioPhotos } from "@/content/media";
+import { heroPhoto, studioPhotos } from "@/content/media";
 import { StillPicture } from "@/components/Media";
 import { JsonLd } from "@/components/JsonLd";
 import { storeLd } from "@/content/seo";
-import { HeroVideo } from "@/components/shop/HeroVideo";
 import { CollectionCard } from "@/components/shop/CollectionCard";
 import { ProductCard } from "@/components/shop/ProductCard";
+
+const HERO = `/media/photo-${heroPhoto.key}`;
 
 /** Featured on the home page (FUTURA and attachments; the rest is one click away). */
 const FEATURED = ["sb-02", "sb-06", "sb-15", "sb-14", "sb-05", "sb-26", "at-613", "at-27"];
@@ -19,7 +20,20 @@ export default function Home() {
       <JsonLd data={storeLd} />
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-media">
-          <HeroVideo clip={heroClip} />
+          <picture className="hero-poster">
+            <source type="image/avif" srcSet={`${HERO}-480.avif 480w, ${HERO}-960.avif 960w`} sizes="(max-width: 760px) 100vw, 50vw" />
+            <source type="image/webp" srcSet={`${HERO}-480.webp 480w, ${HERO}-960.webp 960w`} sizes="(max-width: 760px) 100vw, 50vw" />
+            <img
+              src={`${HERO}-960.jpg`}
+              srcSet={`${HERO}-480.jpg 480w, ${HERO}-960.jpg 960w`}
+              sizes="(max-width: 760px) 100vw, 50vw"
+              alt={heroPhoto.alt}
+              width={heroPhoto.width}
+              height={heroPhoto.height}
+              fetchPriority="high"
+              data-hero-image
+            />
+          </picture>
         </div>
         <div className="hero-copy">
           <h1 id="hero-title" className="hero-title" aria-label="SLAY BRAIDS">

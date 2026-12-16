@@ -14,10 +14,11 @@ test.describe("shop structure", () => {
     await expect(page.locator(".grid > .card")).toHaveCount(8);
     await expect(page.locator(".site-footer")).toContainText("11 Udeco Medical Road");
     await expect(page.locator("canvas")).toHaveCount(0);
-    // The hero is a model showing off her hair (a film), and it plays.
-    const hero = page.locator("[data-hero-video]");
-    await expect(hero).toHaveAttribute("aria-label", /model/);
-    await expect.poll(() => hero.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0)).toBe(true);
+    // The hero is the studio portrait in long black braids, loaded first.
+    const hero = page.locator("[data-hero-image]");
+    await expect(hero).toHaveAttribute("alt", /black braids/);
+    await expect(hero).toHaveAttribute("fetchpriority", "high");
+    await expect.poll(() => hero.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
   });
 
   test("navigation: collections menu (desktop) or drawer (phone)", async ({ page }) => {
@@ -135,12 +136,11 @@ test.describe("motion", () => {
     await expect(page.locator("html")).toHaveAttribute("data-scroll-dir", "up");
   });
 
-  test("reduced motion: nothing hidden, no smooth scroll, hero film still", async ({ page }) => {
+  test("reduced motion: nothing hidden, no smooth scroll", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     await expect(page.locator("html")).not.toHaveClass(/motion|lenis/);
     expect(await page.locator(".grid > .card").last().evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
-    expect(await page.locator("[data-hero-video]").evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
   });
 
   test("before the page script runs (or without it), nothing is hidden", async ({ browser }) => {

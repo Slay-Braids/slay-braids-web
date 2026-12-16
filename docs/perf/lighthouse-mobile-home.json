@@ -1,21 +1,21 @@
 {
-  "performance": 87,
+  "performance": 96,
   "accessibility": 100,
   "bestPractices": 100,
   "seo": 100,
-  "LCP_ms": 3981,
-  "FCP_ms": 756,
-  "TBT_ms": 109,
+  "LCP_ms": 760,
+  "FCP_ms": 760,
+  "TBT_ms": 230,
   "CLS": 0,
   "runtimeError": null,
-  "SpeedIndex_ms": 2004,
+  "SpeedIndex_ms": 1416,
   "lcpElement": null,
   "failedAccessibility": [],
   "failedSeo": [],
   "lcpDetail": "null",
   "layoutShifts": [
     {
-      "score": 0.0002195104967345536,
+      "score": 0.0002181532595329797,
       "node": "<span>"
     }
   ]

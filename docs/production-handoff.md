@@ -242,3 +242,4 @@ Source: `main`, merged from `claude/cool-ramanujan-0ln9mf` via [Slay-Braids/slay
   - Google Business Profile for the shop at the address, linking to the site and WhatsApp: the biggest step for local searches.
   - Bing Webmaster Tools can import from Search Console.
   - Put the website link in the Instagram and TikTok bios.
+- **Hero photo (owner, 16 Dec 2026):** the home hero is now the studio portrait in long black braids and a red top (the same Drive photo as "studio-black-long" in the studio edit), replacing the platinum-waves film. `heroPhoto` in `src/content/media.ts`; the film component was removed. Lighthouse mobile home 96–97 (main image 0.8 s, was 3.9 s with the film), desktop 100.
