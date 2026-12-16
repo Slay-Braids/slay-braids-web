@@ -123,12 +123,19 @@ export function Motion() {
         return;
       }
       const layer = layers[i]!;
-      layer.classList.add("is-on");
       if (layer instanceof HTMLVideoElement) {
+        // The video is the last layer: it appears once it is actually playing (never as a still
+        // frame that looks like the cover), then stays and plays.
+        const on = () => {
+          if (active === link) layer.classList.add("is-on");
+        };
         layer.preload = "auto";
+        if (!layer.paused && layer.readyState >= 3) on();
+        else layer.addEventListener("playing", on, { once: true });
         void layer.play().catch(() => undefined);
-        return; // the video is the last layer: it stays and plays
+        return;
       }
+      layer.classList.add("is-on");
       timer = window.setTimeout(() => show(link, i + 1), 1500);
     };
     const over = (e: PointerEvent) => {

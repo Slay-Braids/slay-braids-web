@@ -13,7 +13,7 @@ export function ProductCard({ bundle: b, eager = false }: { bundle: Bundle; eage
       <Link href={bundleHref(b)} className={`card-link${extra.length + (b.videos[0] ? 1 : 0) > 0 ? " has-alt" : ""}`}>
         <span className="card-media">
           <BundlePicture bundle={b} alt="" eager={eager} sizes={SIZES} />
-          {/* Hover (mouse): the bundle's other photos, then its video, wipe in one after another. */}
+          {/* Hover (mouse): the bundle's other photos wipe in one after another, then its video fades in once it plays. */}
           {extra.map((k) => (
             <span className="card-layer" key={k} aria-hidden="true">
               <BundlePicture bundle={b} media={k} alt="" sizes={SIZES} />
@@ -22,8 +22,7 @@ export function ProductCard({ bundle: b, eager = false }: { bundle: Bundle; eage
           {b.videos[0] && (
             <video
               className="card-layer card-video"
-              src={`/media/catalogue/${b.videos[0]}-720.mp4`}
-              poster={`/media/catalogue/${b.videos[0]}-poster.webp`}
+              src={`/media/catalogue/${b.videos[0]}-360.mp4`}
               muted
               loop
               playsInline

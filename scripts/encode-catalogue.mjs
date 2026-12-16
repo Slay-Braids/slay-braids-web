@@ -9,6 +9,7 @@
  * Output (public/media/catalogue/):
  *   <code>-{480,960}.{avif,webp,jpg}   the photo (9:16), or for a video-only bundle a frame of it
  *   <code>-720.mp4, <code>-poster.webp an 8 s muted loop of the bundle video (720×1280), if any
+ *   <code>-360.mp4                     the same loop, 360 wide, for the card hover preview
  *   manifest.json                      source file, Drive id, segment and sha256 of every file
  *
  * Videos were paired with photos only where colour and texture match without doubt; the owner
@@ -134,6 +135,12 @@ for (const [code, b] of Object.entries(BUNDLES)) {
       "-c:v", "libx264", "-preset", "slow", "-crf", "25", "-profile:v", "high", "-pix_fmt", "yuv420p",
       "-maxrate", "3M", "-bufsize", "6M", "-movflags", "+faststart", path.join(OUT, `${code}-720.mp4`)]);
     await add(`${code}-720.mp4`, seg);
+    // A small copy for the hover preview on product cards (loads in a moment).
+    ff(["-i", path.join(OUT, `${code}-720.mp4`), "-an",
+      "-vf", "scale=360:-2:flags=lanczos,fps=24,format=yuv420p",
+      "-c:v", "libx264", "-profile:v", "main", "-preset", "slow", "-crf", "30",
+      "-maxrate", "600k", "-bufsize", "1200k", "-movflags", "+faststart", path.join(OUT, `${code}-360.mp4`)]);
+    await add(`${code}-360.mp4`, { ...seg, note: "card hover preview, from the 720 loop" });
     const png = path.join(SRC, `${code}-frame.png`);
     ff(["-ss", String(start), "-i", src, "-frames:v", "1", "-vf", "scale=-2:1920:flags=lanczos", png]);
     await sharp(png).resize({ width: 720 }).webp({ quality: 80 }).toFile(path.join(OUT, `${code}-poster.webp`));
