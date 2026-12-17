@@ -24,12 +24,24 @@ export function BuyBox({ bundle: b }: { bundle: Bundle }) {
         <p className="buybox-total" data-buy-total>
           {qty} × {formatNaira(u)} = <strong>{formatNaira(t!)}</strong>
           {wholesale && <span className="bag-tag">Wholesale price</span>}
+          {!wholesale && b.promo && <span className="bag-tag">{b.promo.label}</span>}
         </p>
       )}
       {b.wholesale && !wholesale && qty > 1 && (
         <p className="buybox-hint">
           Add {b.wholesale.min - qty} more for the wholesale price ({formatNaira(b.wholesale.price)} per {unitName(b)}).
         </p>
+      )}
+      {b.promo && b.price != null && (
+        <div className="ws-box is-promo" data-promo>
+          <p className="ws-box-title">
+            <span className="ws-dot" aria-hidden="true" />
+            {b.promo.label}
+          </p>
+          <p className="ws-box-text">
+            <strong>{formatNaira(b.price)}</strong> per {unitName(b)} at any quantity (usually {formatNaira(b.promo.was)}).
+          </p>
+        </div>
       )}
       {b.wholesale && (
         <div className="ws-box" data-wholesale>

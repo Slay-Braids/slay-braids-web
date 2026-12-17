@@ -2,6 +2,7 @@ import Link from "next/link";
 import { bundleHref, bundleKind, bundleTitle, formatNaira, priceLabel, unitName, type Bundle } from "@/content/catalogue";
 import { BundlePicture } from "../catalogue/BundleMedia";
 import { AddToBag } from "./AddToBag";
+import { WasPrice } from "./WasPrice";
 
 /** A product in a grid: picture, name, range, price, add to bag. */
 const SIZES = "(max-width: 760px) 46vw, (max-width: 1100px) 30vw, 22vw";
@@ -31,6 +32,15 @@ export function ProductCard({ bundle: b, eager = false }: { bundle: Bundle; eage
               tabIndex={-1}
             />
           )}
+          {b.promo && b.price != null && (
+            <span className="ws-tag is-promo" aria-hidden="true" data-promo-tag>
+              <span className="ws-tag-label">{b.promo.label}</span>
+              <span className="ws-tag-price">{formatNaira(b.price)}</span>
+              <span className="ws-tag-min">
+                was <s>{formatNaira(b.promo.was)}</s>
+              </span>
+            </span>
+          )}
           {b.wholesale && (
             <span className="ws-tag" aria-hidden="true" data-ws-tag>
               <span className="ws-tag-label">Wholesale</span>
@@ -51,6 +61,7 @@ export function ProductCard({ bundle: b, eager = false }: { bundle: Bundle; eage
       <span className="card-meta">{bundleKind(b)}</span>
       <span className="card-price">
         {priceLabel(b)}
+        {b.promo && <WasPrice was={b.promo.was} />}
         {b.wholesale && (
           <span className="sr-only">
             . Wholesale: {formatNaira(b.wholesale.price)} per {unitName(b)} from {b.wholesale.min} {unitName(b)}s

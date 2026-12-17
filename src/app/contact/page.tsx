@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ATTACHMENT_PROMO, attachmentPriceText } from "@/content/catalogue";
 import { contact, whatsappHref } from "@/content/site";
 import { ChatIcon } from "@/components/WhatsApp";
 
@@ -42,7 +43,11 @@ export default function Contact() {
           <dd>
             <ul className="plain">
               <li>FUTURA: ₦13,500 per bundle from 12 bundles (retail ₦15,500).</li>
-              <li>Attachments: ₦4,900 per pack from 25 packs (retail ₦5,200).</li>
+              <li>
+                {ATTACHMENT_PROMO
+                  ? `Attachments: ${attachmentPriceText()}.`
+                  : "Attachments: ₦4,900 per pack from 25 packs (retail ₦5,200)."}
+              </li>
             </ul>
           </dd>
         </div>

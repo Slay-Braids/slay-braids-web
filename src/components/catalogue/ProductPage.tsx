@@ -17,6 +17,7 @@ import { BuyBox } from "../shop/BuyBox";
 import { Gallery } from "../shop/Gallery";
 import { ProductCard } from "../shop/ProductCard";
 import { ShareButton } from "../shop/ShareButton";
+import { WasPrice } from "../shop/WasPrice";
 
 /**
  * A bundle's page (Shopify-style): gallery, name, price, quantity, Add to bag, Buy it now,
@@ -97,6 +98,8 @@ export function ProductPage({ bundle }: { bundle: Bundle }) {
           </h1>
           <p className="pdp-price" data-price>
             {priceLabel(bundle)}
+            {bundle.promo && <WasPrice was={bundle.promo.was} />}
+            {bundle.promo && <span className="promo-pill">{bundle.promo.label}</span>}
           </p>
           <p className="pdp-desc">{productDescription(bundle)}</p>
           <BuyBox bundle={bundle} />

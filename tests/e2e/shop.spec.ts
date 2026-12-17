@@ -76,25 +76,28 @@ test.describe("product page and bag", () => {
     await expect(page.locator('[data-view^="video-"] video').first()).toBeVisible();
   });
 
-  test("quantity, wholesale at 25 packs, bag total and WhatsApp checkout", async ({ page }) => {
+  test("quantity, Christmas promo on attachments, bag total and WhatsApp checkout", async ({ page }) => {
     await page.goto("/hair/at-613");
-    await expect(page.locator("[data-price]")).toContainText("₦5,200 per pack");
+    await expect(page.locator("[data-price]")).toContainText("₦4,900 per pack");
+    await expect(page.locator("[data-price] del")).toContainText("₦5,200");
+    await expect(page.locator("[data-promo]")).toContainText("₦4,900 per pack at any quantity (usually ₦5,200)");
+    await expect(page.locator("[data-wholesale]")).toHaveCount(0);
     const qty = page.locator(".buybox .qty-input");
     await qty.fill("24");
-    await expect(page.locator("[data-buy-total]")).toContainText("₦124,800");
+    await expect(page.locator("[data-buy-total]")).toContainText("₦117,600");
     await page.locator(".buybox").getByRole("button", { name: "One more" }).click();
     await expect(page.locator("[data-buy-total]")).toContainText("₦122,500");
-    await expect(page.locator("[data-buy-total]")).toContainText("Wholesale");
+    await expect(page.locator("[data-buy-total]")).toContainText("Christmas promo");
     const buyNow = decodeURIComponent((await page.locator("[data-buy-now]").getAttribute("href"))!);
     expect(buyNow).toContain("https://wa.me/2349036857758?text=");
-    expect(buyNow).toContain("× 25 = ₦122,500, wholesale");
+    expect(buyNow).toContain("× 25 = ₦122,500, Christmas promo");
 
     await page.locator(".buybox [data-add]").click();
     const drawer = page.locator(".drawer-right");
     await expect(drawer).toBeVisible();
     await expect(drawer.locator("[data-bag-total]")).toHaveText("₦122,500");
     await drawer.getByRole("button", { name: "One fewer" }).click();
-    await expect(drawer.locator("[data-bag-total]")).toHaveText("₦124,800");
+    await expect(drawer.locator("[data-bag-total]")).toHaveText("₦117,600");
     await drawer.getByRole("button", { name: "Close bag" }).click();
     await expect(page.locator("[data-bag-count]")).toHaveText("24");
 
@@ -102,10 +105,10 @@ test.describe("product page and bag", () => {
     await page.goto("/hair/sb-06");
     await page.locator(".buybox [data-add]").click();
     await expect(drawer.locator("[data-bag-line]")).toHaveCount(2);
-    await expect(drawer.locator("[data-bag-total]")).toHaveText("₦140,300");
+    await expect(drawer.locator("[data-bag-total]")).toHaveText("₦133,100");
     const checkout = decodeURIComponent((await drawer.locator("[data-checkout]").getAttribute("href"))!);
     expect(checkout).toContain("Silver Mist (SB-06, FUTURA body wave) × 1 = ₦15,500");
-    expect(checkout).toContain("Total: ₦140,300");
+    expect(checkout).toContain("Total: ₦133,100");
 
     await page.goto("/bag");
     await expect(page.locator("main [data-bag-line]")).toHaveCount(2);
@@ -113,12 +116,22 @@ test.describe("product page and bag", () => {
     await expect(page.locator("main [data-bag-line]")).toHaveCount(1);
   });
 
-  test("wholesale: price-tag stickers on cards; FUTURA at 12 bundles", async ({ page }) => {
+  test("stickers: wholesale on FUTURA, Christmas promo on attachments; FUTURA at 12 bundles", async ({ page }) => {
     await page.goto("/shop");
-    await expect(page.locator(".grid > .card [data-ws-tag]")).toHaveCount(35);
+    const futura = await page.locator('.grid > .card[data-line="FUTURA"]').count();
+    const attachments = await page.locator('.grid > .card[data-line="Attachments"]').count();
+    expect(attachments).toBeGreaterThan(0);
+    await expect(page.locator(".grid > .card [data-ws-tag]")).toHaveCount(futura);
+    await expect(page.locator(".grid > .card [data-promo-tag]")).toHaveCount(attachments);
     await expect(page.locator('[data-code="sb-02"] [data-ws-tag]')).toContainText("₦13,500");
     await expect(page.locator('[data-code="sb-02"] [data-ws-tag]')).toContainText("from 12 bundles");
-    await expect(page.locator('[data-code="at-613"] [data-ws-tag]')).toContainText("from 25 packs");
+    await expect(page.locator('[data-code="at-613"] [data-promo-tag]')).toContainText("Christmas promo");
+    await expect(page.locator('[data-code="at-613"] [data-promo-tag]')).toContainText("₦4,900");
+    await expect(page.locator('[data-code="at-613"] [data-promo-tag]')).toContainText("was ₦5,200");
+    await expect(page.locator('[data-code="at-613"] .card-price')).toContainText("₦4,900 per pack");
+    await page.goto("/");
+    await expect(page.locator(".announce").first()).toContainText("Christmas promo: attachments ₦4,900 per pack (usually ₦5,200)");
+    await expect(page.locator("[data-promo-tile]")).toContainText("per pack, any quantity");
 
     await page.goto("/hair/sb-02");
     await expect(page.locator("[data-wholesale]")).toContainText("₦13,500 per bundle when you buy 12 or more bundles");
@@ -236,7 +249,7 @@ test.describe("trust and accessibility", () => {
     await page.goto("/hair/at-613");
     const lds = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
     const product = lds.find((d) => d["@type"] === "Product");
-    expect(product.offers.map((o: { price: number }) => o.price)).toEqual([5200, 4900]);
+    expect(product.offers.map((o: { price: number }) => o.price)).toEqual([4900]);
     expect(lds.some((d) => d["@type"] === "BreadcrumbList")).toBe(true);
   });
 
