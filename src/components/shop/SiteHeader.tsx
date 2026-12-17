@@ -2,7 +2,18 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BUNDLES, COLLECTIONS, bundleCode, bundleHref, bundleKind, bundleTitle, priceLabel } from "@/content/catalogue";
+import {
+  ATTACHMENT_PRICING,
+  ATTACHMENT_PROMO,
+  BUNDLES,
+  COLLECTIONS,
+  bundleCode,
+  bundleHref,
+  bundleKind,
+  bundleTitle,
+  formatNaira,
+  priceLabel,
+} from "@/content/catalogue";
 import { contact, whatsappHref } from "@/content/site";
 import { BundlePicture } from "../catalogue/BundleMedia";
 import { useBag } from "./Bag";
@@ -35,9 +46,12 @@ const Icon = {
 
 /** The announcement bar's messages (owner-confirmed facts only); they scroll by in a loop. */
 const ANNOUNCE = [
+  ...(ATTACHMENT_PROMO
+    ? [`${ATTACHMENT_PROMO.label}: attachments ${formatNaira(ATTACHMENT_PROMO.price)} per pack (usually ${formatNaira(ATTACHMENT_PRICING.price)})`]
+    : []),
   `Order on WhatsApp: ${contact.whatsapp.display}`,
   "Wholesale FUTURA: ₦13,500 per bundle from 12 bundles",
-  "Wholesale attachments: ₦4,900 per pack from 25 packs",
+  ...(ATTACHMENT_PROMO ? [] : ["Wholesale attachments: ₦4,900 per pack from 25 packs"]),
   "FUTURA by SLAY BRAIDS: ₦15,500 per bundle",
 ];
 

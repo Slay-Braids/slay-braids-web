@@ -1,4 +1,14 @@
-import { BUNDLES, bundleCode, bundleHref, bundleTitle, formatNaira, unitName, type Bundle, type Collection } from "./catalogue";
+import {
+  BUNDLES,
+  attachmentPriceShort,
+  bundleCode,
+  bundleHref,
+  bundleTitle,
+  formatNaira,
+  unitName,
+  type Bundle,
+  type Collection,
+} from "./catalogue";
 import { contact, SITE_URL } from "./site";
 
 /**
@@ -10,7 +20,7 @@ import { contact, SITE_URL } from "./site";
 export const GOOGLE_SITE_VERIFICATION = "";
 
 export const SITE_DESCRIPTION =
-  "Shop SLAY BRAIDS braiding hair: FUTURA bundles in straight, body wave, spiral curl and curly (₦15,500; wholesale ₦13,500 from 12 bundles) and braiding attachments (₦5,200 per pack; wholesale ₦4,900 from 25 packs). Order on WhatsApp.";
+  `Shop SLAY BRAIDS braiding hair: FUTURA bundles in straight, body wave, spiral curl and curly (₦15,500; wholesale ₦13,500 from 12 bundles) and braiding attachments (${attachmentPriceShort()}). Order on WhatsApp.`;
 
 const ORG_ID = `${SITE_URL}/#store`;
 
@@ -76,7 +86,10 @@ export function productDescription(b: Bundle) {
       : b.line === "Attachments"
         ? `${t} is a SLAY BRAIDS braiding attachment, sold by the pack`
         : `${t} is ${b.line} hair by SLAY BRAIDS`;
-  const price = b.price != null ? `: ${formatNaira(b.price)} per ${unitName(b)}` : "";
+  const price =
+    b.price != null
+      ? `: ${formatNaira(b.price)} per ${unitName(b)}${b.promo ? ` (${b.promo.label}, usually ${formatNaira(b.promo.was)})` : ""}`
+      : "";
   const ws = b.wholesale ? `, or ${formatNaira(b.wholesale.price)} per ${unitName(b)} wholesale from ${b.wholesale.min} ${unitName(b)}s` : "";
   return `${what}${price}${ws}. Product code ${bundleCode(b)}. Order on WhatsApp.`;
 }

@@ -23,13 +23,37 @@ export const TEXTURES: Texture[] = ["Straight", "Body wave", "Spiral curl", "Cur
  * photographed so far is FUTURA; the other lines fill in as their pictures arrive.
  */
 export type Line = "FUTURA" | "Attachments" | "Kinky" | "French curls";
+/**
+ * Attachments (owner, 15 Dec 2026; wholesale raised from ₦4,700 to ₦4,900 the same day): ₦5,200 per
+ * pack retail; wholesale ₦4,900 per pack, from 25
+ * packs. Attachment photos arrive on the Drive named by colour, ending in "AT".
+ */
+export const ATTACHMENT_PRICING = { price: 5200, unit: "pack", wholesale: { price: 4900, min: 25 } } as const;
+/**
+ * Christmas promo (owner, 17 Dec 2026): attachments ₦4,900 per pack retail instead of ₦5,200, at any
+ * quantity. No end date given. While it runs, the attachment wholesale offer (also ₦4,900) is not
+ * shown, since it would save nothing. To end the promo, set this to null: every page, price, sticker
+ * and message goes back to ₦5,200 retail and ₦4,900 wholesale from 25 packs.
+ */
+export const ATTACHMENT_PROMO: { label: string; price: number } | null = { label: "Christmas promo", price: 4900 };
+const attachmentPrice = ATTACHMENT_PROMO?.price ?? ATTACHMENT_PRICING.price;
+const nairaText = (n: number) => `₦${n.toLocaleString("en-NG")}`;
+/** Attachment prices in a sentence: the promo while it runs, otherwise retail and wholesale. */
+export const attachmentPriceText = () =>
+  ATTACHMENT_PROMO
+    ? `${nairaText(ATTACHMENT_PROMO.price)} per pack at any quantity during our ${ATTACHMENT_PROMO.label} (usually ${nairaText(ATTACHMENT_PRICING.price)})`
+    : `${nairaText(ATTACHMENT_PRICING.price)} per pack, or ${nairaText(ATTACHMENT_PRICING.wholesale.price)} per pack wholesale from ${ATTACHMENT_PRICING.wholesale.min} packs`;
+/** The same, short enough for brackets in a description. */
+export const attachmentPriceShort = () =>
+  ATTACHMENT_PROMO
+    ? `${ATTACHMENT_PROMO.label}: ${nairaText(ATTACHMENT_PROMO.price)} per pack, usually ${nairaText(ATTACHMENT_PRICING.price)}`
+    : `${nairaText(ATTACHMENT_PRICING.price)} per pack; wholesale ${nairaText(ATTACHMENT_PRICING.wholesale.price)} from ${ATTACHMENT_PRICING.wholesale.min} packs`;
 export const LINES: { line: Line; textures: boolean; empty: string }[] = [
   { line: "FUTURA", textures: true, empty: "" },
   {
     line: "Attachments",
     textures: false,
-    empty:
-      "Attachments are coming to the catalogue soon: ₦5,200 per pack, or ₦4,900 per pack wholesale (from 25 packs).",
+    empty: `Attachments are coming to the catalogue soon: ${attachmentPriceText()}.`,
   },
   { line: "Kinky", textures: false, empty: "Kinky hair is coming to the shop soon." },
   { line: "French curls", textures: false, empty: "French curls are coming to the shop soon." },
@@ -52,6 +76,8 @@ export interface Bundle {
   unit?: string;
   /** Wholesale price per unit and the minimum quantity, where offered. */
   wholesale?: { price: number; min: number };
+  /** A limited-time price: `price` is the promo price, `was` the usual one. */
+  promo?: { label: string; was: number };
   /** Picture sets (public/media/catalogue/<key>-…), the first is the cover. */
   photos: string[];
   /** Bundle videos (8 s loops) by media key. */
@@ -65,12 +91,6 @@ export const PRICE_NGN = 15500;
 /** FUTURA wholesale (owner, 16 Dec 2026): ₦13,500 per bundle, from 12 bundles. */
 export const FUTURA_WHOLESALE = { price: 13500, min: 12 } as const;
 
-/**
- * Attachments (owner, 15 Dec 2026; wholesale raised from ₦4,700 to ₦4,900 the same day): ₦5,200 per
- * pack retail; wholesale ₦4,900 per pack, from 25
- * packs. Attachment photos arrive on the Drive named by colour, ending in "AT".
- */
-export const ATTACHMENT_PRICING = { price: 5200, unit: "pack", wholesale: { price: 4900, min: 25 } } as const;
 /** An attachment: by colour only (no texture), at the attachment prices. */
 export const attachment = (code: string, name: string, look: string, photos: string[], videos: string[] = []): Bundle => ({
   code,
@@ -78,9 +98,11 @@ export const attachment = (code: string, name: string, look: string, photos: str
   look,
   line: "Attachments",
   texture: null,
-  price: ATTACHMENT_PRICING.price,
+  price: attachmentPrice,
   unit: ATTACHMENT_PRICING.unit,
-  wholesale: { ...ATTACHMENT_PRICING.wholesale },
+  ...(ATTACHMENT_PROMO ? { promo: { label: ATTACHMENT_PROMO.label, was: ATTACHMENT_PRICING.price } } : {}),
+  // Wholesale only where it is cheaper than the price anyone pays.
+  ...(ATTACHMENT_PRICING.wholesale.price < attachmentPrice ? { wholesale: { ...ATTACHMENT_PRICING.wholesale } } : {}),
   photos,
   videos,
   video: videos.length > 0,
@@ -243,7 +265,7 @@ export const COLLECTIONS: Collection[] = [
     slug: "attachments",
     line: "Attachments",
     title: "Attachments",
-    blurb: "Braiding hair by the pack: ₦5,200 per pack, ₦4,900 per pack wholesale from 25 packs.",
+    blurb: `Braiding hair by the pack: ${attachmentPriceText()}.`,
     cover: "at-613",
   },
   { slug: "kinky", line: "Kinky", title: "Kinky", blurb: "Kinky hair is coming to the shop soon.", cover: null },
@@ -265,7 +287,7 @@ export const bagOrderText = (lines: { bundle: Bundle; qty: number }[]) => {
   const rows = lines.map(({ bundle: b, qty }) => {
     const t = lineTotal(b, qty);
     const kind = b.texture ? `${b.line} ${b.texture.toLowerCase()}` : b.line;
-    const ws = b.wholesale && qty >= b.wholesale.min ? ", wholesale" : "";
+    const ws = b.wholesale && qty >= b.wholesale.min ? ", wholesale" : b.promo ? `, ${b.promo.label}` : "";
     return `• ${bundleTitle(b)} (${bundleCode(b)}, ${kind}) × ${qty}${t == null ? ", price on request" : ` = ${formatNaira(t)}${ws}`}`;
   });
   const totals = lines.map(({ bundle, qty }) => lineTotal(bundle, qty));

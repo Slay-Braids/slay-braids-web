@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { COLLECTIONS, findBundle } from "@/content/catalogue";
+import { ATTACHMENT_PROMO, COLLECTIONS, findBundle } from "@/content/catalogue";
 import { contact } from "@/content/site";
 import { heroPhoto, studioPhotos } from "@/content/media";
 import { StillPicture } from "@/components/Media";
@@ -124,11 +124,11 @@ export default function Home() {
                 Shop FUTURA
               </Link>
             </li>
-            <li>
-              <span className="ws-tile-name">Attachments</span>
+            <li className={ATTACHMENT_PROMO ? "is-promo" : undefined} data-promo-tile={ATTACHMENT_PROMO ? "" : undefined}>
+              <span className="ws-tile-name">{ATTACHMENT_PROMO ? `Attachments · ${ATTACHMENT_PROMO.label}` : "Attachments"}</span>
               <span className="ws-tile-price">₦4,900</span>
-              <span className="ws-tile-meta">per pack, from 25 packs</span>
-              <span className="ws-tile-was">Retail ₦5,200</span>
+              <span className="ws-tile-meta">{ATTACHMENT_PROMO ? "per pack, any quantity" : "per pack, from 25 packs"}</span>
+              <span className="ws-tile-was">{ATTACHMENT_PROMO ? "Usually" : "Retail"} ₦5,200</span>
               <Link href="/collections/attachments" className="btn btn-cream">
                 Shop attachments
               </Link>

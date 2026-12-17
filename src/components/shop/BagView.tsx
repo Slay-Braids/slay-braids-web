@@ -44,6 +44,7 @@ export function BagView({ onNavigate }: { onNavigate?: () => void }) {
                 <p className="bag-unit">
                   {u == null ? "Price on request" : `${formatNaira(u)} per ${unitName(b)}`}
                   {wholesale && <span className="bag-tag">Wholesale</span>}
+                  {!wholesale && b.promo && <span className="bag-tag">{b.promo.label}</span>}
                 </p>
                 {b.wholesale && !wholesale && (
                   <p className="bag-hint">
