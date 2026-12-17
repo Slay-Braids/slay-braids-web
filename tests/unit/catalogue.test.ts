@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ATTACHMENT_PROMO, BUNDLES, COLLECTIONS, LINES, attachment, attachmentPriceText, bagOrderText, findBundle, lineTotal, orderText, priceLabel, unitPrice, wholesaleLabel, wholesaleOrderText } from "@/content/catalogue";
+import { ATTACHMENT_PROMO, BUNDLES, COLLECTIONS, LINES, attachment, attachmentPriceText, promoRunning, bagOrderText, findBundle, lineTotal, orderText, priceLabel, unitPrice, wholesaleLabel, wholesaleOrderText } from "@/content/catalogue";
 
 describe("catalogue prices (owner)", () => {
   it("FUTURA: every bundle ₦15,500; wholesale ₦13,500 per bundle from 12 bundles", () => {
@@ -8,9 +8,12 @@ describe("catalogue prices (owner)", () => {
       expect(wholesaleLabel(b)).toBe("Wholesale: ₦13,500 per bundle, from 12 bundles");
     }
   });
+  // Christmas promo: until midnight in Lagos as 6 January 2027 begins.
+  const LAST_MINUTE = Date.parse("2027-01-05T23:59:00+01:00");
+  const ENDED = Date.parse("2027-01-06T00:00:00+01:00");
   it("Attachments, Christmas promo: ₦4,900 per pack at any quantity (usually ₦5,200), no separate wholesale", () => {
-    expect(ATTACHMENT_PROMO).toEqual({ label: "Christmas promo", price: 4900 });
-    const a = attachment("at-01", "Honey Bliss", "Honey", ["at-01"]);
+    expect(promoRunning(LAST_MINUTE)).toBe(true);
+    const a = attachment("at-01", "Honey Bliss", "Honey", ["at-01"], [], LAST_MINUTE);
     expect(a.line).toBe("Attachments");
     expect(a.texture).toBeNull();
     expect(priceLabel(a)).toBe("₦4,900 per pack");
@@ -19,18 +22,34 @@ describe("catalogue prices (owner)", () => {
     expect(wholesaleLabel(a)).toBeNull();
     expect(wholesaleOrderText(a)).toBeNull();
     expect(orderText(a)).toContain("Attachments Honey Bliss (AT-01), ₦4,900 per pack.");
-    expect(attachmentPriceText()).toBe("₦4,900 per pack at any quantity during our Christmas promo (usually ₦5,200)");
-    for (const b of BUNDLES.filter((x) => x.line === "Attachments")) expect(b.price).toBe(4900);
+  });
+  it("Attachments from 6 January: back to ₦5,200 per pack, ₦4,900 wholesale from 25 packs", () => {
+    expect(promoRunning(ENDED)).toBe(false);
+    const a = attachment("at-01", "Honey Bliss", "Honey", ["at-01"], [], ENDED);
+    expect(priceLabel(a)).toBe("₦5,200 per pack");
+    expect(a.promo).toBeUndefined();
+    expect(wholesaleLabel(a)).toBe("Wholesale: ₦4,900 per pack, from 25 packs");
+    expect(orderText(a)).toContain("Attachments Honey Bliss (AT-01), ₦5,200 per pack.");
+    expect(wholesaleOrderText(a)).toContain("25 packs or more at ₦4,900 per pack");
+  });
+  it("the catalogue follows the promo dates", () => {
+    const price = ATTACHMENT_PROMO ? 4900 : 5200;
+    for (const b of BUNDLES.filter((x) => x.line === "Attachments")) expect(b.price).toBe(price);
     for (const b of BUNDLES.filter((x) => x.line === "FUTURA")) expect(b.promo).toBeUndefined();
+    expect(attachmentPriceText()).toBe(
+      ATTACHMENT_PROMO
+        ? "₦4,900 per pack at any quantity during our Christmas promo (usually ₦5,200)"
+        : "₦5,200 per pack, or ₦4,900 per pack wholesale from 25 packs",
+    );
   });
 });
 
 describe("bag pricing and the WhatsApp order", () => {
   const futura = findBundle("sb-02")!;
   const at = findBundle("at-613")!;
-  it("FUTURA switches to wholesale at 12 bundles; promo attachments are ₦4,900 at any quantity", () => {
-    expect(unitPrice(at, 1)).toBe(4900);
-    expect(unitPrice(at, 24)).toBe(4900);
+  it("FUTURA switches to wholesale at 12 bundles; attachments are ₦4,900 from 25 packs (any quantity in the promo)", () => {
+    expect(unitPrice(at, 24)).toBe(ATTACHMENT_PROMO ? 4900 : 5200);
+    expect(unitPrice(at, 25)).toBe(4900);
     expect(lineTotal(at, 25)).toBe(122500);
     expect(unitPrice(futura, 11)).toBe(15500);
     expect(unitPrice(futura, 12)).toBe(13500);
@@ -43,7 +62,7 @@ describe("bag pricing and the WhatsApp order", () => {
       { bundle: at, qty: 25 },
     ]);
     expect(t).toContain("Honey Bliss (SB-02, FUTURA straight) × 2 = ₦31,000");
-    expect(t).toContain("× 25 = ₦122,500, Christmas promo");
+    expect(t).toContain(`× 25 = ₦122,500, ${ATTACHMENT_PROMO ? "Christmas promo" : "wholesale"}`);
     expect(t).toContain("Total: ₦153,500");
     expect(t).toContain("Delivery address or pick-up:");
   });

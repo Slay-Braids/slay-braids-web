@@ -31,12 +31,31 @@ export type Line = "FUTURA" | "Attachments" | "Kinky" | "French curls";
 export const ATTACHMENT_PRICING = { price: 5200, unit: "pack", wholesale: { price: 4900, min: 25 } } as const;
 /**
  * Christmas promo (owner, 17 Dec 2026): attachments ₦4,900 per pack retail instead of ₦5,200, at any
- * quantity. No end date given. While it runs, the attachment wholesale offer (also ₦4,900) is not
- * shown, since it would save nothing. To end the promo, set this to null: every page, price, sticker
- * and message goes back to ₦5,200 retail and ₦4,900 wholesale from 25 packs.
+ * quantity, until 6 January ("By January 6th it should auto revert to original price"): it ends at
+ * midnight Lagos time as 6 January begins. While it runs, the attachment wholesale offer (also
+ * ₦4,900) is not shown, since it would save nothing.
+ *
+ * The site is pre-built, so prices are fixed per build: any build made from the end time on shows the
+ * usual prices (₦5,200 retail, ₦4,900 wholesale from 25 packs). A rebuild is scheduled for just after
+ * the end time; any later deploy also reverts it. BUILD_TIME is set in next.config.ts.
  */
-export const ATTACHMENT_PROMO: { label: string; price: number } | null = { label: "Christmas promo", price: 4900 };
-const attachmentPrice = ATTACHMENT_PROMO?.price ?? ATTACHMENT_PRICING.price;
+export const ATTACHMENT_PROMO_ENDS = "2027-01-06T00:00:00+01:00";
+const PROMO = { label: "Christmas promo", price: 4900 } as const;
+/** Whether the promo runs at a given moment (ms). */
+export const promoRunning = (at: number) => at < Date.parse(ATTACHMENT_PROMO_ENDS);
+/** When this build was made: server and browser agree, so prices never differ between them. */
+export const BUILT_AT = Number(process.env.BUILD_TIME) || Date.now();
+export const ATTACHMENT_PROMO: { label: string; price: number } | null = promoRunning(BUILT_AT) ? PROMO : null;
+/** Attachment terms at a given moment: price, the promo (if any) and wholesale (when it saves money). */
+export const attachmentTerms = (at: number) => {
+  const promo = promoRunning(at) ? PROMO : null;
+  const price: number = promo?.price ?? ATTACHMENT_PRICING.price;
+  return {
+    price,
+    promo: promo ? { label: promo.label, was: ATTACHMENT_PRICING.price } : undefined,
+    wholesale: ATTACHMENT_PRICING.wholesale.price < price ? { ...ATTACHMENT_PRICING.wholesale } : undefined,
+  };
+};
 const nairaText = (n: number) => `₦${n.toLocaleString("en-NG")}`;
 /** Attachment prices in a sentence: the promo while it runs, otherwise retail and wholesale. */
 export const attachmentPriceText = () =>
@@ -92,17 +111,23 @@ export const PRICE_NGN = 15500;
 export const FUTURA_WHOLESALE = { price: 13500, min: 12 } as const;
 
 /** An attachment: by colour only (no texture), at the attachment prices. */
-export const attachment = (code: string, name: string, look: string, photos: string[], videos: string[] = []): Bundle => ({
+export const attachment = (
+  code: string,
+  name: string,
+  look: string,
+  photos: string[],
+  videos: string[] = [],
+  at: number = BUILT_AT,
+): Bundle => ({
   code,
   name,
   look,
   line: "Attachments",
   texture: null,
-  price: attachmentPrice,
   unit: ATTACHMENT_PRICING.unit,
-  ...(ATTACHMENT_PROMO ? { promo: { label: ATTACHMENT_PROMO.label, was: ATTACHMENT_PRICING.price } } : {}),
-  // Wholesale only where it is cheaper than the price anyone pays.
-  ...(ATTACHMENT_PRICING.wholesale.price < attachmentPrice ? { wholesale: { ...ATTACHMENT_PRICING.wholesale } } : {}),
+  ...(({ price, promo, wholesale }) => ({ price, ...(promo ? { promo } : {}), ...(wholesale ? { wholesale } : {}) }))(
+    attachmentTerms(at),
+  ),
   photos,
   videos,
   video: videos.length > 0,
