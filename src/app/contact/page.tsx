@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ATTACHMENT_PROMO, attachmentPriceText } from "@/content/catalogue";
+import Link from "next/link";
+import { ATTACHMENT_PRICING, ATTACHMENT_PROMO, FUTURA_WHOLESALE, attachmentPriceText, formatNaira } from "@/content/catalogue";
 import { contact, whatsappHref } from "@/content/site";
 import { ChatIcon } from "@/components/WhatsApp";
 
@@ -42,11 +43,16 @@ export default function Contact() {
           <dt>Wholesale</dt>
           <dd>
             <ul className="plain">
-              <li>FUTURA: ₦13,500 per bundle from 12 bundles (retail ₦15,500).</li>
+              <li>
+                FUTURA: {formatNaira(FUTURA_WHOLESALE.price)} per bundle from {FUTURA_WHOLESALE.min} bundles (retail ₦15,500).
+              </li>
               <li>
                 {ATTACHMENT_PROMO
                   ? `Attachments: ${attachmentPriceText()}.`
-                  : "Attachments: ₦4,900 per pack from 25 packs (retail ₦5,200)."}
+                  : `Attachments: ${formatNaira(ATTACHMENT_PRICING.wholesale.price)} per pack from ${ATTACHMENT_PRICING.wholesale.min} packs (retail ${formatNaira(ATTACHMENT_PRICING.price)}).`}
+              </li>
+              <li>
+                Kinky, French curls and distributor prices: <Link href="/wholesale">see the full price list</Link>.
               </li>
             </ul>
           </dd>

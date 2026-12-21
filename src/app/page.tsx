@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ATTACHMENT_PROMO, COLLECTIONS, findBundle } from "@/content/catalogue";
+import { ATTACHMENT_PRICING, ATTACHMENT_PROMO, COLLECTIONS, FUTURA_WHOLESALE, findBundle, formatNaira } from "@/content/catalogue";
 import { contact } from "@/content/site";
 import { heroPhoto, studioPhotos } from "@/content/media";
 import { StillPicture } from "@/components/Media";
@@ -117,8 +117,8 @@ export default function Home() {
           <ul className="ws-tiles">
             <li>
               <span className="ws-tile-name">FUTURA</span>
-              <span className="ws-tile-price">₦13,500</span>
-              <span className="ws-tile-meta">per bundle, from 12 bundles</span>
+              <span className="ws-tile-price">{formatNaira(FUTURA_WHOLESALE.price)}</span>
+              <span className="ws-tile-meta">per bundle, from {FUTURA_WHOLESALE.min} bundles</span>
               <span className="ws-tile-was">Retail ₦15,500</span>
               <Link href="/collections/futura" className="btn btn-cream">
                 Shop FUTURA
@@ -127,13 +127,20 @@ export default function Home() {
             <li className={ATTACHMENT_PROMO ? "is-promo" : undefined} data-promo-tile={ATTACHMENT_PROMO ? "" : undefined}>
               <span className="ws-tile-name">{ATTACHMENT_PROMO ? `Attachments · ${ATTACHMENT_PROMO.label}` : "Attachments"}</span>
               <span className="ws-tile-price">₦4,900</span>
-              <span className="ws-tile-meta">{ATTACHMENT_PROMO ? "per pack, any quantity" : "per pack, from 25 packs"}</span>
+              <span className="ws-tile-meta">
+                {ATTACHMENT_PROMO ? "per pack, any quantity" : `per pack, from ${ATTACHMENT_PRICING.wholesale.min} packs`}
+              </span>
               <span className="ws-tile-was">{ATTACHMENT_PROMO ? "Usually" : "Retail"} ₦5,200</span>
               <Link href="/collections/attachments" className="btn btn-cream">
                 Shop attachments
               </Link>
             </li>
           </ul>
+          <p className="ws-more">
+            <Link href="/wholesale" className="btn btn-ghost">
+              Full price list: wholesalers &amp; distributors
+            </Link>
+          </p>
         </div>
       </section>
 

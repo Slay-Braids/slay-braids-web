@@ -7,6 +7,7 @@ import {
   ATTACHMENT_PROMO,
   BUNDLES,
   COLLECTIONS,
+  FUTURA_WHOLESALE,
   bundleCode,
   bundleHref,
   bundleKind,
@@ -50,8 +51,11 @@ const ANNOUNCE = [
     ? [`${ATTACHMENT_PROMO.label}: attachments ${formatNaira(ATTACHMENT_PROMO.price)} per pack (usually ${formatNaira(ATTACHMENT_PRICING.price)})`]
     : []),
   `Order on WhatsApp: ${contact.whatsapp.display}`,
-  "Wholesale FUTURA: ₦13,500 per bundle from 12 bundles",
-  ...(ATTACHMENT_PROMO ? [] : ["Wholesale attachments: ₦4,900 per pack from 25 packs"]),
+  `Wholesale FUTURA: ${formatNaira(FUTURA_WHOLESALE.price)} per bundle from ${FUTURA_WHOLESALE.min} bundles`,
+  ...(ATTACHMENT_PROMO
+    ? []
+    : [`Wholesale attachments: ${formatNaira(ATTACHMENT_PRICING.wholesale.price)} per pack from ${ATTACHMENT_PRICING.wholesale.min} packs`]),
+  "Distributors: see our official price list",
   "FUTURA by SLAY BRAIDS: ₦15,500 per bundle",
 ];
 
@@ -149,6 +153,9 @@ export function SiteHeader() {
                 </ul>
               </li>
               <li>
+                <Link href="/wholesale">Wholesale</Link>
+              </li>
+              <li>
                 <Link href="/about">About</Link>
               </li>
               <li>
@@ -199,6 +206,11 @@ export function SiteHeader() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/wholesale" onClick={closeAll}>
+                Wholesale &amp; distributors
+              </Link>
+            </li>
             <li>
               <Link href="/about" onClick={closeAll}>
                 About

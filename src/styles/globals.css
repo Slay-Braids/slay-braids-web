@@ -2233,3 +2233,137 @@ dialog::backdrop {
   background: rgb(245 230 207 / 0.1);
   border-color: var(--cream);
 }
+
+/* ───────────── Wholesale & distributors page ───────────── */
+.band-inner .ws-more {
+  margin: 28px 0 0;
+  text-align: center;
+}
+.trade-tiers {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.trade-tier {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 28px 26px;
+  background: var(--cream-soft);
+  border-top: 3px solid var(--burgundy);
+}
+.trade-tier .band-kicker {
+  color: var(--burgundy);
+  margin: 0;
+}
+.trade-tier h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+.trade-tier p {
+  margin: 0;
+}
+.trade-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 8px;
+}
+.trade-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.trade-pdf {
+  color: var(--burgundy);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.trade-prices {
+  margin-top: 56px;
+}
+.trade-prices .section-title {
+  text-align: left;
+}
+.trade-table-wrap {
+  overflow-x: auto;
+}
+.trade-table {
+  width: 100%;
+  min-width: 340px;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.trade-table thead th {
+  background: var(--burgundy);
+  color: var(--cream);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: right;
+  padding: 14px 16px;
+  vertical-align: bottom;
+}
+.trade-table thead th:first-child {
+  text-align: left;
+}
+.trade-th-note {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  opacity: 0.85;
+}
+.trade-table tbody th,
+.trade-table td {
+  padding: 16px;
+  border-bottom: 1px solid rgb(120 1 7 / 0.12);
+}
+.trade-table tbody th {
+  text-align: left;
+  font-weight: 500;
+}
+.trade-table tbody th a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.trade-table td {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.trade-table tbody tr:nth-child(odd) {
+  background: var(--cream-soft);
+}
+.trade-soon {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.trade-note {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+@media (max-width: 760px) {
+  .trade-tiers {
+    grid-template-columns: 1fr;
+  }
+  .trade-table tbody th,
+  .trade-table td,
+  .trade-table thead th {
+    padding: 12px 10px;
+  }
+}
