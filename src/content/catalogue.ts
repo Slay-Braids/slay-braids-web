@@ -25,8 +25,8 @@ export const TEXTURES: Texture[] = ["Straight", "Body wave", "Spiral curl", "Cur
  */
 export type Line = "FUTURA" | "Attachments" | "Kinky" | "French curls";
 /**
- * Attachments: ₦5,200 per pack retail (owner, 15 Dec 2026); wholesale ₦4,900 per pack from 10 packs
- * (official wholesalers price list, 21 Dec 2026; it replaces "from 25 packs"). Attachment photos
+ * Attachments: ₦5,200 per pack retail (owner, 15 Dec 2026); wholesale ₦4,900 per pack from 25 packs
+ * (official wholesalers price list and owner, 21 Dec 2026). Attachment photos
  * arrive on the Drive named by colour, ending in "AT".
  */
 export const ATTACHMENT_PRICING = { price: 5200, unit: "pack", wholesale: ATTACHMENT_WHOLESALE } as const;
@@ -37,7 +37,7 @@ export const ATTACHMENT_PRICING = { price: 5200, unit: "pack", wholesale: ATTACH
  * ₦4,900) is not shown, since it would save nothing.
  *
  * The site is pre-built, so prices are fixed per build: any build made from the end time on shows the
- * usual prices (₦5,200 retail, ₦4,900 wholesale from 10 packs). A rebuild is scheduled for just after
+ * usual prices (₦5,200 retail, ₦4,900 wholesale from 25 packs). A rebuild is scheduled for just after
  * the end time; any later deploy also reverts it. BUILD_TIME is set in next.config.ts.
  */
 export const ATTACHMENT_PROMO_ENDS = "2027-01-06T00:00:00+01:00";
