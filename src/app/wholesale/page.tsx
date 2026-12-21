@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ATTACHMENT_PRICING, ATTACHMENT_PROMO, PRICE_NGN, formatNaira } from "@/content/catalogue";
-import { PRICE_LISTS, TRADE_PRICES, WHOLESALE_MIN } from "@/content/trade";
+import { FUTURA_MIN, PRICE_LISTS, TRADE_PRICES, WHOLESALE_MIN } from "@/content/trade";
 import { contact } from "@/content/site";
 import { crumbsLd } from "@/content/seo";
 import { JsonLd } from "@/components/JsonLd";
@@ -9,12 +9,13 @@ import { ChatIcon } from "@/components/WhatsApp";
 
 export const metadata: Metadata = {
   title: "Wholesale and distributor prices",
-  description: `Official SLAY BRAIDS trade prices for salons, shops and distributors: FUTURA ${formatNaira(TRADE_PRICES[0]!.wholesale)} per bundle, attachments ${formatNaira(TRADE_PRICES[1]!.wholesale)} per pack, kinky and French curls. Wholesale from ${WHOLESALE_MIN} pieces. Order on WhatsApp.`,
+  description: `Official SLAY BRAIDS trade prices for salons, shops and distributors: FUTURA ${formatNaira(TRADE_PRICES[0]!.wholesale)} per bundle, attachments ${formatNaira(TRADE_PRICES[1]!.wholesale)} per pack, kinky and French curls. Wholesale from ${FUTURA_MIN} FUTURA bundles or ${WHOLESALE_MIN} pieces. Order on WhatsApp.`,
   alternates: { canonical: "/wholesale" },
 };
 
 const wa = (text: string) => `https://wa.me/${contact.whatsapp.wa}?text=${encodeURIComponent(text)}`;
 const IN_SHOP = new Set(["FUTURA", "Attachments"]);
+const minText = (min: number, unit?: string) => `${min} ${unit ? `${unit}s` : "pcs"}`;
 
 /** Trade prices (official SLAY LTD price lists): wholesalers and distributors. */
 export default function Wholesale() {
@@ -35,15 +36,16 @@ export default function Wholesale() {
       <ul className="trade-tiers">
         <li className="trade-tier" data-tier="wholesale">
           <p className="band-kicker">Wholesalers</p>
-          <h2>Minimum order: {WHOLESALE_MIN} pieces</h2>
+          <h2>Buy in bulk, pay less</h2>
           <p>
-            Add {WHOLESALE_MIN} or more of a colour to your bag and the wholesale price applies on its own, or send us your
-            order on WhatsApp.
+            Minimum order: <strong>{FUTURA_MIN} bundles</strong> of FUTURA; <strong>{WHOLESALE_MIN} pieces</strong> of
+            attachments, kinky or French curls. Add them to your bag and the wholesale price applies on its own, or send us
+            your order on WhatsApp.
           </p>
           <div className="trade-actions">
             <a
               className="btn btn-solid"
-              href={wa(`Hello SLAY BRAIDS, I'd like to place a wholesale order (${WHOLESALE_MIN} pieces or more).`)}
+              href={wa("Hello SLAY BRAIDS, I'd like to place a wholesale order.")}
               target="_blank"
               rel="noopener noreferrer"
               data-trade-order
@@ -85,8 +87,9 @@ export default function Wholesale() {
             <thead>
               <tr>
                 <th scope="col">Product</th>
-                <th scope="col">
-                  Wholesalers<span className="trade-th-note">from {WHOLESALE_MIN} pieces</span>
+                <th scope="col">Wholesalers</th>
+                <th scope="col" className="trade-min">
+                  Minimum
                 </th>
                 <th scope="col">Distributors</th>
               </tr>
@@ -98,7 +101,13 @@ export default function Wholesale() {
                     <Link href={r.href}>{r.product}</Link>
                     {!IN_SHOP.has(r.product) && <span className="trade-soon">Coming to the shop soon</span>}
                   </th>
-                  <td>{formatNaira(r.wholesale)}</td>
+                  <td>
+                    {formatNaira(r.wholesale)}
+                    <span className="trade-min-inline">from {minText(r.min, r.unit)}</span>
+                  </td>
+                  <td className="trade-min" data-min={r.min}>
+                    {minText(r.min, r.unit)}
+                  </td>
                   <td>{formatNaira(r.distributor)}</td>
                 </tr>
               ))}
