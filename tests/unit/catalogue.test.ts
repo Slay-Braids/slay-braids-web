@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { TRADE_PRICES, WHOLESALE_MIN } from "@/content/trade";
 import { ATTACHMENT_PROMO, BUNDLES, COLLECTIONS, LINES, attachment, attachmentPriceText, promoRunning, bagOrderText, findBundle, lineTotal, orderText, priceLabel, unitPrice, wholesaleLabel, wholesaleOrderText } from "@/content/catalogue";
 
 describe("catalogue prices (owner)", () => {
-  it("FUTURA: every bundle ₦15,500; wholesale ₦13,500 per bundle from 12 bundles", () => {
+  it("FUTURA: every bundle ₦15,500; wholesale ₦15,000 per bundle from 10 bundles (official list)", () => {
     for (const b of BUNDLES.filter((x) => x.line === "FUTURA")) {
       expect(priceLabel(b)).toBe("₦15,500");
-      expect(wholesaleLabel(b)).toBe("Wholesale: ₦13,500 per bundle, from 12 bundles");
+      expect(wholesaleLabel(b)).toBe("Wholesale: ₦15,000 per bundle, from 10 bundles");
     }
   });
   // Christmas promo: until midnight in Lagos as 6 January 2027 begins.
@@ -23,14 +24,14 @@ describe("catalogue prices (owner)", () => {
     expect(wholesaleOrderText(a)).toBeNull();
     expect(orderText(a)).toContain("Attachments Honey Bliss (AT-01), ₦4,900 per pack.");
   });
-  it("Attachments from 6 January: back to ₦5,200 per pack, ₦4,900 wholesale from 25 packs", () => {
+  it("Attachments from 6 January: back to ₦5,200 per pack, ₦4,900 wholesale from 10 packs", () => {
     expect(promoRunning(ENDED)).toBe(false);
     const a = attachment("at-01", "Honey Bliss", "Honey", ["at-01"], [], ENDED);
     expect(priceLabel(a)).toBe("₦5,200 per pack");
     expect(a.promo).toBeUndefined();
-    expect(wholesaleLabel(a)).toBe("Wholesale: ₦4,900 per pack, from 25 packs");
+    expect(wholesaleLabel(a)).toBe("Wholesale: ₦4,900 per pack, from 10 packs");
     expect(orderText(a)).toContain("Attachments Honey Bliss (AT-01), ₦5,200 per pack.");
-    expect(wholesaleOrderText(a)).toContain("25 packs or more at ₦4,900 per pack");
+    expect(wholesaleOrderText(a)).toContain("10 packs or more at ₦4,900 per pack");
   });
   it("the catalogue follows the promo dates", () => {
     const price = ATTACHMENT_PROMO ? 4900 : 5200;
@@ -39,7 +40,7 @@ describe("catalogue prices (owner)", () => {
     expect(attachmentPriceText()).toBe(
       ATTACHMENT_PROMO
         ? "₦4,900 per pack at any quantity during our Christmas promo (usually ₦5,200)"
-        : "₦5,200 per pack, or ₦4,900 per pack wholesale from 25 packs",
+        : "₦5,200 per pack, or ₦4,900 per pack wholesale from 10 packs",
     );
   });
 });
@@ -47,13 +48,13 @@ describe("catalogue prices (owner)", () => {
 describe("bag pricing and the WhatsApp order", () => {
   const futura = findBundle("sb-02")!;
   const at = findBundle("at-613")!;
-  it("FUTURA switches to wholesale at 12 bundles; attachments are ₦4,900 from 25 packs (any quantity in the promo)", () => {
-    expect(unitPrice(at, 24)).toBe(ATTACHMENT_PROMO ? 4900 : 5200);
-    expect(unitPrice(at, 25)).toBe(4900);
+  it("wholesale from 10 pieces: FUTURA ₦15,000 per bundle; attachments ₦4,900 per pack (any quantity in the promo)", () => {
+    expect(unitPrice(at, 9)).toBe(ATTACHMENT_PROMO ? 4900 : 5200);
+    expect(unitPrice(at, 10)).toBe(4900);
     expect(lineTotal(at, 25)).toBe(122500);
-    expect(unitPrice(futura, 11)).toBe(15500);
-    expect(unitPrice(futura, 12)).toBe(13500);
-    expect(lineTotal(futura, 12)).toBe(162000);
+    expect(unitPrice(futura, 9)).toBe(15500);
+    expect(unitPrice(futura, 10)).toBe(15000);
+    expect(lineTotal(futura, 10)).toBe(150000);
     expect(lineTotal(futura, 2)).toBe(31000);
   });
   it("writes the whole bag into the order text with a total", () => {
@@ -71,5 +72,19 @@ describe("bag pricing and the WhatsApp order", () => {
       expect(LINES.map((l) => l.line)).toContain(c.line);
       if (c.cover) expect(findBundle(c.cover)?.line).toBe(c.line);
     }
+  });
+});
+
+describe("official trade price lists (SLAY LTD, 21 Dec 2026)", () => {
+  it("wholesalers (from 10 pieces) and distributors, as on the PDFs", () => {
+    expect(WHOLESALE_MIN).toBe(10);
+    expect(TRADE_PRICES.map((r) => [r.product, r.wholesale, r.distributor])).toEqual([
+      ["FUTURA", 15000, 15000],
+      ["Attachments", 4900, 4900],
+      ["Kinky", 4000, 4000],
+      ["French curls 24″", 6500, 6300],
+      ["French curls 16″", 5900, 5700],
+      ["French curls 10″", 5500, 5300],
+    ]);
   });
 });

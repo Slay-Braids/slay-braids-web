@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
       images: b.photos.map((k) => `${SITE_URL}/media/catalogue/${k}-960.jpg`),
     })),
+    { url: `${SITE_URL}/wholesale`, lastModified, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/about`, lastModified, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/contact`, lastModified, changeFrequency: "monthly", priority: 0.5 },
   ];

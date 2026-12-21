@@ -1,5 +1,6 @@
 import {
   BUNDLES,
+  FUTURA_WHOLESALE,
   attachmentPriceShort,
   bundleCode,
   bundleHref,
@@ -20,7 +21,7 @@ import { contact, SITE_URL } from "./site";
 export const GOOGLE_SITE_VERIFICATION = "";
 
 export const SITE_DESCRIPTION =
-  `Shop SLAY BRAIDS braiding hair: FUTURA bundles in straight, body wave, spiral curl and curly (₦15,500; wholesale ₦13,500 from 12 bundles) and braiding attachments (${attachmentPriceShort()}). Order on WhatsApp.`;
+  `Shop SLAY BRAIDS braiding hair: FUTURA bundles in straight, body wave, spiral curl and curly (₦15,500; wholesale ${formatNaira(FUTURA_WHOLESALE.price)} from ${FUTURA_WHOLESALE.min} bundles) and braiding attachments (${attachmentPriceShort()}). Order on WhatsApp. Wholesale and distributor price lists online.`;
 
 const ORG_ID = `${SITE_URL}/#store`;
 

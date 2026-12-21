@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { BUNDLES, LINES, TEXTURES, bundleTitle, type Bundle, type Line } from "@/content/catalogue";
 import { contact } from "@/content/site";
@@ -92,6 +93,9 @@ export function ShopBrowser({ fixedLine }: { fixedLine?: Line }) {
       {items.length === 0 ? (
         <div className="empty-range" data-empty>
           <p>{empty ?? "Nothing here yet."}</p>
+          <p>
+            Buying for a salon or shop? <Link href="/wholesale">See wholesale and distributor prices</Link>.
+          </p>
           <a
             className="btn btn-solid"
             href={`https://wa.me/${contact.whatsapp.wa}?text=${encodeURIComponent(`Hello SLAY BRAIDS, what ${line === "all" ? "hair" : line.toLowerCase()} do you have?`)}`}

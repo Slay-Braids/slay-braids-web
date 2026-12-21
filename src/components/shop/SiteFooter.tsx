@@ -30,6 +30,9 @@ export function SiteFooter() {
           <h2>SLAY BRAIDS</h2>
           <ul>
             <li>
+              <Link href="/wholesale">Wholesale &amp; distributors</Link>
+            </li>
+            <li>
               <Link href="/about">About</Link>
             </li>
             <li>

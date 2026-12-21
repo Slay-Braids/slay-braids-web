@@ -7,13 +7,14 @@
  *   is shown as "Colour NN" with a plain description of what the picture shows (`look`). Several
  *   bundles share a name (the same colour in different textures).
  * - `price`: ₦15,500 for every bundle (owner, 13 Dec 2026: "All hair is 15,500 naira"); wholesale
- *   ₦13,500 per bundle from 12 bundles (owner, 16 Dec 2026). The order
+ *   ₦15,000 per bundle from 10 bundles (official wholesalers price list, 21 Dec 2026). The order
  *   button opens WhatsApp with the bundle's code. A bundle without a price says "Price on request".
  * - No fibre, length, weight or care claims are made per bundle.
  *
  * Ready for online ordering later (Paystack): each bundle has a stable code (`sb-01`…), a slug
  * for its page and a `price` field; a cart and checkout can be added without changing pages.
  */
+import { ATTACHMENT_WHOLESALE, FUTURA_WHOLESALE } from "./trade";
 export type Texture = "Straight" | "Body wave" | "Spiral curl" | "Curly";
 export const TEXTURES: Texture[] = ["Straight", "Body wave", "Spiral curl", "Curly"];
 
@@ -24,11 +25,11 @@ export const TEXTURES: Texture[] = ["Straight", "Body wave", "Spiral curl", "Cur
  */
 export type Line = "FUTURA" | "Attachments" | "Kinky" | "French curls";
 /**
- * Attachments (owner, 15 Dec 2026; wholesale raised from ₦4,700 to ₦4,900 the same day): ₦5,200 per
- * pack retail; wholesale ₦4,900 per pack, from 25
- * packs. Attachment photos arrive on the Drive named by colour, ending in "AT".
+ * Attachments: ₦5,200 per pack retail (owner, 15 Dec 2026); wholesale ₦4,900 per pack from 10 packs
+ * (official wholesalers price list, 21 Dec 2026; it replaces "from 25 packs"). Attachment photos
+ * arrive on the Drive named by colour, ending in "AT".
  */
-export const ATTACHMENT_PRICING = { price: 5200, unit: "pack", wholesale: { price: 4900, min: 25 } } as const;
+export const ATTACHMENT_PRICING = { price: 5200, unit: "pack", wholesale: ATTACHMENT_WHOLESALE } as const;
 /**
  * Christmas promo (owner, 17 Dec 2026): attachments ₦4,900 per pack retail instead of ₦5,200, at any
  * quantity, until 6 January ("By January 6th it should auto revert to original price"): it ends at
@@ -36,7 +37,7 @@ export const ATTACHMENT_PRICING = { price: 5200, unit: "pack", wholesale: { pric
  * ₦4,900) is not shown, since it would save nothing.
  *
  * The site is pre-built, so prices are fixed per build: any build made from the end time on shows the
- * usual prices (₦5,200 retail, ₦4,900 wholesale from 25 packs). A rebuild is scheduled for just after
+ * usual prices (₦5,200 retail, ₦4,900 wholesale from 10 packs). A rebuild is scheduled for just after
  * the end time; any later deploy also reverts it. BUILD_TIME is set in next.config.ts.
  */
 export const ATTACHMENT_PROMO_ENDS = "2027-01-06T00:00:00+01:00";
@@ -107,8 +108,11 @@ export interface Bundle {
 
 /** Owner, 13 Dec 2026: "All hair is 15,500 naira". */
 export const PRICE_NGN = 15500;
-/** FUTURA wholesale (owner, 16 Dec 2026): ₦13,500 per bundle, from 12 bundles. */
-export const FUTURA_WHOLESALE = { price: 13500, min: 12 } as const;
+/**
+ * FUTURA wholesale: ₦15,000 per bundle from 10 bundles (official wholesalers price list, 21 Dec 2026;
+ * it replaces ₦13,500 from 12 bundles, given 16 Dec).
+ */
+export { FUTURA_WHOLESALE };
 
 /** An attachment: by colour only (no texture), at the attachment prices. */
 export const attachment = (
@@ -283,7 +287,7 @@ export const COLLECTIONS: Collection[] = [
     line: "FUTURA",
     title: "FUTURA",
     blurb:
-      "FUTURA by SLAY BRAIDS: straight, body wave, spiral curl and curly. ₦15,500 per bundle, or ₦13,500 per bundle wholesale from 12 bundles.",
+      `FUTURA by SLAY BRAIDS: straight, body wave, spiral curl and curly. ₦15,500 per bundle, or ${nairaText(FUTURA_WHOLESALE.price)} per bundle wholesale from ${FUTURA_WHOLESALE.min} bundles.`,
     cover: "sb-06",
   },
   {
